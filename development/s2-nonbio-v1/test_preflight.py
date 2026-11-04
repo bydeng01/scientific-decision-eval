@@ -35,7 +35,7 @@ class PreflightChecks(unittest.TestCase):
                 self.assertTrue(r[k], (r["case_id"], k))
             self.assertTrue(r.get("engineering_correct", True))
 
-    def test_evidence_matches_english_review(self):
+    def test_evidence_matches_case_documentation(self):
         review = (BASE/"ALL_CASES_REVIEW.md").read_text().split("## 2. Case inputs")[1].split("## 3.")[0]
         for g in self.groups:
             part = review.split("### "+g["group_id"]+": ")[1].split("\n### ")[0]

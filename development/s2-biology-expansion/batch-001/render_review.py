@@ -101,7 +101,7 @@ def documents():
     docs["REVIEW_LOG.md"] = "\n\n".join(log[:3]) + "\n\n" + "\n".join(log[3:]) + "\n"
     for d in decisions:
         docs["REVIEW_LOG.md"] += (f"\n## {d['decision_id']}: {', '.join(d['approved_problem_ids'])}\n\n"
-            + d["author_review_summary_english"] + "\n\n"
+            + d["author_review_summary"] + "\n\n"
             + "Reviewed on: " + d["reviewed_on"] + ".\n")
     docs["REVIEW_LOG.md"] += ("\n## Source qualification, 2026-09-21\n\n" + source_revision["summary"] +
         " "

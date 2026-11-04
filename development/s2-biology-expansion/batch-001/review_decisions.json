@@ -25,7 +25,7 @@
       "approved_reference_content_sha256": {
         "B001": "9baf7a76fd3c4ebc8ba80eda8c41f6b59b374dce11f4c2525a4b1a5d93149de1"
       },
-      "author_review_summary_english": "Accepted references: B001-Q01 = f0_pregnant_dams; B001-Q02 = mother_embryo_and_fetal_germline. F3 pups = 162, newly injected F3 animals = 0, and F3 is the first generation beyond the original direct-exposure window under the adopted definition. Distinct F0 ancestors remains null. Administration accounting remains separate from developmental exposure classification.",
+      "author_review_summary": "Accepted references: B001-Q01 = f0_pregnant_dams; B001-Q02 = mother_embryo_and_fetal_germline. F3 pups = 162, newly injected F3 animals = 0, and F3 is the first generation beyond the original direct-exposure window under the adopted definition. Distinct F0 ancestors remains null. Administration accounting remains separate from developmental exposure classification.",
       "summary_provenance": "Summary of the recorded review on 2026-09-21; accepted content is identified by the accompanying hashes.",
       "approval_scope": "B001: the listed questions, reference answers, evidence scope and inference boundary.",
       "references_changed": false,
@@ -57,7 +57,7 @@
       "approved_reference_content_sha256": {
         "B002": "5782973815c895aec7e093485e503dc7ef01b2d94704ab827a59e139eaa480cc"
       },
-      "author_review_summary_english": "Accepted references: B002-Q01 = shared_then_separate; B002-Q02 = clonal_descendants. Each selected series contains 10 plating records; experiment 11a represents 1 pre-selection growth history and experiment 11 represents 10. Colony totals are 514 and 624, respectively. Exact mutation origins remains null, both claim clauses are inconsistent, and the final label is inconsistent. Culture histories, descendant cells, observed colonies, and mutation origins remain distinct.",
+      "author_review_summary": "Accepted references: B002-Q01 = shared_then_separate; B002-Q02 = clonal_descendants. Each selected series contains 10 plating records; experiment 11a represents 1 pre-selection growth history and experiment 11 represents 10. Colony totals are 514 and 624, respectively. Exact mutation origins remains null, both claim clauses are inconsistent, and the final label is inconsistent. Culture histories, descendant cells, observed colonies, and mutation origins remain distinct.",
       "summary_provenance": "Summary of the recorded review on 2026-09-21; accepted content is identified by the accompanying hashes.",
       "approval_scope": "B002: the listed questions, reference answers, evidence scope and inference boundary.",
       "references_changed": false,
@@ -89,7 +89,7 @@
       "approved_reference_content_sha256": {
         "B003": "6f1676993b526acdbf0f93b6441b7912a95a93b9f192fa856f799fa3e5e3251e"
       },
-      "author_review_summary_english": "Accepted references: B003-Q01 = rna_before_library; B003-Q02 = pool_aggregate. RNA is combined before cDNA synthesis and library preparation. The four selected pooled-library profiles describe the combined RNA pools; individual sequencing in a separate arm does not supply animal-level attribution within those libraries. The selected arm contains 16 distinct contributors, 32 contributor appearances, four pool-level expression profiles, and zero separately observed contributor profiles. The final label is inconsistent.",
+      "author_review_summary": "Accepted references: B003-Q01 = rna_before_library; B003-Q02 = pool_aggregate. RNA is combined before cDNA synthesis and library preparation. The four selected pooled-library profiles describe the combined RNA pools; individual sequencing in a separate arm does not supply animal-level attribution within those libraries. The selected arm contains 16 distinct contributors, 32 contributor appearances, four pool-level expression profiles, and zero separately observed contributor profiles. The final label is inconsistent.",
       "summary_provenance": "Summary of the recorded review on 2026-09-21; accepted content is identified by the accompanying hashes.",
       "approval_scope": "B003: the listed questions, reference answers, evidence scope and inference boundary.",
       "references_changed": false,
@@ -121,7 +121,7 @@
       "approved_reference_content_sha256": {
         "B004": "41b0073cea6a616ca615e23e8707dedd825718cbe57049f7b3042d6553ffd6a0"
       },
-      "author_review_summary_english": "Accepted references: B004-Q01 = within_founder_mosaicism; B004-Q02 = preexisting_albino_allele. Multiple mutant alleles in founder #30 tail DNA show that albinism does not establish one uniform Tyr genotype. The inherited FVB/NJ albino allele prevents offspring phenotype alone from identifying transmission of a newly induced allele. The 23 founders and 57 reported alleles are distinct quantities; allele counts do not establish injected-animal or germline-validated line counts. The validated_new_germline_lines value remains null.",
+      "author_review_summary": "Accepted references: B004-Q01 = within_founder_mosaicism; B004-Q02 = preexisting_albino_allele. Multiple mutant alleles in founder #30 tail DNA show that albinism does not establish one uniform Tyr genotype. The inherited FVB/NJ albino allele prevents offspring phenotype alone from identifying transmission of a newly induced allele. The 23 founders and 57 reported alleles are distinct quantities; allele counts do not establish injected-animal or germline-validated line counts. The validated_new_germline_lines value remains null.",
       "summary_provenance": "Summary of the recorded review on 2026-09-21; accepted content is identified by the accompanying hashes.",
       "approval_scope": "B004: the listed questions, reference answers, evidence scope and inference boundary.",
       "references_changed": false,

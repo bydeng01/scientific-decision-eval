@@ -43,7 +43,7 @@
           "approval_evidence": {
             "decision_id": "UR001",
             "record_file": "review_decisions.json",
-            "author_statement": "E001-Q01/Q02 accepted; no reference changes needed."
+            "author_review_summary": "E001-Q01/Q02 accepted; no reference changes needed."
           },
           "reviewed_by": "author"
         },
@@ -57,7 +57,7 @@
           "approval_evidence": {
             "decision_id": "UR001",
             "record_file": "review_decisions.json",
-            "author_statement": "E001-Q01/Q02 accepted; no reference changes needed."
+            "author_review_summary": "E001-Q01/Q02 accepted; no reference changes needed."
           },
           "reviewed_by": "author"
         }
@@ -109,7 +109,7 @@
           "approval_evidence": {
             "decision_id": "UR002",
             "record_file": "review_decisions.json",
-            "author_statement": "E002-Q01/Q02 accepted; no reference changes needed."
+            "author_review_summary": "E002-Q01/Q02 accepted; no reference changes needed."
           },
           "reviewed_by": "author"
         },
@@ -123,7 +123,7 @@
           "approval_evidence": {
             "decision_id": "UR002",
             "record_file": "review_decisions.json",
-            "author_statement": "E002-Q01/Q02 accepted; no reference changes needed."
+            "author_review_summary": "E002-Q01/Q02 accepted; no reference changes needed."
           },
           "reviewed_by": "author"
         }
@@ -177,7 +177,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR003",
-            "author_statement": "E003-Q01 accepted; no reference changes needed."
+            "author_review_summary": "E003-Q01 accepted; no reference changes needed."
           },
           "reviewed_by": "author"
         }
@@ -229,7 +229,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR004",
-            "author_statement": "Confirmed. E004-Q01 and E004-Q02 are both acceptable as proposed."
+            "author_review_summary": "Confirmed. E004-Q01 and E004-Q02 are both acceptable as proposed."
           },
           "reviewed_by": "author"
         },
@@ -243,7 +243,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR004",
-            "author_statement": "Confirmed. E004-Q01 and E004-Q02 are both acceptable as proposed."
+            "author_review_summary": "Confirmed. E004-Q01 and E004-Q02 are both acceptable as proposed."
           },
           "reviewed_by": "author"
         }
@@ -298,8 +298,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR005",
-            "author_statement": "E005-Q01 and E005-Q02 are accepted with the proposed references unchanged.",
-            "statement_is_translation": true
+            "author_review_summary": "E005-Q01 and E005-Q02 are accepted with the proposed references unchanged."
           },
           "reviewed_by": "author"
         },
@@ -313,8 +312,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR005",
-            "author_statement": "E005-Q01 and E005-Q02 are accepted with the proposed references unchanged.",
-            "statement_is_translation": true
+            "author_review_summary": "E005-Q01 and E005-Q02 are accepted with the proposed references unchanged."
           },
           "reviewed_by": "author"
         }
@@ -368,8 +366,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR006",
-            "author_statement": "E006-Q01 and E006-Q02 are accepted with the proposed references unchanged.",
-            "statement_is_translation": true
+            "author_review_summary": "E006-Q01 and E006-Q02 are accepted with the proposed references unchanged."
           },
           "reviewed_by": "author"
         },
@@ -383,8 +380,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR006",
-            "author_statement": "E006-Q01 and E006-Q02 are accepted with the proposed references unchanged.",
-            "statement_is_translation": true
+            "author_review_summary": "E006-Q01 and E006-Q02 are accepted with the proposed references unchanged."
           },
           "reviewed_by": "author"
         }
@@ -439,8 +435,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR007",
-            "author_statement": "E007-Q01 and E007-Q02 are accepted with the proposed references unchanged.",
-            "statement_is_translation": true
+            "author_review_summary": "E007-Q01 and E007-Q02 are accepted with the proposed references unchanged."
           },
           "reviewed_by": "author"
         },
@@ -454,8 +449,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR007",
-            "author_statement": "E007-Q01 and E007-Q02 are accepted with the proposed references unchanged.",
-            "statement_is_translation": true
+            "author_review_summary": "E007-Q01 and E007-Q02 are accepted with the proposed references unchanged."
           },
           "reviewed_by": "author"
         }
@@ -522,8 +516,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR008",
-            "author_statement": "E008-Q01 reference, downstream outcome, and the proposed source-note replacement are accepted.",
-            "statement_is_translation": true
+            "author_review_summary": "E008-Q01 reference, downstream outcome, and the proposed source-note replacement are accepted."
           },
           "reviewed_by": "author"
         }
@@ -580,8 +573,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR009",
-            "author_statement": "E009-Q01, E009-Q02, the downstream outcome, and the S2 scope are accepted without modification.",
-            "statement_is_translation": true
+            "author_review_summary": "E009-Q01, E009-Q02, the downstream outcome, and the S2 scope are accepted without modification."
           },
           "reviewed_by": "author"
         },
@@ -595,8 +587,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR009",
-            "author_statement": "E009-Q01, E009-Q02, the downstream outcome, and the S2 scope are accepted without modification.",
-            "statement_is_translation": true
+            "author_review_summary": "E009-Q01, E009-Q02, the downstream outcome, and the S2 scope are accepted without modification."
           },
           "reviewed_by": "author"
         }
@@ -654,8 +645,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR010",
-            "author_statement": "E010-Q01, E010-Q02, the downstream outcome, and the S2 scope are accepted without modification.",
-            "statement_is_translation": true
+            "author_review_summary": "E010-Q01, E010-Q02, the downstream outcome, and the S2 scope are accepted without modification."
           },
           "reviewed_by": "author"
         },
@@ -669,8 +659,7 @@
           "approval_evidence": {
             "record_file": "review_decisions.json",
             "decision_id": "UR010",
-            "author_statement": "E010-Q01, E010-Q02, the downstream outcome, and the S2 scope are accepted without modification.",
-            "statement_is_translation": true
+            "author_review_summary": "E010-Q01, E010-Q02, the downstream outcome, and the S2 scope are accepted without modification."
           },
           "reviewed_by": "author"
         }

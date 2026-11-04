@@ -41,5 +41,5 @@ D03 keeps treatment level, run boundary and specimen assignment separate: the
 supplied material establishes water-bath temperature control but leaves the
 run count unknown. The original source review also records a 295/285 W discrepancy
 for H01; its column-ID questions do not depend on either value. See
-[the review scope](ALL_CASES_REVIEW.md#4-inherited-human-review-and-translation-check)
+[the review scope](ALL_CASES_REVIEW.md#4-source-and-author-review)
 for these qualifications.

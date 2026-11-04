@@ -1,12 +1,10 @@
 # S2: questions, choices, and reference review
 
-2026-09-20 · Choice review v1, revision 2 · English · 12 existing items, 6 groups, 5 sources.
-
 This document combines the complete prepared evidence, scoped claims, atomic questions, option descriptions, and evaluation-only expected answers for eleven scientific claims and the D01-O engineering check.
 
-All fifteen question definitions and reference mappings below are author-reviewed. [REVIEW_LOG.md](choice-review-v1/REVIEW_LOG.md) gives their review attribution and decisions; source review is recorded separately in [ALL_CASES_REVIEW.md](ALL_CASES_REVIEW.md). The Choice definitions do not activate calls in the original rule runner.
+The author reviewed all fifteen question definitions and reference mappings on 2026-09-24. [REVIEW_LOG.md](choice-review-v1/REVIEW_LOG.md) records the decisions; [ALL_CASES_REVIEW.md](ALL_CASES_REVIEW.md) records the source review. The shared harness resolves these cases with deterministic code.
 
-The evidence and claims below are copied from the existing English inputs. They are translated source adaptations, not verbatim paper quotations. Source records and prior human review remain in [ALL_CASES_REVIEW.md](ALL_CASES_REVIEW.md).
+The evidence passages below match the machine-readable inputs. They adapt the cited sources and are not verbatim quotations.
 
 Machine-readable [question inputs](choice-review-v1/inputs.json) contain no expected options or final reference labels. [Evaluation references](choice-review-v1/evaluation.json) are separate. This Markdown document intentionally includes answers for human review and must never be sent to a model as its state.
 
@@ -16,7 +14,7 @@ A Choice has an instruction and a map from option IDs to descriptions. Descripti
 
 ## Item index
 
-| Item | Atomic Choice drafts | Active route | Choice review |
+| Item | Atomic Choices | Active route | Choice review |
 |---|---|---|---|
 | [D01](#d01) | D01.unit, D01.membership | Rule; no model call | Author reviewed |
 | [D01-S](#d01) | D01.unit, D01.membership | Rule; no model call | Author reviewed |
@@ -45,7 +43,7 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** PDF p9 Methods: Mixing conditions; Mechanical properties; p11; p12 Fig. 6; p8, p14 shared mixing batch across curing records.
 
-**Inherited review:** Author-confirmed scientific scope, mixing relation, and labels. D01-O is an engineering fixture.
+**Source review:** Author-confirmed scientific scope, mixing relation, and labels. D01-O is an engineering fixture.
 
 **Complete evidence**
 
@@ -129,7 +127,7 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** PDF p2 Data Description item 1; p4 Table 2: E8-3, Z, specimens 7/8/9; p5 Data Description item 2.
 
-**Inherited review:** Author-confirmed specimen table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-inherited-human-review-and-translation-check).
+**Source review:** Author-confirmed specimen table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-source-and-author-review).
 
 **Complete evidence**
 
@@ -190,7 +188,7 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** PDF p9 Curing conditions; Mechanical properties; p4 Table 2; p5 Fig. 2 and caption.
 
-**Inherited review:** Author-confirmed control level, missing run boundaries and specimen assignments, and insufficiency decision.
+**Source review:** Author-confirmed control level, missing run boundaries and specimen assignments, and insufficiency decision.
 
 **Complete evidence**
 
@@ -265,7 +263,7 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** NIST 5.5.5, second scenario: batch process, unit definitions.
 
-**Inherited review:** Author-confirmed source scenario, factor-specific units, and labels.
+**Source review:** Author-confirmed source scenario, factor-specific units, and labels.
 
 **Complete evidence**
 
@@ -326,7 +324,7 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** 60-page author manuscript pp6-7 section 2.1; p8 Fig. 1; p9 Table 2 and split-plot explanation; p13 section 2.2; p27 spatial proximity discussion.
 
-**Inherited review:** Author-confirmed column table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-inherited-human-review-and-translation-check).
+**Source review:** Author-confirmed column table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-source-and-author-review).
 
 **Complete evidence**
 
@@ -408,7 +406,7 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** PDF p8 operator/cutter assignment; p9 Repeat Measures Discussion, Fig. 2.6 rows 1-6 only.
 
-**Inherited review:** Author-confirmed corrected six-row/operator table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-inherited-human-review-and-translation-check).
+**Source review:** Author-confirmed corrected six-row/operator table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-source-and-author-review).
 
 **Complete evidence**
 
@@ -469,7 +467,7 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 The accepted review checked atomicity, physical meaning, candidate coverage, missing and conflicting evidence, reference support, and the division between judgment and code. All 15 definitions were accepted with the revisions recorded in the log. Existing source and scope confirmations retain their earlier attribution; no new source contradiction was found in the supplied evidence.
 
-The current parser still resolves these exact prepared passages. The drafts document reviewed semantic interfaces; they are not residual model tasks in the current runner. Unit choices alone do not supply all entity memberships. In particular, partly_shared does not specify an exact parent count for an arbitrary group; code needs the underlying assignments before it can count. The existing rules still extract the remaining quantities and relations, and any later model workflow needs an explicit routing and scoring design.
+The rule parser resolves these prepared passages. The Choice definitions document the relations used in the computation. Unit choices alone do not supply all entity memberships: `partly_shared` does not specify an exact parent count for an arbitrary group, so code needs the underlying assignments before counting. The rules extract those assignments and the remaining quantities.
 
 The source issues remain as previously recorded: H has a 295/285 W discrepancy outside the selected column-ID question, and U lacks audited bath-run mapping records. New choices do not resolve these source issues.
 

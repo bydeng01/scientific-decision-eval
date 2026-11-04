@@ -88,7 +88,7 @@ def validate():
     accepted_groups, accepted_questions = {}, {}
     for decision in decisions:
         assert decision["reviewer"] == "author" and decision["decision"] == "accepted_as_proposed"
-        assert decision["author_review_summary_english"] and decision["decision_id"] and decision["approved_questions"]
+        assert decision["author_review_summary"] and decision["decision_id"] and decision["approved_questions"]
         for pid in decision["approved_problem_ids"]:
             assert pid in pids and pid not in accepted_groups
             p = next(p for p in ps if p["problem_id"] == pid)

@@ -17,7 +17,7 @@ def reject_reference_fields(value):
                  'author_choice_review', 'user_choice_review',
                  'author_reviewed_question_ids', 'user_approved_question_ids',
                  'author_review_decision_id', 'user_review_decision_id',
-                 'author_review_summary_english', 'user_review_summary_english',
+                 'author_review_summary', 'user_review_summary',
                  'author_statement', 'user_statement',
                  'case_content_approved_by_author', 'case_content_approved_by_user',
                  'case_content_approved_by_author_definition', 'case_content_approved_by_user_definition',
