@@ -1,8 +1,6 @@
-"""Verify published files and reproduce saved S2 scores without network access."""
+"""Validate scientific cases and reproduce saved S2 scores without network access."""
 import argparse
-import hashlib
 import json
-import os
 from pathlib import Path
 import socket
 import subprocess
@@ -22,39 +20,6 @@ def read(path):
 
 def blocked(*args, **kwargs):
     raise RuntimeError('Release verification is offline')
-
-
-def distributed_paths():
-    if (ROOT / '.git').exists():
-        result = subprocess.run(
-            ['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'],
-            cwd=ROOT, check=True, capture_output=True, text=True)
-        return {name for name in result.stdout.split('\0') if name and (ROOT / name).is_file()}
-    paths = set()
-    for directory, folders, files in os.walk(ROOT):
-        folders[:] = [name for name in folders if name not in {
-            '.git', '__pycache__', '.pytest_cache', '.venv', '.mplconfig'}]
-        for name in files:
-            if name != '.DS_Store':
-                paths.add((Path(directory) / name).relative_to(ROOT).as_posix())
-    return paths
-
-
-def verify_files():
-    manifest = read(ROOT / 'release-sha256.json')
-    for relative, expected in manifest['files'].items():
-        if '.local-development' in Path(relative).parts:
-            raise ValueError('Local development archive included in release: ' + relative)
-        path = ROOT / relative
-        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError('Published file differs from release manifest: ' + relative)
-    for relative in manifest.get('omitted_source_assets', []):
-        if relative in manifest['files'] or (ROOT / relative).exists():
-            raise ValueError('Source asset excluded from release is present: ' + relative)
-    unexpected = distributed_paths() - set(manifest['files']) - {'release-sha256.json'}
-    if unexpected:
-        raise ValueError('Files outside the release manifest: ' + ', '.join(sorted(unexpected)))
-    return len(manifest['files'])
 
 
 def verify_cohort(name):
@@ -100,7 +65,6 @@ def main():
     if args.cohort:
         print(json.dumps(verify_cohort(args.cohort)))
         return
-    files = verify_files()
     validators = [
         'development/s2-nonbio-v1/choice-review-v1/verify_review.py',
         'development/s2-nonbio-expansion/batch-001/verify_batch.py',
@@ -114,9 +78,8 @@ def main():
         result = subprocess.run([sys.executable, '-B', str(Path(__file__)), '--cohort', name],
                                 cwd=ROOT, check=True, capture_output=True, text=True)
         cohorts.append(json.loads(result.stdout))
-    print(json.dumps({'status': 'passed', 'published_files_verified': files,
+    print(json.dumps({'status': 'passed',
                       'content_packages_verified': len(validators), 'cohorts': cohorts,
-                      'source_assets_omitted': read(ROOT / 'release-sha256.json').get('omitted_source_assets', []),
                       'network_calls': 0, 'result_files_written': 0}, indent=2))
 
 

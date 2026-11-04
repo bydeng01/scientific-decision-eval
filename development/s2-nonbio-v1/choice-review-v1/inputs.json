@@ -1,8 +1,5 @@
 {
   "version": "s2-choice-review-v1",
-  "status": "inactive_draft_author_reviewed",
-  "active_in_runner": false,
-  "planned_model_calls": 0,
   "case_question_map": {
     "D01": [
       "D01.unit",

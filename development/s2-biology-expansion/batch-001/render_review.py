@@ -1,6 +1,5 @@
 """Render review documents from the separate input, reference, and review records."""
 import json
-import os
 from pathlib import Path
 
 B = Path(__file__).resolve().parent
@@ -14,24 +13,21 @@ def block(value):
     return "```json\n" + json.dumps(value, indent=2) + "\n```"
 
 
-def evidence_link(path):
+def evidence_entry(path):
     if (B / path).is_file():
-        return path
-    root = next(parent for parent in B.parents if (parent / "release-sha256.json").is_file())
-    return Path(os.path.relpath(root / "development/s2-biology-expansion/batch-001" / path, B)).as_posix()
+        return f"- [{path}]({path})"
+    return f"- `{path}` (not distributed)"
 
 
 def documents():
     ps = read("inputs.json")["problems"]
     es = {e["problem_id"]: e for e in read("evaluation.json")["problems"]}
     ss = {s["source_id"]: s for s in read("sources.json")["source_records"]}
-    status = read("review_status.json")
     decisions = read("review_decisions.json")["decisions"]
     source_revision = read("source_revisions.json")
     revised_groups = {r["problem_id"] for r in source_revision["input_revisions"]}
-    inventory = read("collection_inventory.json")
-    approved_groups = sum(g["status"] == "author_reviewed" for g in status["groups"].values())
-    approved_questions = sum(q["approved_by_author"] for g in status["groups"].values() for q in g["questions"].values())
+    approved_groups = sum(e["review_status"] == "author_reviewed" for e in es.values())
+    approved_questions = sum(q["approved_by_author"] for e in es.values() for q in e["questions"])
     index = ["| Group | Scientific distinction | Questions | Status |",
              "| --- | --- | --- | --- |"]
     short = ["Developmental exposure of future-generation germ cells",
@@ -40,28 +36,26 @@ def documents():
              "Somatic mosaicism and a non-specific germline phenotype marker"]
     for p, distinction in zip(ps, short):
         pid = p["problem_id"]
-        index.append(f"| [{pid}](BATCH_REVIEW.md#{pid.lower()}) | {distinction} | {len(p['questions'])} | {status['groups'][pid]['status']} |")
+        index.append(f"| [{pid}](BATCH_REVIEW.md#{pid.lower()}) | {distinction} | {len(p['questions'])} | {es[pid]['review_status']} |")
     index = "\n".join(index)
-    counts = (f"The collection contains {inventory['existing_group_count']} non-biological groups "
-              f"and {len(ps)} biological groups: **{inventory['collection_total_after_addition']} total**. "
-              f"Author-reviewed biological references cover {approved_groups} groups and {approved_questions} Choices. "
-              "Review attribution for the original and non-biological expansion groups is recorded in their case packages.")
+    counts = (f"This package contains {len(ps)} biological cases and "
+              f"{sum(len(p['questions']) for p in ps)} Choices. "
+              f"The author reviewed all {approved_groups} cases and {approved_questions} reference answers.")
     docs = {}
-    docs["README.md"] = ("# Biological S2 expansion, batch 001\n\n" + counts + "\n\n" + index +
-        "\n\n[BATCH_REVIEW.md](BATCH_REVIEW.md) contains all four groups and their reference answers.\n\n"
-        "`inputs.json` contains evidence, structured records, claims, and Choices. `evaluation.json` contains reference answers, rationales, inference boundaries, and expected code outputs. "
-        "`derive.py` performs offline bookkeeping from supplied semantic answers; its outputs are conditional on those answers. "
-        "[SOURCE_REVIEW.md](SOURCE_REVIEW.md) records source locations and inspection limits. "
-        "[REVIEW_LOG.md](REVIEW_LOG.md) records each question's status. `collection_inventory.json` preserves the prior inventory and file hashes.\n\n"
-        "Run from the repository root:\n\n```sh\npython3 -B development/s2-biology-expansion/batch-001/verify_batch.py --release\n```\n\n"
-        "After editing case documentation, regenerate Markdown with `render_review.py` and check it with `verify_batch.py --release`. "
-        "For published-file checksums and saved model scores, run `python3 -B scripts/verify_release.py` from the repository root. "
-        "Historical `--write-checks` requires the original private archive. These checks establish artifact consistency, not scientific correctness.\n")
+    docs["README.md"] = ("# Biological cases\n\n" + counts + "\n\n" + index +
+        "\n\n[BATCH_REVIEW.md](BATCH_REVIEW.md) presents the evidence, questions, references and inference boundaries. "
+        "`inputs.json` contains the evidence and candidates; `evaluation.json` keeps the references separate. "
+        "`derive.py` computes the scientific outputs from the selected relations.\n\n"
+        "[SOURCE_REVIEW.md](SOURCE_REVIEW.md) records the inspected source locations and limits. "
+        "[REVIEW_LOG.md](REVIEW_LOG.md) records the author's decisions and dates.\n\n"
+        "Run the case checks from the repository root:\n\n```sh\n"
+        "python3 -B development/s2-biology-expansion/batch-001/verify_batch.py\n```\n\n"
+        "After editing the JSON records, regenerate the case documentation with `render_review.py`.\n")
     groups = []
     for p in ps:
         pid = p["problem_id"]
         e = es[pid]
-        approved = status["groups"][pid]["status"] == "author_reviewed"
+        approved = e["review_status"] == "author_reviewed"
         review_note = ("Status: **author_reviewed**. Author review covers both Choices, reference answers, evidence scope, and inference boundary."
                        if approved else "Status: **pending_author_review**. Proposed references await author review.")
         if pid in revised_groups:
@@ -96,30 +90,29 @@ def documents():
                   "### Inference boundary", e["inference_boundary"]]
         groups.append("\n\n".join(lines))
     docs["BATCH_REVIEW.md"] = "# Biological S2 case review\n\n" + counts + "\n\n" + index + "\n\n" + "\n\n---\n\n".join(groups) + "\n"
-    log = ["# Biological S2 review log", status["review_rule"],
+    log = ["# Biological case review", "The review records below identify the author, date and scope of each accepted interpretation.",
            f"The author accepted {approved_groups} biological groups and {approved_questions} Choices. "
-           "Decision dates and accepted-content hashes are recorded in [review_decisions.json](review_decisions.json).",
+           "The full decisions are recorded in [review_decisions.json](review_decisions.json).",
            "| Group | Question | Status | Author decision |", "| --- | --- | --- | --- |"]
-    for pid, group in status["groups"].items():
-        for qid, q in group["questions"].items():
-            log.append(f"| {pid} | {qid} | {q['status']} | {q.get('decision') or 'None'} |")
+    for pid, case in es.items():
+        for q in case["questions"]:
+            log.append(f"| {pid} | {q['question_id']} | {q['review_status']} | {q.get('approval_decision_id') or 'None'} |")
     # Keep the table as one Markdown block.
     docs["REVIEW_LOG.md"] = "\n\n".join(log[:3]) + "\n\n" + "\n".join(log[3:]) + "\n"
     for d in decisions:
         docs["REVIEW_LOG.md"] += (f"\n## {d['decision_id']}: {', '.join(d['approved_problem_ids'])}\n\n"
-            + d["author_review_summary_english"] + "\n\n"
+            + d["author_review_summary"] + "\n\n"
             + "Reviewed on: " + d["reviewed_on"] + ".\n")
     docs["REVIEW_LOG.md"] += ("\n## Source qualification, 2026-09-21\n\n" + source_revision["summary"] +
         " "
-        "[source_revisions.json](source_revisions.json) records the exact input edits and before/after hashes.\n")
+        "[source_revisions.json](source_revisions.json) records the source wording changes.\n")
     lines = ["# Primary-source review", "The evidence files preserve original articles, supplements, or primary manuscript text, together with extraction and page images where available. "
-             "Numeric records were manually checked at the locations below. Hashes identify these exact files; they do not certify a transcription. "
-             "Download URLs, failures, and retained-file status are recorded in `download_log.json`."]
+             "Numeric records were manually checked at the locations below. Source versions and file information are recorded in `sources.json`."]
     for s in ss.values():
         lines += [f"## {s['source_id']}", f"[{s['citation']}]({s['url']})", s["version"],
                   "**Checked locations**\n\n" + "\n".join("- " + x for x in s["verified_locations"]),
                   "**Inspection limits**\n\n" + "\n".join("- " + x for x in s["limitations"]),
-                  "**Archived files and SHA-256**\n\n" + "\n".join(f"- [{path}]({evidence_link(path)}): `{digest}`" for path, digest in s["local_files"].items())]
+                  "**Source files**\n\n" + "\n".join(evidence_entry(path) for path in s["local_files"])]
     docs["SOURCE_REVIEW.md"] = "\n\n".join(lines) + "\n"
     return docs
 

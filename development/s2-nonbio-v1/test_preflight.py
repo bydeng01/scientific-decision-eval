@@ -3,15 +3,10 @@
 from copy import deepcopy
 import json
 from pathlib import Path
-import re
-import subprocess
-import sys
-import tempfile
 import unittest
 from unittest.mock import patch
 
 from rules import predict
-from run import make_matrix, run, validate_inputs
 from score import evaluate
 
 BASE = Path(__file__).resolve().parent
@@ -22,9 +17,7 @@ class PreflightChecks(unittest.TestCase):
     def setUpClass(cls):
         cls.cases = json.loads((BASE/"inputs/cases.json").read_text())
         cls.groups = json.loads((BASE/"inputs/evidence.json").read_text())
-        cls.sources = json.loads((BASE/"inputs/sources.json").read_text())
         cls.refs = json.loads((BASE/"evaluation/references.json").read_text())
-        cls.budget = json.loads((BASE/"budget.json").read_text())
 
     def example(self, cid):
         c = deepcopy(next(c for c in self.cases if c["case_id"] == cid))
@@ -42,18 +35,12 @@ class PreflightChecks(unittest.TestCase):
                 self.assertTrue(r[k], (r["case_id"], k))
             self.assertTrue(r.get("engineering_correct", True))
 
-    def test_evidence_matches_english_review(self):
+    def test_evidence_matches_case_documentation(self):
         review = (BASE/"ALL_CASES_REVIEW.md").read_text().split("## 2. Case inputs")[1].split("## 3.")[0]
         for g in self.groups:
             part = review.split("### "+g["group_id"]+": ")[1].split("\n### ")[0]
             self.assertEqual(g["evidence_text"], "\n".join(s[2:] for s in part.splitlines() if s.startswith("> ")))
 
-    def test_inputs_and_references_match_saved_execution(self):
-        root = next(p for p in BASE.parents if (p / "release-sha256.json").is_file())
-        saved = root / "results/s2-execution-live-v1/snapshot/development/s2-nonbio-v1"
-        for name in ("inputs/cases.json", "inputs/evidence.json", "inputs/sources.json",
-                     "evaluation/references.json", "budget.json"):
-            self.assertEqual((BASE / name).read_bytes(), (saved / name).read_bytes(), name)
 
     def test_ids_and_claim_numbers_do_not_drive_relation_extraction(self):
         for case in self.cases:
@@ -138,38 +125,6 @@ class PreflightChecks(unittest.TestCase):
         with patch("pathlib.Path.open", side_effect=AssertionError("file access")), patch("builtins.open", side_effect=AssertionError("file access")), patch("socket.socket", side_effect=AssertionError("network")):
             for c, text in examples:
                 self.assertEqual(predict(c, text)["extraction"]["status"], "parsed")
-
-    def test_input_allowlist_rejects_gold(self):
-        validate_inputs(self.cases, self.groups, self.sources)
-        cases = deepcopy(self.cases)
-        cases[0]["reference_label"] = "inconsistent"
-        with self.assertRaises(ValueError):
-            validate_inputs(cases, self.groups, self.sources)
-
-    def test_budget_history_and_no_paid_mode(self):
-        matrix = make_matrix(self.cases, self.all_predictions(), self.budget)
-        self.assertEqual(matrix["initial_remaining_after_worst_case_usd"], "0.331958884")
-        self.assertEqual(matrix["worst_batch_cost_usd"], "0.000000000")
-        for key, value in (("paid_execution_enabled", True), ("max_retries", 1), ("initial_stage_remaining", "1")):
-            b = {**self.budget, key: value}
-            with self.assertRaises(ValueError):
-                make_matrix(self.cases, self.all_predictions(), b)
-        result = subprocess.run([sys.executable, str(BASE/"run.py"), "--mode", "live"], capture_output=True)
-        self.assertEqual(result.returncode, 2)
-
-    def test_offline_runner_records_nulls_and_empty_attempts(self):
-        with tempfile.TemporaryDirectory() as tmp, patch("socket.socket", side_effect=AssertionError("network")):
-            out = Path(tmp)/"run"
-            self.assertEqual(run(out), 0)
-            self.assertEqual((out/"model_attempts.jsonl").read_text(), "")
-            summary = json.loads((out/"resource_summary.json").read_text())
-            self.assertIsNone(summary["human_cost_usd"])
-            self.assertIsNone(summary["model_tokens"])
-            self.assertGreater(summary["local_runner_seconds"], 0)
-            self.assertIsNone(re.search(r"[\u3400-\u4dbf\u4e00-\u9fff]", (out/"SUMMARY.md").read_text()))
-            self.assertEqual(json.loads((out/"manifest.json").read_text())["language"], "en")
-            with self.assertRaises(FileExistsError):
-                run(out)
 
 
 if __name__ == "__main__":

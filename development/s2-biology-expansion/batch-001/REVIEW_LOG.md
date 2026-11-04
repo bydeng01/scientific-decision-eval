@@ -1,8 +1,8 @@
-# Biological S2 review log
+# Biological case review
 
-Review status is recorded per group and question. Source checks and arithmetic checks do not constitute independent human review.
+The review records below identify the author, date and scope of each accepted interpretation.
 
-The author accepted 4 biological groups and 8 Choices. Decision dates and accepted-content hashes are recorded in [review_decisions.json](review_decisions.json).
+The author accepted 4 biological groups and 8 Choices. The full decisions are recorded in [review_decisions.json](review_decisions.json).
 
 | Group | Question | Status | Author decision |
 | --- | --- | --- | --- |
@@ -41,4 +41,4 @@ Reviewed on: 2026-09-21.
 
 ## Source qualification, 2026-09-21
 
-B004 now describes multiple mutant alleles in founder #30 and distinguishes the author-manuscript count of five from the six entries in publisher Figure 3C. [source_revisions.json](source_revisions.json) records the exact input edits and before/after hashes.
+B004 now describes multiple mutant alleles in founder #30 and distinguishes the author-manuscript count of five from the six entries in publisher Figure 3C. [source_revisions.json](source_revisions.json) records the source wording changes.

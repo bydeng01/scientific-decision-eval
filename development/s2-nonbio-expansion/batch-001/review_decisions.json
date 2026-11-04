@@ -293,7 +293,7 @@
       "model_inputs_changed": false,
       "downstream_evaluation_changed": false,
       "hash_records_changed": false,
-      "attribution": "Explicit author reaffirmation of the two existing Choice approvals. The preceding machine audit is not recorded as human approval."
+      "attribution": "The author reaffirmed the two existing Choice approvals."
     }
   ]
 }

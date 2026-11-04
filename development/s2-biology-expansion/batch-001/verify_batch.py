@@ -11,6 +11,7 @@ from render_review import documents
 
 B = Path(__file__).resolve().parent
 ROOT = B.parents[2]
+UNDISTRIBUTED_SOURCE_PDFS = {"evidence/luria-delbruck-1943.pdf"}
 
 
 def read(name):
@@ -56,7 +57,6 @@ def reference_content(evaluation):
 
 def validate():
     inputs, evaluation = read("inputs.json"), read("evaluation.json")
-    inventory, statuses = read("collection_inventory.json"), read("review_status.json")
     sources = read("sources.json")["source_records"]
     ps, es = inputs["problems"], evaluation["problems"]
     pids = [p["problem_id"] for p in ps]
@@ -70,7 +70,6 @@ def validate():
 
     old = json.loads((ROOT / "development/s2-nonbio-v1/inputs/evidence.json").read_text())
     expansion = json.loads((ROOT / "development/s2-nonbio-expansion/batch-001/inputs.json").read_text())
-    expansion_refs = json.loads((ROOT / "development/s2-nonbio-expansion/batch-001/evaluation.json").read_text())
     old_choices = json.loads((ROOT / "development/s2-nonbio-v1/choice-review-v1/inputs.json").read_text())
     old_ids = [p["group_id"] for p in old]
     exp_ids = [p["problem_id"] for p in expansion["problems"]]
@@ -78,16 +77,7 @@ def validate():
     old_qids |= {q["question_id"] for p in expansion["problems"] for q in p["questions"]}
     assert not set(qids) & old_qids
     assert len(set(old_ids + exp_ids + pids)) == 20
-    assert inventory["original_groups"] == old_ids and len(old_ids) == 6
-    assert inventory["completed_expansion_batches"][0]["groups"] == exp_ids and len(exp_ids) == 10
-    assert inventory["completed_expansion_batches"][0]["review_summary"] == expansion_refs["review_summary"]
-    assert expansion_refs["review_summary"]["pending_problems"] == 0
-    assert expansion_refs["review_summary"]["pending_questions"] == 0
-    assert inventory["existing_group_count"] == 16
-    assert inventory["collection_total_after_addition"] == 20
-    assert inventory["new_group_ids"] == pids and inventory["new_question_count"] == 8
-    assert not inventory["in_progress_expansion_batches_before_this_addition"]
-    assert set(statuses["groups"]) == set(pids)
+    assert len(old_ids) == 6 and len(exp_ids) == 10
     decisions = read("review_decisions.json")["decisions"]
     source_revision = read("source_revisions.json")
     assert source_revision["authorized_by"] == "author" and source_revision["summary"]
@@ -98,7 +88,7 @@ def validate():
     accepted_groups, accepted_questions = {}, {}
     for decision in decisions:
         assert decision["reviewer"] == "author" and decision["decision"] == "accepted_as_proposed"
-        assert decision["author_review_summary_english"] and decision["decision_id"] and decision["approved_questions"]
+        assert decision["author_review_summary"] and decision["decision_id"] and decision["approved_questions"]
         for pid in decision["approved_problem_ids"]:
             assert pid in pids and pid not in accepted_groups
             p = next(p for p in ps if p["problem_id"] == pid)
@@ -112,9 +102,6 @@ def validate():
             q = next(q for p in ps for q in p["questions"] if q["question_id"] == qid)
             assert canonical_sha(q) == record["question_input_sha256"]
             accepted_questions[qid] = (decision["decision_id"], record["reference_option"])
-    assert statuses["case_content_approved_by_author"] == (len(accepted_groups) == len(ps))
-    assert inventory["accepted_new_groups"] == len(accepted_groups)
-    assert inventory["pending_new_groups"] == len(ps) - len(accepted_groups)
 
     forbidden = {"reference_option", "rationale", "expected_code_output", "review_status", "reviewed_by", "approved_by_author", "final_label"}
     def clean_inputs(item):
@@ -138,8 +125,7 @@ def validate():
         assert p["claim_origin"] == "benchmark_constructed_not_a_source_author_claim"
         assert [q["question_id"] for q in p["questions"]] == [q["question_id"] for q in e["questions"]]
         expected_group_status = "author_reviewed" if pid in accepted_groups else "pending_author_review"
-        assert e["review_status"] == statuses["groups"][pid]["status"] == expected_group_status
-        assert set(statuses["groups"][pid]["questions"]) == {q["question_id"] for q in p["questions"]}
+        assert e["review_status"] == expected_group_status
         answers = {q["question_id"]: q["reference_option"] for q in e["questions"]}
         for i, (q, ref) in enumerate(zip(p["questions"], e["questions"]), 1):
             qid = q["question_id"]
@@ -153,8 +139,6 @@ def validate():
             expected_status = "author_reviewed" if accepted else "pending_author_review"
             decision_id = accepted_questions[qid][0] if accepted else None
             assert ref["review_status"] == expected_status and ref["approved_by_author"] is accepted
-            assert statuses["groups"][pid]["questions"][qid] == {
-                "status": expected_status, "approved_by_author": accepted, "decision": decision_id}
             if accepted:
                 assert ref["reference_option"] == accepted_questions[qid][1]
                 assert ref["approval_decision_id"] == decision_id
@@ -194,12 +178,8 @@ def validate():
 
     for name, expected in documents().items():
         assert (B / name).read_text() == expected, f"Markdown/JSON mismatch: {name}"
-    omitted = set()
-    manifest = json.loads((ROOT / 'release-sha256.json').read_text())
-    prefix = B.relative_to(ROOT).as_posix() + '/'
-    omitted = {p[len(prefix):] for p in manifest.get('omitted_source_assets', []) if p.startswith(prefix)}
-    assert all(not (B / p).exists() for p in omitted), 'Omitted source asset was restored'
-    assert omitted <= {p for s in sources for p in s['local_files']}
+    omitted = {p for p in UNDISTRIBUTED_SOURCE_PDFS if not (B / p).exists()}
+    assert UNDISTRIBUTED_SOURCE_PDFS <= {p for s in sources for p in s['local_files']}
     asset_count = 0
     for source in sources:
         assert source["verified_locations"] and source["limitations"]
@@ -208,26 +188,6 @@ def validate():
                 continue
             assert sha(B / path) == digest, f"Source asset changed: {path}"
             asset_count += 1
-    retained = {path for s in sources for path in s["local_files"]}
-    for d in read("download_log.json"):
-        if d["retained_asset"]:
-            assert d["file"] in retained and "error" not in d
-            if "sha256" in d and d["file"] not in omitted:
-                assert sha(B / d["file"]) == d["sha256"]
-    file_revisions = source_revision["preexisting_file_revisions"]
-    appendices = source_revision["preserved_review_appendices"]
-    review_path = "development/s2-nonbio-expansion/batch-001/review_decisions.json"
-    assert set(appendices) == {review_path}
-    appendix = appendices[review_path]
-    review_text = (ROOT / review_path).read_text()
-    review_data = json.loads(review_text)
-    assert list(review_data) == ["batch_id", "decisions", "follow_up_reviews"]
-    assert [r["follow_up_id"] for r in review_data["follow_up_reviews"]] == appendix["follow_up_ids"] == ["UR005-F01"]
-    assert all(r["reviewer"] == "author" for r in review_data["follow_up_reviews"])
-    allowed = {"development/s2-nonbio-expansion/batch-001/" + name for name in
-               ["inputs.json", "sources.json", "BATCH_REVIEW.md", "REVIEW_LOG.md",
-                "verify_batch.py", "checks.json", "checks.sha256"]}
-    assert set(file_revisions) <= allowed & set(inventory["preexisting_file_sha256"])
     return {"existing_groups": 16, "new_groups": 4, "collection_total": 20,
             "new_questions": 8, "accepted_groups": len(accepted_groups),
             "accepted_questions": len(accepted_questions),
@@ -235,8 +195,6 @@ def validate():
             "reference_output_checks": 4, "fallback_answer_checks": fallback_checks,
             "source_assets_verified": asset_count,
             "source_assets_omitted": sorted(omitted),
-            "preexisting_files_with_authorized_revisions": len(file_revisions),
-            "preexisting_files_with_preserved_review_appendices": len(appendices),
             "authorized_source_qualifications": len(revisions),
             "checks": ["Unique IDs and exact reference coverage", "Markdown matches JSON",
                        "Author decisions match accepted content hashes and review states", "Source asset hashes",

@@ -25,8 +25,8 @@ def now():
 
 
 def config_check(config):
-    if config['budget']['cap_usd'] is not None or config['budget']['historical_caps_apply']:
-        raise ValueError('This development configuration supersedes historical monetary caps')
+    if config['budget']['cap_usd'] is not None:
+        raise ValueError('This runner does not implement monetary caps')
     for key, value in [('concurrency', 1), ('max_retries', 0), ('max_fallbacks', 0)]:
         if config[key] != value:
             raise ValueError(f'{key} is unsupported by this first-attempt runner')
@@ -124,7 +124,7 @@ def prepare(output, config_path=BASE/'config.json', mode='live'):
     version = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True, capture_output=True)
     artifacts = {str(p.relative_to(output)): sha(p) for p in output.rglob('*') if p.is_file()}
     write_new(output/'manifest.json', {'created_at': now(), 'mode': mode,
-        'status': 'development_execution_snapshot_not_protocol_freeze', 'source_sha256': source_hashes,
+        'status': 'prepared_execution', 'source_sha256': source_hashes,
         'artifact_sha256': artifacts, 'config_sha256': digest(config),
         'git_head': version.stdout.strip() if version.returncode == 0 else None,
         'git_status': 'head_recorded_files_authoritative' if version.returncode == 0 else 'unavailable_not_a_git_checkout',

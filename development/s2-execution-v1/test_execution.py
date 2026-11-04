@@ -174,7 +174,7 @@ class ExecutionTests(unittest.TestCase):
     def test_nested_reference_fields_are_rejected(self):
         fields = ('expected_option', 'reviewer', 'reviewed_on', 'review_attribution',
                   'approved_by_author', 'author_reviewed_question_ids', 'author_choice_review',
-                  'author_review_decision_id', 'author_review_summary_english',
+                  'author_review_decision_id', 'author_review_summary',
                   'case_content_approved_by_author', 'per_question_author_choice_review',
                   'approved_by_user', 'user_approved_question_ids', 'user_choice_review')
         for field in fields:

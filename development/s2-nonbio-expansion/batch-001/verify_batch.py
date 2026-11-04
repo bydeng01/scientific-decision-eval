@@ -11,6 +11,11 @@ from pathlib import Path
 
 B = Path(__file__).resolve().parent
 ROOT = B.parents[2]
+UNDISTRIBUTED_SOURCE_PDFS = {
+    'evidence/cloud-2014-report.pdf',
+    'evidence/metrology-1510.07866v3.pdf',
+    'evidence/paired-fixed-1806.01871v1.pdf',
+}
 
 
 def read(name):
@@ -49,14 +54,13 @@ def reviewed_input_sha(problem, revisions, decision_id):
 
 
 def verify_content():
-    inputs, evaluation, sources, inventory = [read(n) for n in ["inputs.json", "evaluation.json", "sources.json", "existing_inventory.json"]]
+    inputs, evaluation, sources = [read(n) for n in ["inputs.json", "evaluation.json", "sources.json"]]
     ps=inputs['problems']; es=evaluation['problems']; ss=sources['source_records']
-    omitted = set()
-    manifest = json.loads((ROOT / 'release-sha256.json').read_text())
-    prefix = B.relative_to(ROOT).as_posix() + '/'
-    omitted = {p[len(prefix):] for p in manifest.get('omitted_source_assets', []) if p.startswith(prefix)}
-    assert all(not (B / p).exists() for p in omitted), 'Omitted source asset was restored'
-    assert omitted <= {f for s in ss for f in s['local_files']}
+    omitted = {p for p in UNDISTRIBUTED_SOURCE_PDFS if not (B / p).exists()}
+    assert UNDISTRIBUTED_SOURCE_PDFS <= {f for s in ss for f in s['local_files']}
+    source_hashes = {path: digest for source in ss for path, digest in source.get('local_file_sha256', {}).items()}
+    for path in UNDISTRIBUTED_SOURCE_PDFS - omitted:
+        assert sha(B / path) == source_hashes[path], f'Source asset changed: {path}'
     pids=[p['problem_id'] for p in ps]
     qids=[q['question_id'] for p in ps for q in p['questions']]
     sids=[s['source_id'] for s in ss]
@@ -69,8 +73,9 @@ def verify_content():
     assert sources['newly_introduced_source_families']==9
     old= json.loads((ROOT/'development/s2-nonbio-v1/choice-review-v1/inputs.json').read_text())
     oldq={q['question_id'] for q in old['questions']}
+    old_groups={q['group_id'] for q in old['questions']}
     assert not set(qids)&oldq
-    assert not set(pids)&set(inventory['current_groups'])
+    assert not set(pids)&old_groups
     decisions=read('review_decisions.json')['decisions']
     source_revision = read('source_revisions.json')
     assert source_revision['authorized_by'] == 'author' and source_revision['summary']
@@ -121,7 +126,7 @@ def verify_content():
                          'author_prepared_partially_accepted' if any(q['question_id'] in accepted_questions for q in p['questions']) else
                          'author_prepared_pending_review')
         assert e['review_status']==expected_status
-        assert all(x in inventory['current_groups'] for x in e['closest_existing_problem_ids'])
+        assert all(x in old_groups for x in e['closest_existing_problem_ids'])
         block=doc.split(f"## {pid} — ",1)[1].split('\n<a id=',1)[0]
         assert p['title'] in block
         assert f"Status: {expected_status}." in block

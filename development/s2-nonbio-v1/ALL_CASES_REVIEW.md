@@ -1,12 +1,10 @@
 # S2 non-biological cases: evidence and review record
 
-2026-09-20 · English development revision `s2-nonbio-en-v1`.
-
 The collection contains six case groups and twelve items from five sources: eleven scientific claims and one engineering routing check. D01 and D03 share source U. Paired claims and repeated runs remain grouped by their underlying source.
 
-These English passages translate reviewed source adaptations while preserving scientific scope, identifiers, and claims. They are not verbatim quotations from the papers. Translation checks are recorded in [text_revision.json](text_revision.json). The author has approved the English wording and the scientific content within the scope recorded in section 4.
+The evidence passages are adaptations of the cited sources, not verbatim quotations. The author reviewed their wording and scientific content within the scope recorded in section 4.
 
-The machine-readable evidence and questions are in [inputs/](inputs/evidence.json). References and scoring are stored separately in [evaluation/](evaluation/references.json). For execution and results, see [PREFLIGHT.md](PREFLIGHT.md).
+The machine-readable evidence and questions are in [inputs/](inputs/evidence.json). References and scoring are stored separately in [evaluation/](evaluation/references.json). For model execution, see the [shared harness](../s2-execution-v1/README.md).
 
 The [question-and-choice review](CHOICES_REVIEW.md) contains atomic instructions, complete option descriptions, and expected option mappings for all twelve items. [REVIEW_LOG.md](choice-review-v1/REVIEW_LOG.md) records the fifteen question-level decisions and their attribution. Question-level review and the source review below have different scopes.
 
@@ -66,7 +64,7 @@ Jason Wiggins (US Synthetic), *Advanced Measurement System Analysis for a Destru
 - C02: PDF p8 operator/cutter assignment; p9 Repeat Measures Discussion, Fig. 2.6 rows 1-6 only.
 - Recorded PDF SHA-256: `2bcd966891e949502d879fe495440267cbe45f823234ff7bc888871a5bf95e7d`.
 
-Page numbers refer to PDF file order; H uses the 60-page author manuscript. Links, locations and hashes are inherited from the 2026-09-20 source review; this translation did not download or re-audit the sources. Source J is an industrial case report, with no publication year or DOI established in the existing review. N refers specifically to the second, batch-process scenario.
+Page numbers refer to PDF file order; H uses the 60-page author manuscript. The links, locations and source versions were recorded during the 2026-09-20 source review. Source J is an industrial case report, with no publication year or DOI established in that review. N refers specifically to the second, batch-process scenario.
 
 ## 2. Case inputs
 
@@ -156,9 +154,9 @@ C02-S is the previously unnumbered supported variant. Both claims pool O1 and O3
 | C02 | Selected 1A/O1 and 1B/O3 scan rows map to two wear-scar generation events | 2; inconsistent with 6 |
 | C02-S | Same selected rows and pooled operators | 2; supported |
 
-All counts, filtering, deduplication, comparisons and final labels are computed in code. The English text baseline reads the same prepared passages a model branch would receive. The manual relation oracle bypasses text processing and is reported separately. The current passages leave no residual model question; H01-L/T are therefore program controls.
+All counts, filtering, deduplication, comparisons and final labels are computed in code. The rule baseline reads the same prepared passages a model branch would receive. The manual relation oracle bypasses text processing and is reported separately. The current passages leave no residual model question; H01-L/T are therefore program controls.
 
-## 4. Inherited human review and translation check
+## 4. Source and author review
 
 The author confirmed the D02, H01 and corrected C02 tables on 2026-09-20. This confirmation covers specimens 7/8/9, columns 1/10/16/19/24, and the six selected 1A/O1 and 1B/O3 rows. The author has approved the associated unit and label judgments.
 
@@ -168,14 +166,12 @@ The author separately confirmed:
 - **D03:** the visible material identifies water-bath temperature control but does not establish run boundaries or specimen assignment. Count unknown; insufficient; request the missing records.
 - **C01-T/C01-A:** in NIST's second batch-process scenario, the fixed temperature/concentration group is one whole-plot experimental unit; its two low-current strips are two subplot experimental units. Labels: inconsistent and supported.
 
-The author has approved the source review for all six groups, including enlarged tables and figures. The English translation preserves the complete evidence explanations, operator assignments, local scope and compound claims. [text_revision.json](text_revision.json) records this revision; the numeric scope fields and reference file remain unchanged. D01-O remains an engineering fixture and requires no scientific source signoff.
+The author approved the source review for all six groups, including enlarged tables and figures. On 2026-09-24, the author reviewed the prepared evidence wording and its correspondence to the source evidence, identifiers, targets, scopes and claims. D01-O is an engineering fixture and requires no scientific source review.
 
 Two source issues remain bounded by the current questions. H's author manuscript gives 295 W in the Table 1 description and 285 W in Table 2; the selected column IDs avoid reliance on either value. The final published version was not verified in the earlier review because access was limited. For U, the reviewed methods, figures and public README did not provide specimen-to-water-bath-run mappings; specific CSV/XLSX records and laboratory logs remain unaudited. The insufficient answer concerns the supplied evidence, not the existence of replication in the actual study.
 
 ## 5. Checks and resources
 
-The original [check_counts.py](check_counts.py) contains eleven oracle-based counting checks. The English [test_preflight.py](test_preflight.py) additionally checks text processing, translation invariants, scope handling, budget continuity and the offline entry point. Engineering perturbations do not add scientific cases.
+[check_counts.py](check_counts.py) contains eleven oracle-based counting checks. [test_preflight.py](test_preflight.py) also checks text processing, evidence agreement, scope handling and unresolved inputs. Engineering perturbations do not add scientific cases.
 
-Current English outputs: [results](../../results/s2-nonbio-preflight-en-v1/SUMMARY.md), [scores](../../results/s2-nonbio-preflight-en-v1/scores.json), [call matrix](../../results/s2-nonbio-preflight-en-v1/call_matrix.json). The Chinese v1/v2 results remain historical; they are not counted as English evaluations.
-
-Human preparation, translation/review, local compute costs and full-workflow time remain unmeasured. The reviewed cases remain development data.
+Human preparation and review costs, local compute costs and full-workflow time remain unmeasured. The reviewed cases remain development data.

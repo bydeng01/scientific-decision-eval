@@ -1,6 +1,6 @@
 # Primary-source review
 
-The evidence files preserve original articles, supplements, or primary manuscript text, together with extraction and page images where available. Numeric records were manually checked at the locations below. Hashes identify these exact files; they do not certify a transcription. Download URLs, failures, and retained-file status are recorded in `download_log.json`.
+The evidence files preserve original articles, supplements, or primary manuscript text, together with extraction and page images where available. Numeric records were manually checked at the locations below. Source versions and file information are recorded in `sources.json`.
 
 ## BIO-EXP-2012
 
@@ -19,17 +19,17 @@ Published article and linked Supplemental Table S1 (.s007).
 - No individual pedigree was reconstructed. Four F1 weaned litters are not treated as a complete register of all injected F0 dams.
 - The source's mechanistic and toxicological claims are not benchmark reference conclusions. The generational classification concerns the original exposure window, not measured chemical absence.
 
-**Archived files and SHA-256**
+**Source files**
 
-- [evidence/exposure-2012.html](evidence/exposure-2012.html): `d85bf597685b10ce3df85d47b907a5709594d87baeec02f683bac7f7a2c1e3b4`
-- [evidence/exposure-2012.pdf](evidence/exposure-2012.pdf): `cccbe5e282e604e5134ea0035b285b68ac4d54f210fe7c816ad12c8d81339cdc`
-- [evidence/exposure-2012.txt](evidence/exposure-2012.txt): `6d8f48d2c043f51c11acb145d7bf42dbc262d32db05484981d0046ba51a7d235`
-- [evidence/exposure-2012-p02.png](evidence/exposure-2012-p02.png): `1ae81c90299fa747f75b086c5c73acdf4a0ee11ff5c956cd1170a773e75a3cef`
-- [evidence/exposure-2012-p09.png](evidence/exposure-2012-p09.png): `17b2828ebb500888eeece66091bf5d3319ce7d6866f63dcc315e50c488df503a`
-- [evidence/exposure-2012-tableS1.pdf](evidence/exposure-2012-tableS1.pdf): `3384fe16a88043988db7acad85fd884ae7873a4cb28f9a12fe747c3ee47fb20c`
-- [evidence/exposure-2012-tableS1.txt](evidence/exposure-2012-tableS1.txt): `5092fcf7fd58b90a98c31be4508236ec47da340e508d95dab204d201b480c030`
-- [evidence/exposure-2012-tableS1-p01.png](evidence/exposure-2012-tableS1-p01.png): `d41f0ac039d7050f5b628c10d3160d36a0552194de869eb7e112619bc5997f53`
-- [evidence/exposure-2012-tableS1-p02.png](evidence/exposure-2012-tableS1-p02.png): `1ddc8b918114048a596b8ec4b1d56994cb622bfd16e1371568a2ac2994bb789f`
+- [evidence/exposure-2012.html](evidence/exposure-2012.html)
+- [evidence/exposure-2012.pdf](evidence/exposure-2012.pdf)
+- [evidence/exposure-2012.txt](evidence/exposure-2012.txt)
+- [evidence/exposure-2012-p02.png](evidence/exposure-2012-p02.png)
+- [evidence/exposure-2012-p09.png](evidence/exposure-2012-p09.png)
+- [evidence/exposure-2012-tableS1.pdf](evidence/exposure-2012-tableS1.pdf)
+- [evidence/exposure-2012-tableS1.txt](evidence/exposure-2012-tableS1.txt)
+- [evidence/exposure-2012-tableS1-p01.png](evidence/exposure-2012-tableS1-p01.png)
+- [evidence/exposure-2012-tableS1-p02.png](evidence/exposure-2012-tableS1-p02.png)
 
 ## BIO-LD-1943
 
@@ -50,14 +50,14 @@ Scan of the original 21-page article; public Pennsylvania State University mirro
 - OCR reading order is unreliable for the tables; the numeric transcription uses the rendered scan.
 - No exact mutation-origin allocation, mutation-rate estimate, or new significance test is produced.
 
-**Archived files and SHA-256**
+**Source files**
 
-- [evidence/luria-delbruck-1943.pdf](evidence/luria-delbruck-1943.pdf): `36f6457c5f4aa55faed9fca9af990df23d9eac2e5ab3b131c61526d2733dbea9`
-- [evidence/luria-delbruck-1943.txt](evidence/luria-delbruck-1943.txt): `72e829b27d5d4c978fa57b974554f9e58d0c421aafcc2b0bd04625c0c71a303a`
-- [evidence/luria-delbruck-1943-p03.png](evidence/luria-delbruck-1943-p03.png): `eacfe1055cb6b834c767d7a5d6a3f661113113dcae121a4cf837ba2366d735fc`
-- [evidence/luria-delbruck-1943-p12.png](evidence/luria-delbruck-1943-p12.png): `89197ad6a45b57e47c8af92d97a4aa71d624d1277f6ab97503b108e5398cc19f`
-- [evidence/luria-delbruck-1943-p13.png](evidence/luria-delbruck-1943-p13.png): `47062fbd4c15874c47b43f48ccf49e946b7a1ae274414ab447578d6c687ff101`
-- [evidence/luria-delbruck-1943-p14.png](evidence/luria-delbruck-1943-p14.png): `454da6aa0b45bcbee721a699ddaf584bbde7c8cf96ec39acdf6adf2bd11ce60e`
+- `evidence/luria-delbruck-1943.pdf` (not distributed)
+- [evidence/luria-delbruck-1943.txt](evidence/luria-delbruck-1943.txt)
+- [evidence/luria-delbruck-1943-p03.png](evidence/luria-delbruck-1943-p03.png)
+- [evidence/luria-delbruck-1943-p12.png](evidence/luria-delbruck-1943-p12.png)
+- [evidence/luria-delbruck-1943-p13.png](evidence/luria-delbruck-1943-p13.png)
+- [evidence/luria-delbruck-1943-p14.png](evidence/luria-delbruck-1943-p14.png)
 
 ## BIO-RNA-2015
 
@@ -76,13 +76,13 @@ Published article and original Additional file 10 (JPEG).
 - The study also provides individual libraries. Their existence is retained in the evidence; the benchmark claim is explicitly restricted to the pooled arm.
 - No differential-expression analysis is rerun, and no general claim about pooling accuracy or scalar effective sample size is made.
 
-**Archived files and SHA-256**
+**Source files**
 
-- [evidence/pooling-2015.html](evidence/pooling-2015.html): `e7ba3d787776bc5b33851f6f6b950933d41d730e5bf713fbb14659b93cb6d243`
-- [evidence/pooling-2015.pdf](evidence/pooling-2015.pdf): `8799a5db1301fd1a876aa680a52ebc249d8c181700ad4d384c5145e8d4caecd2`
-- [evidence/pooling-2015.txt](evidence/pooling-2015.txt): `f5f41285d6eccdefee2bf2a5b8edd45cd55801599584993a580a876261e4d922`
-- [evidence/pooling-2015-p06.png](evidence/pooling-2015-p06.png): `5938be44d9365edf4e6c8ef059a480e6c607b2ed3b5ad13d18610bd88d1119cd`
-- [evidence/pooling-2015-design.jpeg](evidence/pooling-2015-design.jpeg): `198df2af56ffe2f85c3a6557e77e34521e482cd039b71555280eb72de47fdf31`
+- [evidence/pooling-2015.html](evidence/pooling-2015.html)
+- [evidence/pooling-2015.pdf](evidence/pooling-2015.pdf)
+- [evidence/pooling-2015.txt](evidence/pooling-2015.txt)
+- [evidence/pooling-2015-p06.png](evidence/pooling-2015-p06.png)
+- [evidence/pooling-2015-design.jpeg](evidence/pooling-2015-design.jpeg)
 
 ## BIO-TYR-2014
 
@@ -105,7 +105,7 @@ NCBI BioC XML of PMC4166609 / NIHMS627582; primary author-manuscript text.
 - The Results and Discussion contain inconsistent insertion/deletion or allele-effect wording for C57BL/6N mouse #14; that sequence-level interpretation is excluded.
 - The 5% reporting threshold does not enumerate every allele or cell. No F1 sequence dataset was reanalysed.
 
-**Archived files and SHA-256**
+**Source files**
 
-- [evidence/mosaic-2014-bioc.xml](evidence/mosaic-2014-bioc.xml): `a590357a37e0e4d5c1d718d85b51f428ddd0139595d030aff7ea1ab6791d0973`
-- [evidence/mosaic-2014-bioc.txt](evidence/mosaic-2014-bioc.txt): `e2d16d4a2524663fbc89400d7c2603fe8bad9b65ed1844a7faba320818b1d0e2`
+- [evidence/mosaic-2014-bioc.xml](evidence/mosaic-2014-bioc.xml)
+- [evidence/mosaic-2014-bioc.txt](evidence/mosaic-2014-bioc.txt)

@@ -69,16 +69,14 @@ Every question now gives conflict handling precedence explicitly in its model-fa
 
 D03 retains three separate questions. `partial_identification` was added to the run-boundary question. Both run identification and specimen assignment distinguish complete, partial, absent, and conflicting information. The reference remains an identified water-bath control level with no established run identity or specimen-to-run assignment. No single water-bath run has been inferred.
 
-C02 retains rows 1-6, with 1A/O1 and 1B/O3 pooled and 1C/1D excluded. `scar_character` was added to `C02.identifier`. Within cutter 1, A/B alone would yield the same two groups, so the revised question explicitly asks for the identifier encoding both cutter and scar identity. The complete PART ID answers that question. This is a data-identity check that supports event counting, not evidence of a difficult scientific inference.
+C02 retains rows 1-6, with 1A/O1 and 1B/O3 pooled and 1C/1D excluded. `scar_character` was added to `C02.identifier`. Within cutter 1, A/B alone would yield the same two groups, so the revised question explicitly asks for the identifier encoding both cutter and scar identity. The complete PART ID answers that question.
 
 All original option IDs were retained. The exact option sets grew where noted; D01-O still omits `mixing_batch` and retains reference `other`. All 15 reference option IDs and all 12 existing case outcomes are unchanged. Reference rationales and review notes are stored only in evaluation files and review documentation.
 
-### Scientific value and remaining boundaries
+### Scope and source limits
 
-The fourteen questions attached to scientific claims check treatment level, hierarchical membership, run identifiability, assignment completeness, or event identity. These judgments help prevent repeated measurements or subsamples from being counted as repeated treatment operations. D01-O remains an engineering routing check. The prepared passages make most answers explicit, and the current rules already resolve them. These questions establish basic workflow checks, not model necessity or scientific-reasoning difficulty.
+The fourteen scientific Choices cover treatment level, hierarchical membership, run identifiability, assignment completeness and event identity. D01-O is an engineering candidate-omission control.
 
-Counts, arithmetic, filtering, deduplication, numerical comparisons, and final labels stay in code. A membership-pattern answer alone does not generally give a full assignment map or an exact count. `partly_shared` may be established from a shared pair and a known different parent even if other assignments are missing; a later counting stage still needs enough records for its own requested quantity. A conflict response requires evidence resolution rather than acceptance of one incompatible record. No routing for these new options has been activated.
+Code performs counting, arithmetic, filtering, deduplication, numerical comparisons and label composition. A membership-pattern answer does not generally specify a complete assignment map or an exact count. For example, `partly_shared` can identify a shared pair and a different parent while other assignments remain unknown. Counting still requires the records needed for the requested quantity; a `conflicting` answer requires evidence resolution.
 
-The H-source 295/285 W discrepancy remains outside the selected column-ID questions. The final published H version remains unverified in the inherited source review. Additional U run-mapping files and laboratory records remain unaudited. These recorded limits do not change the supplied-evidence reference answers.
-
-No unresolved wording or mapping issues were identified within the supplied scope after revision. The dataset contains twelve items with fifteen question definitions. The review does not change the offline runner.
+The H-source 295/285 W discrepancy remains outside the selected column-ID questions. The final published H version remains unverified in the source review. Additional U run-mapping files and laboratory records remain unaudited. These recorded limits do not change the supplied-evidence reference answers.

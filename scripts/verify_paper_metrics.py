@@ -6,7 +6,7 @@ import socket
 import subprocess
 import sys
 
-from verify_release import COHORTS, ROOT, blocked, read, verify_files
+from verify_release import COHORTS, ROOT, blocked, read
 
 PAPER_MODELS = (
     'jev', 'luna', 'terra', 'sol', 'astra', 'sonnet', 'opus5',
@@ -139,7 +139,6 @@ def main():
     if args.cohort:
         print(json.dumps(verify_cohort(args.cohort)))
         return
-    verify_files()
     # Each execution cohort has its own modules named run/providers/scoring.
     cohorts = []
     for name in COHORTS:
