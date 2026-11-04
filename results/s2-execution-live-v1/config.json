@@ -1,14 +1,9 @@
 {
   "version": "s2-execution-dev-v1",
-  "status": "development_not_frozen",
+  "status": "development_evaluation",
   "prepared_on": "2026-09-21",
   "budget": {
-    "policy": "no_monetary_cap_requested_by_user",
-    "cap_usd": null,
-    "historical_caps_apply": false,
-    "instruction_date": "2026-09-21",
-    "historical_ledger": "development/s2-nonbio-v1/budget.json",
-    "historical_accounting": "preserved; do not combine old estimates with new measured charges"
+    "cap_usd": null
   },
   "repetitions": 5,
   "concurrency": 1,

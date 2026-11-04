@@ -1,6 +1,6 @@
 # Biological S2 case review
 
-The collection contains 16 non-biological groups and 4 biological groups: **20 total**. Author-reviewed biological references cover 4 groups and 8 Choices. Review attribution for the original and non-biological expansion groups is recorded in their case packages.
+This package contains 4 biological cases and 8 Choices. The author reviewed all 4 cases and 8 reference answers.
 
 | Group | Scientific distinction | Questions | Status |
 | --- | --- | --- | --- |

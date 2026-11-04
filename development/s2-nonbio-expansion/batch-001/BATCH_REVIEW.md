@@ -8,7 +8,7 @@ The incorrect claims below are constructed for this benchmark. They are not clai
 
 The per-problem sections retain source limitations and inference boundaries alongside the accepted questions and references.
 
-`checks.json` records structural and arithmetic validation. These checks do not independently validate source annotations or scientific references.
+Run `verify_batch.py` to check the case definitions, reference coverage and deterministic calculations. Source-review scope is recorded with each case.
 
 | Problem | Scientific decision |
 |---|---|

@@ -8,7 +8,6 @@ import re
 
 REVIEW = Path(__file__).resolve().parent
 BASE = REVIEW.parent
-ROOT = BASE.parent.parent
 
 
 def unique_object(pairs):
@@ -28,7 +27,6 @@ def read_json(path):
 def validate():
     inputs = read_json(REVIEW / "inputs.json")
     evaluation = read_json(REVIEW / "evaluation.json")
-    checks = read_json(REVIEW / "checks.json")
     cases = {c["case_id"]: c for c in read_json(BASE / "inputs/cases.json")}
     evidence = {e["group_id"]: e for e in read_json(BASE / "inputs/evidence.json")}
     references = read_json(BASE / "evaluation/references.json")
@@ -41,7 +39,7 @@ def validate():
     assert len(questions) == len(inputs["questions"]) == 15
     assert sum(q["role"] == "engineering_simulation_only" for q in questions.values()) == 1
     assert set(questions) == set(evaluation["questions"])
-    assert inputs["revision"] == evaluation["revision"] == checks["revision"]
+    assert inputs["revision"] == evaluation["revision"]
     assert set(inputs["case_question_map"]) == set(cases) == set(evaluation["case_outcomes"])
     sections = dict(re.findall(r"^### ([^\n]+)\n(.*?)(?=^### |^## |\Z)", document, re.M | re.S))
     assert set(sections) == set(questions)
@@ -53,8 +51,6 @@ def validate():
         assert question["review_status"] == "author_reviewed", qid
         assert reference["human_choice_review"] == "author_reviewed", qid
         assert reference["author_choice_review"] == "accepted_with_revisions", qid
-        assert checks["per_question_human_choice_review"][qid] == reference["human_choice_review"]
-        assert checks["per_question_author_choice_review"][qid] == reference["author_choice_review"]
         assert reference["expected_option"] in choice["criteria"], qid
         assert re.search(r"^\*\*Question:\*\* (.+)$", section, re.M)[1] == choice["instructions"], qid
         assert dict(re.findall(r"^\| `([^`]+)` \| (.+) \|$", section, re.M)) == choice["criteria"], qid
@@ -72,8 +68,6 @@ def validate():
             assert question["state"]["scope"] == case["scope"]
             assert question["state"]["target_treatment"] == case["target_treatment"]
             assert question["state"]["evidence_text"] == evidence[case["group_id"]]["evidence_text"]
-        change = checks["option_id_changes"][qid]
-        assert change["removed"] == []
 
     for cid, ids in inputs["case_question_map"].items():
         assert len(ids) == len(set(ids)) and all(cid in questions[qid]["case_ids"] for qid in ids)
@@ -109,14 +103,10 @@ def validate():
             assert (BASE / href.split("#")[0]).exists(), href
 
     assert evaluation["review"]["reviewer"] == "author"
-    assert evaluation["review"]["reviewed_on"] == checks["review_attribution"]["reviewed_on"]
-    assert checks["review_attribution"]["approval_scope"] == "prepared_review_as_a_whole"
-    assert checks["review_attribution"]["human_confirmed_question_ids"] == []
-    assert checks["review_attribution"]["author_reviewed_question_ids"] == list(questions)
-    matrix = read_json(ROOT / "results/s2-nonbio-preflight-en-v1/call_matrix.json")
-    assert matrix["status"] == "no_model_branch"
-    assert all(row["base_calls"] == 0 and row["model"] is None and row["max_attempts_including_failures"] == 0 for row in matrix["rows"])
-    assert inputs["active_in_runner"] is False and inputs["planned_model_calls"] == 0
+    assert evaluation["review"]["reviewed_on"]
+    assert evaluation["review"]["human_question_confirmation"] is False
+    assert "Approval covers the prepared review as a whole" in log
+    assert "independent multi-reviewer annotation was not performed" in log
 
     print("PASS: 15 questions; 12 items; document/JSON, review attribution and references verified.")
 

@@ -4,9 +4,9 @@
 
 The collection contains six case groups and twelve items from five sources: eleven scientific claims and one engineering routing check. D01 and D03 share source U. Paired claims and repeated runs remain grouped by their underlying source.
 
-These English passages translate reviewed source adaptations while preserving scientific scope, identifiers, and claims. They are not verbatim quotations from the papers. Translation checks are recorded in [text_revision.json](text_revision.json). The author has approved the English wording and the scientific content within the scope recorded in section 4.
+These English passages translate reviewed source adaptations while preserving scientific scope, identifiers, and claims. They are not verbatim quotations from the papers. The author has approved the English wording and the scientific content within the scope recorded in section 4.
 
-The machine-readable evidence and questions are in [inputs/](inputs/evidence.json). References and scoring are stored separately in [evaluation/](evaluation/references.json). For execution and results, see [PREFLIGHT.md](PREFLIGHT.md).
+The machine-readable evidence and questions are in [inputs/](inputs/evidence.json). References and scoring are stored separately in [evaluation/](evaluation/references.json). For model execution, see the [shared harness](../s2-execution-v1/README.md).
 
 The [question-and-choice review](CHOICES_REVIEW.md) contains atomic instructions, complete option descriptions, and expected option mappings for all twelve items. [REVIEW_LOG.md](choice-review-v1/REVIEW_LOG.md) records the fifteen question-level decisions and their attribution. Question-level review and the source review below have different scopes.
 
@@ -168,14 +168,12 @@ The author separately confirmed:
 - **D03:** the visible material identifies water-bath temperature control but does not establish run boundaries or specimen assignment. Count unknown; insufficient; request the missing records.
 - **C01-T/C01-A:** in NIST's second batch-process scenario, the fixed temperature/concentration group is one whole-plot experimental unit; its two low-current strips are two subplot experimental units. Labels: inconsistent and supported.
 
-The author has approved the source review for all six groups, including enlarged tables and figures. The English translation preserves the complete evidence explanations, operator assignments, local scope and compound claims. [text_revision.json](text_revision.json) records this revision; the numeric scope fields and reference file remain unchanged. D01-O remains an engineering fixture and requires no scientific source signoff.
+The author has approved the source review for all six groups, including enlarged tables and figures. The English translation preserves the complete evidence explanations, operator assignments, local scope and compound claims. The English wording and its correspondence to the source evidence, source IDs, targets, scopes and claims were reviewed by the author on 2026-09-24. The numeric scope fields and reference answers were preserved. D01-O remains an engineering fixture and requires no scientific source signoff.
 
 Two source issues remain bounded by the current questions. H's author manuscript gives 295 W in the Table 1 description and 285 W in Table 2; the selected column IDs avoid reliance on either value. The final published version was not verified in the earlier review because access was limited. For U, the reviewed methods, figures and public README did not provide specimen-to-water-bath-run mappings; specific CSV/XLSX records and laboratory logs remain unaudited. The insufficient answer concerns the supplied evidence, not the existence of replication in the actual study.
 
 ## 5. Checks and resources
 
-The original [check_counts.py](check_counts.py) contains eleven oracle-based counting checks. The English [test_preflight.py](test_preflight.py) additionally checks text processing, translation invariants, scope handling, budget continuity and the offline entry point. Engineering perturbations do not add scientific cases.
-
-Current English outputs: [results](../../results/s2-nonbio-preflight-en-v1/SUMMARY.md), [scores](../../results/s2-nonbio-preflight-en-v1/scores.json), [call matrix](../../results/s2-nonbio-preflight-en-v1/call_matrix.json). The Chinese v1/v2 results remain historical; they are not counted as English evaluations.
+The original [check_counts.py](check_counts.py) contains eleven oracle-based counting checks. The English [test_preflight.py](test_preflight.py) additionally checks text processing, evidence agreement, scope handling and unresolved inputs. Engineering perturbations do not add scientific cases.
 
 Human preparation, translation/review, local compute costs and full-workflow time remain unmeasured. The reviewed cases remain development data.

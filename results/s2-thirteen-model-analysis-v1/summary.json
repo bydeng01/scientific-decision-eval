@@ -1,5 +1,4 @@
 {
-  "analysis_script_sha256": "44d66924e1a10435889eac09d9d41b92070ee514958b619f289d38739641bda9",
   "code_only": {
     "scientific_choices": {
       "accuracy": 0.5,
@@ -32,23 +31,7 @@
         "source_report_created_at": "2026-09-21T07:43:31.276123+00:00",
         "unfinished_jobs": []
       },
-      "verification": {
-        "all_original_run_files_unchanged": true,
-        "attempt_artifacts": 750,
-        "code_outputs_rederived": 20,
-        "git_head": null,
-        "git_status": "unavailable_not_a_git_checkout",
-        "null_fields_preserved": 143,
-        "oracle_groups_exact": 20,
-        "prepared_artifacts": 80,
-        "prepared_inputs_equal_current_loader": true,
-        "reparsed_predictions": 250,
-        "saved_references_equal_current_loader": true,
-        "score_objects_equal": 5,
-        "source_files": 151,
-        "source_report": "results/s2-execution-extension-live-v1/reports/20260921T074331334719Z.json",
-        "source_report_sha256": "733e5eaf292b47fa2c576a6a868765ff07358edb1da8475b0e8f70b9f749eb62"
-      }
+      "report": "results/s2-execution-extension-live-v1/reports/20260921T074331334719Z.json"
     },
     "glm_kimi": {
       "execution": {
@@ -69,23 +52,7 @@
         "source_report_created_at": "2026-09-21T08:21:55.198724+00:00",
         "unfinished_jobs": []
       },
-      "verification": {
-        "all_original_run_files_unchanged": true,
-        "attempt_artifacts": 300,
-        "code_outputs_rederived": 20,
-        "git_head": null,
-        "git_status": "unavailable_not_a_git_checkout",
-        "null_fields_preserved": 34,
-        "oracle_groups_exact": 20,
-        "prepared_artifacts": 80,
-        "prepared_inputs_equal_current_loader": true,
-        "reparsed_predictions": 100,
-        "saved_references_equal_current_loader": true,
-        "score_objects_equal": 2,
-        "source_files": 151,
-        "source_report": "results/s2-execution-glm-kimi-live-v1/reports/20260921T082155221144Z.json",
-        "source_report_sha256": "fff0864272e23287657855e6e88a8153987c25c7696dce110b8cd62aa9280efc"
-      }
+      "report": "results/s2-execution-glm-kimi-live-v1/reports/20260921T082155221144Z.json"
     },
     "original": {
       "execution": {
@@ -106,23 +73,7 @@
         "source_report_created_at": "2026-09-21T06:35:48.688937+00:00",
         "unfinished_jobs": []
       },
-      "verification": {
-        "all_original_run_files_unchanged": true,
-        "attempt_artifacts": 900,
-        "code_outputs_rederived": 20,
-        "git_head": null,
-        "git_status": "unavailable_not_a_git_checkout",
-        "null_fields_preserved": 179,
-        "oracle_groups_exact": 20,
-        "prepared_artifacts": 78,
-        "prepared_inputs_equal_current_loader": true,
-        "reparsed_predictions": 300,
-        "saved_references_equal_current_loader": true,
-        "score_objects_equal": 6,
-        "source_files": 149,
-        "source_report": "results/s2-execution-live-v1/reports/20260921T063548757325Z.json",
-        "source_report_sha256": "0ca97386c26007be84af032cef49b018d51b370bbf123a47ff6b7505ca7ad21b"
-      }
+      "report": "results/s2-execution-live-v1/reports/20260921T063548757325Z.json"
     }
   },
   "cost": {
@@ -10945,16 +10896,5 @@
       "denominator": 1300
     },
     "successful_requests": 597
-  },
-  "verification": {
-    "attempt_artifacts_matched": 1950,
-    "cohort_inputs_references_and_packets_equal": true,
-    "credential_files_read": 0,
-    "expected_null_fields_preserved": 356,
-    "network": "disabled",
-    "new_model_calls": 0,
-    "original_six_accounting_matches_previous_reconciliation": true,
-    "preexisting_baseline_files_unchanged": 1994,
-    "shared_dataset_derive_scoring_bytes_equal": true
   }
 }
