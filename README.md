@@ -7,26 +7,26 @@
 Code and data for [*Jev for Scientific Decisions: Evaluating Semantic Choices and
 Their Consequences*](https://arxiv.org/abs/2609.24965).
 
-Ten samples can come from ten independent cultures or from a single culture.
-That distinction changes what a scientific program should count. We ask models
-to select these relations from prepared evidence, then use shared code to
-calculate scientific outputs and assess a claim.
+Ten samples may come from ten independent cultures or from a single culture.
+The distinction determines whether the independent-culture count is ten or one.
+We ask whether models can make these scientific judgments accurately and
+efficiently, and whether final claim labels reveal errors in the quantities
+computed from those judgments.
 
-We built cases from published studies and compared Jev with eleven other model
-configurations on **20 semantic Choices in 10 cases**, each repeated five times.
-A Choice asks the model to select among explicit candidates. Every model receives
-the same evidence and candidates; counting, arithmetic and claim assessment stay
-in code. We score the selected relations, downstream outputs and final labels
-separately.
+We evaluate Jev, a model that answers questions about supplied information,
+alongside eleven other model configurations. We built cases from published
+studies and a shared evaluation harness covering **20 semantic Choices in
+10 cases**, with five repetitions per configuration. Each Choice asks the model
+to select a relation from explicit candidates. Every model receives the same
+evidence and candidates; shared code computes the scientific outputs and assesses
+a claim. We score the selected relations, outputs and final labels separately.
 
 ## Main findings
 
-- **Jev tied for the highest correctness and had the lowest observed median
-  latency and known mean cost.**
-  It answered every Choice correctly in all five repetitions and produced exact
-  downstream outputs, tying with five other configurations. Among successful
-  responses, its median latency was 0.335 seconds and its known mean cost was
-  about $0.000060 in these runs.
+- **Jev answered every Choice correctly in all five repetitions.** It also
+  produced exact downstream outputs, matching five other configurations on both
+  measures. Among successful responses in these runs, Jev had the lowest observed
+  median latency (0.335 seconds) and known mean cost (about $0.000060 per response).
 - **A correct final label can hide a wrong scientific result.** Three comparison
   models made seven wrong selections on the culture question. Each changed the
   independent-culture counts while preserving the correct claim label. Checking
@@ -54,10 +54,11 @@ and [source availability](RELEASE.md) for the included evidence materials.
 
 ## Data and experiments
 
-The full S2 collection contains 40 scientific Choices in 20 groups. Models answer
-the 20 Choices used in the paper comparison; deterministic parsers handle the
-other 20. The collection also includes one engineering control. Reference answers
-and review notes are stored separately and excluded from model requests.
+The full collection contains 40 scientific Choices in 20 case groups. The ten
+cases in the paper comparison account for 20 Choices; deterministic parsers
+resolve the remaining 20. A separate code test checks the handling of a missing
+answer option. Reference answers and review notes are stored separately and
+excluded from model requests.
 
 | Material | Where to find it |
 | --- | --- |
