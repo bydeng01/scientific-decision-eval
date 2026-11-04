@@ -91,7 +91,7 @@ def validate():
         assert scope["part_ids"] == ["1A", "1B"] and scope["operators"] == ["O1", "O3"]
 
     # Whitelisted input structure keeps reference and review-rationale fields outside model inputs.
-    assert set(inputs) == {"version", "revision", "status", "active_in_runner", "planned_model_calls", "case_question_map", "questions"}
+    assert set(inputs) == {"version", "revision", "case_question_map", "questions"}
     for question in questions.values():
         assert set(question) == {"question_id", "case_ids", "group_id", "review_status", "role", "state", "question"}
         assert set(question["state"]) == {"evidence_text", "target_treatment", "scope"}

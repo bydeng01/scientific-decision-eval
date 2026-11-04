@@ -30,8 +30,7 @@
       "approval_scope": "B001: the listed questions, reference answers, evidence scope and inference boundary.",
       "references_changed": false,
       "question_instructions_or_options_changed": false,
-      "model_inputs_changed": false,
-      "pre_review_checks_sha256": "1c736409ac6fba18f4f8cab173f9beef0ac444dfdeef39758a19185c12a3e7c5"
+      "model_inputs_changed": false
     },
     {
       "decision_id": "BIO-UR002",
@@ -62,8 +61,7 @@
       "approval_scope": "B002: the listed questions, reference answers, evidence scope and inference boundary.",
       "references_changed": false,
       "question_instructions_or_options_changed": false,
-      "model_inputs_changed": false,
-      "pre_review_checks_sha256": "3324bfcee5d96f3c4ebd4880a222e919ef6781a1a7590f8006c0d9057ea8f46b"
+      "model_inputs_changed": false
     },
     {
       "decision_id": "BIO-UR003",
@@ -94,8 +92,7 @@
       "approval_scope": "B003: the listed questions, reference answers, evidence scope and inference boundary.",
       "references_changed": false,
       "question_instructions_or_options_changed": false,
-      "model_inputs_changed": false,
-      "pre_review_checks_sha256": "d9c84ae62a92f2a9df4de961d654e1d840ab85e3b4d72d417e81fcaec795ea85"
+      "model_inputs_changed": false
     },
     {
       "decision_id": "BIO-UR004",
@@ -126,8 +123,7 @@
       "approval_scope": "B004: the listed questions, reference answers, evidence scope and inference boundary.",
       "references_changed": false,
       "question_instructions_or_options_changed": false,
-      "model_inputs_changed": false,
-      "pre_review_checks_sha256": "6798ac78ae44de1fc33e76e34b4eaccf5a8e6d3f3e1838ad0dcbf709a757930f"
+      "model_inputs_changed": false
     }
   ]
 }
