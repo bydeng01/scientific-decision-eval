@@ -79,8 +79,7 @@ def main():
                                 cwd=ROOT, check=True, capture_output=True, text=True)
         cohorts.append(json.loads(result.stdout))
     print(json.dumps({'status': 'passed',
-                      'content_packages_verified': len(validators), 'cohorts': cohorts,
-                      'network_calls': 0, 'result_files_written': 0}, indent=2))
+                      'content_packages_verified': len(validators), 'cohorts': cohorts}, indent=2))
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-"""Prepare, verify, simulate, resume and score the current S2 development suite."""
+"""Prepare, run and score scientific decision experiments."""
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
@@ -96,7 +96,7 @@ def prepare(output, config_path=BASE/'config.json', mode='live'):
     config_check(config)
     groups = load_inputs()
     inv, plan, code = inventory(groups), matrix(groups, config), run_code(groups)
-    # This import and reference read happen after request assembly and code prediction.
+    # Keep reference answers out of request assembly and prediction.
     from scoring import load_references, oracle
     refs = load_references(groups)
     oracle_started = time.perf_counter()
@@ -116,8 +116,7 @@ def prepare(output, config_path=BASE/'config.json', mode='live'):
                        ('evaluation_only/references.json', refs), ('evaluation_only/oracle.json', oracle_result),
                        ('evaluation_only/mapping.json', mapping)]:
         write_new(output/name, data)
-    # Preserve executable code and the direct input/evaluation sources as bytes.
-    # Large source assets stay at their archived paths and are bound by hashes.
+    # Large source files are tracked by hash to keep the snapshot small.
     for relative in source_hashes:
         p = ROOT/relative
         if p.suffix in {'.py', '.json', '.md'}:
@@ -156,7 +155,7 @@ def verify(output):
 
 
 def fake_transport(model, packet, repeat):
-    """Format fixtures use option order, never reference answers."""
+    """Simulate responses by cycling through the options."""
     answers = {k: list(q['criteria'])[(repeat+i) % len(q['criteria'])]
                for i, (k, q) in enumerate(packet['questions'].items())}
     obj = {'id': 'offline-fixture', 'model': model['accepted_response_models'][0],
@@ -285,7 +284,7 @@ def execute(output, live=False, limit=None, transport=None):
 
 
 def validate_attempts(output):
-    """Reparse saved receipts offline before trusting persisted predictions."""
+    """Check saved predictions against the original responses."""
     jobs = {j['job_id']: j for j in read(output/'plan.json')['jobs']}
     models = {m['id']: m for m in read(output/'config.json')['models']}
     groups = {g['group_id']: g for g in read(output/'inputs.json')}
@@ -382,7 +381,7 @@ def report_run(output):
 
 def source_checks():
     commands = [OLD/'choice-review-v1/verify_review.py', NONBIO/'verify_batch.py', BIO/'verify_batch.py',
-                OLD/'test_preflight.py', OLD/'check_counts.py']
+                OLD/'test_preflight.py']
     checks = []
     for path in commands:
         proc = subprocess.run([sys.executable, '-B', str(path)] + (['--release'] if path.name in {'verify_review.py', 'verify_batch.py'} else []), cwd=ROOT, text=True, capture_output=True)

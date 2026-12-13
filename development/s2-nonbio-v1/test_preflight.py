@@ -1,12 +1,10 @@
-"""Development regressions and synthetic engineering probes, not new science data."""
-
 from copy import deepcopy
 import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from rules import predict
+from rules import conclude, predict
 from score import evaluate
 
 BASE = Path(__file__).resolve().parent
@@ -41,13 +39,12 @@ class PreflightChecks(unittest.TestCase):
             part = review.split("### "+g["group_id"]+": ")[1].split("\n### ")[0]
             self.assertEqual(g["evidence_text"], "\n".join(s[2:] for s in part.splitlines() if s.startswith("> ")))
 
-
     def test_ids_and_claim_numbers_do_not_drive_relation_extraction(self):
         for case in self.cases:
             c, text = self.example(case["case_id"])
             before = predict(c, text)
             c["case_id"], c["group_id"] = "renamed", "unseen-name"
-            c["claim_text"] = "Engineering fixture: test the structured claim count only; not a new science case."
+            c["claim_text"] = "There are 999 independent units."
             c["declared_counts"] = {"target": 999}
             after = predict(c, text)
             self.assertEqual(before["extraction"], after["extraction"])
@@ -72,6 +69,15 @@ class PreflightChecks(unittest.TestCase):
         c["scope"]["specimen_ids"] = ["7"]
         self.assertIsNone(predict(c, text)["result"]["label"])
 
+    def test_empty_or_incomplete_memberships_leave_count_unknown(self):
+        extraction = predict(*self.example("D02"))["extraction"]
+        for memberships, claimed in (([], 0), ([["7", "build1"], ["8", None]], 1)):
+            with self.subTest(memberships=memberships):
+                extraction["relation"]["memberships"] = memberships
+                result = conclude(extraction, {"target": claimed})
+                self.assertIsNone(result["count"])
+                self.assertEqual(result["label"], "insufficient")
+
     def test_heat_scope_and_duplicate_ids(self):
         c, text = self.example("H01-L")
         text = text.replace("1, 10, 16, 19, and 24", "2, 4, 4, 6, 8, and 10")
@@ -85,6 +91,7 @@ class PreflightChecks(unittest.TestCase):
     def test_c02_correct_operator_and_six_row_range(self):
         c, text = self.example("C02-S")
         p = predict(c, text)
+        self.assertEqual(p["result"]["counts"], {"target": 2, "cutter": 1, "scan": 6})
         self.assertEqual([r["operator"] for r in p["extraction"]["relation"]["scan_rows"]], ["O1"]*3+["O3"]*3)
         c["scope"]["operators"] = ["O1"]
         p = predict(c, text)
@@ -97,8 +104,6 @@ class PreflightChecks(unittest.TestCase):
         p = predict(c, text)
         self.assertEqual(p["extraction"]["relation"]["atoms"], {"treatment_level": "water_bath_temperature_control", "run_boundary": "not_stated", "specimen_assignment": "not_stated"})
         self.assertIsNone(p["result"]["count"])
-        # Synthetic positive-record extension must trigger review, not inherit the
-        # old insufficient label. This parser does not yet implement run ledgers.
         p = predict(c, text+" The three prisms belong to runs A, B, and C, each with a separately set temperature.")
         self.assertIsNone(p["result"]["label"])
         self.assertEqual(p["route"], "review_before_model_design")

@@ -1,4 +1,3 @@
-"""Five-model extension contracts, with all networking disabled."""
 import copy
 import json
 from pathlib import Path

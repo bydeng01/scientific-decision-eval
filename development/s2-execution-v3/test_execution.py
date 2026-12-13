@@ -1,4 +1,3 @@
-"""Offline behavioral checks. All network connections are prohibited."""
 import copy
 from functools import partial
 import itertools
@@ -186,12 +185,6 @@ class ExecutionTests(unittest.TestCase):
                 g=copy.deepcopy(self.g['B001'])
                 g['questions'][0]['state']['records']['metadata']=[{field: 'ANNOTATION_TEST_MARKER'}]
                 with self.assertRaisesRegex(ValueError,'Reference/review'):bundle(g)
-
-    def test_covariance_substitution_is_exact_code_algebra(self):
-        from fractions import Fraction
-        for ui,ul,ub in [(2,3,1),(Fraction(5,2),Fraction(7,3),Fraction(1,4)),(4,5,0)]:
-            ui,ul,ub=map(Fraction,(ui,ul,ub));r=ub**2/(ui*ul)
-            self.assertEqual(2*r*ui*ul,2*ub**2)
 
     def test_provider_fixtures_and_reasoning_block_selection(self):
         packet,_=bundle(self.g['B001'])

@@ -1,4 +1,3 @@
-"""Evaluation-only references and fixed-denominator reports."""
 from collections import Counter
 from common import OLD, NONBIO, BIO, read
 from dataset import INDEPENDENT_REVIEW_GROUPS

@@ -1,4 +1,3 @@
-"""Small, strict serialization helpers shared by the offline and live paths."""
 import hashlib
 import importlib.util
 import json
@@ -44,7 +43,7 @@ def sha(path):
 
 
 def write_new(path, value):
-    """Publish a durable complete file without replacing an existing artifact."""
+    """Write JSON atomically and fail if the destination exists."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + f'.{os.getpid()}.tmp')

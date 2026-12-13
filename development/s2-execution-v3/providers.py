@@ -1,4 +1,3 @@
-"""Documented HTTP contracts. Networking is imported only by the live transport."""
 import math
 from common import encoded, loads
 
@@ -54,7 +53,7 @@ def finite_number(value):
 
 
 def parse_response(model, packet, response):
-    """Partial valid answers survive; absent/invalid answers retain failure codes."""
+    """Keep valid answers and record errors by question."""
     if not isinstance(response, dict) or response.get('error'):
         raise ResponseError('api_error')
     if response.get('model') not in model['accepted_response_models']:
@@ -123,8 +122,7 @@ def parse_response(model, packet, response):
             if not all(finite_number(p) and p <= 1 for p in probs.values()) or not finite_number(confidence) or confidence > 1:
                 errors[key] = 'invalid_probabilities'
                 continue
-            # Jev reports rounded probabilities. Keep raw values; no ECE or
-            # normalization claim is made from this distribution-shape statistic.
+            # Allow up to 0.005 of rounding error per probability from Jev.
             tolerance = 0.005 * len(probs) + 1e-9
             if abs(sum(probs.values())-1) > tolerance or probs[option] < max(probs.values()):
                 errors[key] = 'invalid_distribution_or_argmax'
@@ -136,7 +134,6 @@ def parse_response(model, packet, response):
 
 
 def usage_record(model, response):
-    """Provider-reported dollars and usage-based estimates are distinct fields."""
     u = response.get('usage') if isinstance(response, dict) else None
     u = u if isinstance(u, dict) else {}
     chat = model['provider'] == 'openrouter_chat'
@@ -169,7 +166,6 @@ def usage_record(model, response):
         elif (finite_number(cached) and finite_number(creation) and cached+creation <= inp
               and (creation == 0 or 'cache_write' in price)):
             estimate = ((inp-cached-creation)*price['input'] + cached*price['cached_input'] + creation*price.get('cache_write', 0) + out*price['output'])/1e6
-        # An upper estimate is explicit when cache-write accounting is absent.
         if model['provider'] != 'anthropic':
             upper = (inp*max(price['input'], price.get('cache_write', price['input'])) + out*price['output'])/1e6
         elif finite_number(cached) and finite_number(creation):
@@ -184,7 +180,7 @@ def usage_record(model, response):
 
 
 def http_transport(model, body, key, timeout):
-    """One POST, no SDK retries, no redirects, hard total deadline on POSIX."""
+    """Send one POST with a single deadline for the entire request."""
     import signal
     import time
     import urllib.error
@@ -218,7 +214,7 @@ def http_transport(model, body, key, timeout):
                                          if k.lower() in {'x-request-id', 'request-id', 'retry-after', 'date'}},
                     'latency_seconds': time.monotonic()-start, 'transport_error': None}
     except Exception as exc:
-        # Do not log exception messages that might contain credentials or URLs.
+        # Exception messages can contain credentials or URLs.
         return {'http_status': None, 'raw_body': None, 'response_headers': {},
                 'latency_seconds': time.monotonic()-start, 'transport_error': type(exc).__name__}
     finally:

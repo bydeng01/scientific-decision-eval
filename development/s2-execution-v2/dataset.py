@@ -1,4 +1,3 @@
-"""Input-only assembly. No reference or review-decision file is read here."""
 from collections import Counter
 from common import OLD, NONBIO, BIO, ROOT, read
 
@@ -56,7 +55,6 @@ def load_inputs():
         rows = sources.get('source_records', sources.get('sources', []))
         source_map = {s['source_id']: s['source_family'] for s in rows}
         for index, p in enumerate(read(base / 'inputs.json')['problems']):
-            # Deliberately omit claims, filenames, review annotations and titles.
             state = {k: p[k] for k in ('target_treatment', 'scope', 'evidence', 'records')}
             groups.append({'group_id': p['problem_id'], 'package': package,
                            'route': 'code' if p['problem_id'] in ZERO_EXPANSION else 'model',
@@ -89,7 +87,7 @@ def load_inputs():
 
 
 def bundle(group):
-    """Identical evidence and candidate content for every provider; opaque keys."""
+    """Return the model input and a mapping from local keys to question IDs."""
     questions, mapping = {}, {}
     states = [q['state'] for q in group['questions']]
     shared = all(s == states[0] for s in states)

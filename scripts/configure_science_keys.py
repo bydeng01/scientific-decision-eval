@@ -1,4 +1,4 @@
-"""Enter research API credentials locally; never print credential values."""
+"""Set or check local API keys."""
 
 import argparse
 import getpass

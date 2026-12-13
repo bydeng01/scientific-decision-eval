@@ -1,9 +1,4 @@
-"""Finite phrase grammar for the English development inputs; no gold-file access.
-
-Counts and IDs are captured from evidence. Every sentence must match the selected
-phrase grammar. Unrecognized language goes to review, not scientific insufficiency.
-This baseline operates on prepared English passages, not arbitrary papers or PDFs.
-"""
+"""Extract treatment units from the prepared passages and check replication counts."""
 
 import re
 
@@ -23,8 +18,6 @@ def split_ids(value):
     return re.findall(r"[0-9]+[A-Z]?", value)
 
 
-# Whole-sentence matching preserves explicit source explanations and rejects
-# unsupported additions or contradictions. IDs and quantities remain variable.
 GRAMMARS = {
     "mixing": [
         r"Mixer speed and duration are set for each mixing operation",
@@ -110,7 +103,6 @@ def relation(unit, children, parents, entities=None, atoms=None):
 
 
 def extract(evidence_text, target_treatment, scope):
-    """Only evidence, target and declared scope enter relation extraction."""
     audit = []
     try:
         grammar = TARGET_GRAMMAR.get(target_treatment)
@@ -135,8 +127,7 @@ def extract(evidence_text, target_treatment, scope):
         elif grammar == "water":
             require(scope["curing_branch"] == "water" and scope["age_days"] == int(f["age"]) == int(f["end_age"]), "water scope conflict")
             prisms = aliases("prism", number(f["n"]))
-            # All visible clauses have been consumed. These clauses establish
-            # control level but contain no run delimiter or specimen/run mapping.
+            # The passage identifies the temperature control but omits run boundaries and assignments.
             r = relation(None, prisms, [None] * len(prisms), {"prism": prisms},
                          {"treatment_level": "water_bath_temperature_control",
                           "run_boundary": "not_stated", "specimen_assignment": "not_stated"})
@@ -206,7 +197,6 @@ def conclude(extraction, declared_counts):
 
 
 def candidate_check(extraction, choices):
-    """Engineering simulation using the extracted unit, never an API result."""
     unit = (extraction.get("relation") or {}).get("unit")
     if unit is None:
         return {"choice": "not_stated", "action": "review_input_or_parser", "downstream_count": None}

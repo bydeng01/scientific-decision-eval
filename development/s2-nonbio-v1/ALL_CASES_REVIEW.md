@@ -172,6 +172,6 @@ Two source issues remain bounded by the current questions. H's author manuscript
 
 ## 5. Checks and resources
 
-[check_counts.py](check_counts.py) contains eleven oracle-based counting checks. [test_preflight.py](test_preflight.py) also checks text processing, evidence agreement, scope handling and unresolved inputs. Engineering perturbations do not add scientific cases.
+[test_preflight.py](test_preflight.py) checks the parser and counting rules against the reviewed cases. It also tests scope changes, duplicate identifiers, incomplete assignments and missing answer options.
 
 Human preparation and review costs, local compute costs and full-workflow time remain unmeasured. The reviewed cases remain development data.

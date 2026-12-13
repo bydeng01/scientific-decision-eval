@@ -1,4 +1,3 @@
-"""Resource accounting follows provider conventions and preserves missing values."""
 import json
 from pathlib import Path
 import sys

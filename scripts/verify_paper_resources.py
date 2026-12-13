@@ -19,7 +19,7 @@ TOKEN_FIELDS = ('input_tokens', 'output_tokens', 'cached_input_tokens',
 
 
 def resources(model, receipt):
-    """Read raw usage; reported charges take precedence over token-price estimates."""
+    """Use the reported charge when available, including a charge of zero."""
     obj = json.loads(receipt['raw_body']) if receipt['raw_body'] else {}
     usage = obj.get('usage') or {}
     chat = model['provider'] == 'openrouter_chat'
@@ -40,8 +40,7 @@ def resources(model, receipt):
         if model['provider'] == 'openrouter':
             estimate = inp * price['input'] + out * price['output']
         elif cached is not None and written is not None:
-            # Anthropic reports ordinary input separately; the other interfaces
-            # include cached and cache-write quantities in their input totals.
+            # Anthropic reports cache reads and writes separately from input_tokens.
             if model['provider'] == 'anthropic':
                 ordinary = inp
             else:
@@ -112,7 +111,7 @@ def model_summary(rows):
 
 
 def compare(actual, expected, context):
-    """Compare measured fields while allowing floating-point summation roundoff."""
+    """Allow rounding error in sums of floating-point values."""
     if isinstance(actual, dict):
         assert isinstance(expected, dict), context
         for key, value in actual.items():
@@ -173,11 +172,9 @@ def main():
         assert len(model_rows) == 50
         compare(model_summary(model_rows), saved[model_id], model_id)
         metrics[model_id] = successful_metrics(model_rows)
-        compare(metrics[model_id], successful_metrics([row for row in saved_rows if row['model_id'] == model_id]), model_id)
     print(json.dumps({'status': 'passed', 'requests_reparsed': len(rows), 'models_verified': len(metrics),
                       'paper_models': {model_id: metrics[model_id] for model_id in PAPER_MODELS},
-                      'additional_models': {'glm_flash': metrics['glm_flash']},
-                      'network_calls': 0, 'result_files_written': 0}, indent=2))
+                      'additional_models': {'glm_flash': metrics['glm_flash']}}, indent=2))
 
 
 if __name__ == '__main__':

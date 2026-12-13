@@ -12,8 +12,7 @@ PAPER_MODELS = (
     'jev', 'luna', 'terra', 'sol', 'astra', 'sonnet', 'opus5',
     'qwen_flash', 'qwen_max', 'deepseek_flash', 'deepseek_pro', 'kimi_k3',
 )
-# JSON fields corresponding to the paper's declared scientific outputs.
-# Biological cases store these fields inside `counts`.
+# Downstream accuracy excludes claim labels and clause judgments.
 FIELDS = {
     'E004': ('exact_parent_lot_count', 'complete_assignment_available'),
     'E005': ('next_stress_after_initial_failure_MPa', 'next_stress_after_initial_runout_MPa',
@@ -165,7 +164,6 @@ def main():
         'totals': summarize(rows),
         'per_model': {mid: summarize([r for r in rows if r['model_id'] == mid]) for mid in PAPER_MODELS},
         'request_level_differences': differences,
-        'network_calls': 0, 'result_files_written': 0,
     }, indent=2))
     if not passed:
         raise SystemExit(1)
