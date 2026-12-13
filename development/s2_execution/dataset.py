@@ -1,28 +1,19 @@
 from collections import Counter
 from .common import OLD, NONBIO, BIO, ROOT, read
 
-INDEPENDENT_REVIEW_GROUPS = {'E002', 'E003', 'E006', 'E007', 'E008', 'E010',
-                             'B001', 'B002', 'B003', 'B004'}
 ZERO_EXPANSION = {'E001', 'E002', 'E003', 'E008'}
 
 
 def reject_reference_fields(value):
     forbidden = {'reference_option', 'expected_option', 'expected_code_output', 'expected_outcome',
-                 'review_status', 'review_rationale', 'evidence_rationale', 'reference_provenance',
-                 'approved_questions', 'deterministic_work', 'evaluation_only',
-                 'reviewer', 'reviewed_by', 'reviewed_on', 'review_attribution', 'approval_scope',
-                 'approval_evidence', 'approval_decision_id', 'approved_problem_ids',
-                 'approved_by_author', 'approved_by_user',
-                 'author_choice_review', 'user_choice_review',
-                 'author_reviewed_question_ids', 'user_approved_question_ids',
-                 'author_review_decision_id', 'user_review_decision_id',
-                 'author_review_summary', 'user_review_summary',
-                 'author_statement', 'user_statement',
-                 'case_content_approved_by_author', 'case_content_approved_by_user',
-                 'case_content_approved_by_author_definition', 'case_content_approved_by_user_definition',
-                 'per_question_author_choice_review', 'per_question_user_choice_review'}
+                 'reference_provenance', 'evidence_rationale', 'deterministic_work', 'evaluation_only',
+                 'rationale', 'case_outcomes', 'downstream_role', 'inference_boundary', 'final_label',
+                 'author_statement', 'user_statement'}
     if isinstance(value, dict):
-        if forbidden & set(value):
+        if forbidden.intersection(value) or any(
+            token in key.split('_') for key in value
+            for token in ('review', 'reviewer', 'reviewed', 'approval', 'approved')
+        ):
             raise ValueError('Reference/review field in model-facing state')
         for child in value.values():
             reject_reference_fields(child)
@@ -32,7 +23,7 @@ def reject_reference_fields(value):
 
 
 def load_inputs():
-    original = read(OLD / 'choice-review-v1/inputs.json')
+    original = read(OLD / 'choices/inputs.json')
     cases = read(OLD / 'inputs/cases.json')
     evidence = {g['group_id']: g for g in read(OLD / 'inputs/evidence.json')}
     groups = []
@@ -41,7 +32,7 @@ def load_inputs():
         groups.append({'group_id': gid, 'package': 'original', 'route': 'code',
                        'source_ids': [ev['source_id']],
                        'source_families': ['NIST-HANDBOOK' if ev['source_id'] == 'N' else 'original:' + ev['source_id']],
-                       'input_file': str((OLD / 'choice-review-v1/inputs.json').relative_to(ROOT)),
+                       'input_file': str((OLD / 'choices/inputs.json').relative_to(ROOT)),
                        'input_pointer': '/questions',
                        'cases': [c for c in cases if c['group_id'] == gid],
                        'problem': None,
@@ -113,7 +104,6 @@ def inventory(groups):
                          'source_ids': g['source_ids'], 'source_families': g['source_families'],
                          'input_file': g['input_file'], 'group_pointer': g['input_pointer'],
                          'input_pointer': q['input_pointer'],
-                         'recent_independent_review': gid in INDEPENDENT_REVIEW_GROUPS,
                          'reference_file': g['input_file'].replace('inputs.json', 'evaluation.json'),
                          'reference_locator': q['reference_pointer'],
                          'derivation': 'original_cases' if g['package'] == 'original' else gid})
@@ -122,7 +112,5 @@ def inventory(groups):
             'scientific_claims': 25, 'engineering_cases': 1,
             'source_records': len({s for g in groups for s in g['source_ids']}),
             'source_families': len({s for g in groups for s in g['source_families']}),
-            'recent_independent_review_groups': len(INDEPENDENT_REVIEW_GROUPS),
-            'recent_independent_review_choices': sum(r['recent_independent_review'] for r in rows),
             'route_choices': dict(Counter(r['route'] for r in rows)),
             'route_groups': dict(Counter(g['route'] for g in groups)), 'rows': rows}

@@ -138,33 +138,17 @@ def fake_transport(model, packet, repeat):
     }
 
 
-def source_checks():
-    commands = [
-        OLD / 'choice-review-v1/verify_review.py',
-        NONBIO / 'verify_batch.py',
-        BIO / 'verify_batch.py',
-        OLD / 'test_preflight.py',
-    ]
-    checks = []
-    for path in commands:
-        proc = subprocess.run(
-            [sys.executable, '-B', str(path)]
-            + (['--release'] if path.name in {'verify_review.py', 'verify_batch.py'} else []),
-            cwd=ROOT,
-            text=True,
-            capture_output=True,
-        )
-        checks.append(
-            {
-                'command': str(path.relative_to(ROOT)),
-                'returncode': proc.returncode,
-                'stdout': proc.stdout,
-                'stderr': proc.stderr,
-            }
-        )
-        if proc.returncode:
-            raise ValueError(json.dumps(checks[-1]))
-    return checks
+CASE_CHECKS = (
+    OLD / 'verify_cases.py',
+    NONBIO / 'verify_batch.py',
+    BIO / 'verify_batch.py',
+)
+
+
+def run_check(*args):
+    proc = subprocess.run([sys.executable, '-B', *args], cwd=ROOT, text=True, capture_output=True)
+    if proc.returncode:
+        raise ValueError(proc.stdout + proc.stderr)
 
 
 class Runner:
@@ -199,7 +183,7 @@ class Runner:
         files = [ROOT / 'scripts/configure_science_keys.py']
         for folder in (OLD, NONBIO, BIO, PACKAGE, self.base):
             files.extend(
-                p for p in folder.rglob('*') if p.is_file() and not {'history', '__pycache__'} & set(p.parts)
+                p for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts
             )
         return {str(p.relative_to(ROOT)): sha(p) for p in sorted(files)}
 
@@ -250,7 +234,6 @@ class Runner:
                 dest = output / 'snapshot' / relative
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(p, dest)
-        version = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True, capture_output=True)
         artifacts = {str(p.relative_to(output)): sha(p) for p in output.rglob('*') if p.is_file()}
         write_new(
             output / 'manifest.json',
@@ -260,21 +243,10 @@ class Runner:
                 'status': 'prepared_execution',
                 'source_sha256': source_hashes,
                 'artifact_sha256': artifacts,
-                'config_sha256': digest(config),
-                'git_head': version.stdout.strip() if version.returncode == 0 else None,
-                'git_status': 'head_recorded_files_authoritative'
-                if version.returncode == 0
-                else 'unavailable_not_a_git_checkout',
                 'python': sys.version,
                 'platform': platform.platform(),
                 'preparation_wall_seconds': time.perf_counter() - start,
-                'unmeasured_resources': [
-                    'historical source localization',
-                    'human review',
-                    'adaptation and implementation time',
-                    'development tool tokens/cost',
-                    'local compute cost',
-                ],
+                'unmeasured_resources': ['source preparation', 'human review', 'implementation', 'local compute'],
                 'api_calls_during_preparation': 0,
             },
         )
@@ -613,11 +585,8 @@ class Runner:
             'retries': 0,
             'fallbacks': 0,
             'scoring_wall_seconds': time.perf_counter() - start,
-            'attempt_artifact_sha256': {
-                str(p.relative_to(output)): sha(p) for p in sorted((output / 'attempts').rglob('*.json'))
-            },
             'unmeasured_resources': manifest['unmeasured_resources'],
-            'interpretation': 'Finite reviewed development inputs; no unseen-source generalization or independent sample size from repeats.',
+            'interpretation': 'Repetitions use the same development cases.',
         }
         if not self.original:
             report['cohort'] = config.get('cohort')
@@ -628,27 +597,13 @@ class Runner:
         return path
 
     def check(self):
-        checks = source_checks()
+        for path in (*CASE_CHECKS, OLD / 'test_preflight.py'):
+            run_check(str(path))
         suites = ['execution'] if self.original else ['execution', 'extension']
-        tests = []
         for suite in suites:
-            name = f'test_{suite}'
             case = f'{self.version.upper()}{suite.capitalize()}Tests'
-            test = subprocess.run(
-                [sys.executable, '-B', '-m', 'unittest', '-v', f'{__package__}.{name}.{case}'],
-                cwd=ROOT,
-                text=True,
-                capture_output=True,
-            )
-            if test.returncode:
-                raise ValueError(test.stdout + test.stderr)
-            tests.append({'file': name + '.py', 'output': test.stdout + test.stderr})
-        return {
-            'source_checks': checks,
-            'execution_tests': tests[0]['output'] if self.original else tests,
-            'status': 'passed',
-            'api_calls': 0,
-        }
+            run_check('-m', 'unittest', f'{__package__}.test_{suite}.{case}')
+        return {'status': 'passed', 'cohort': self.version, 'api_calls': 0}
 
 
 def main(version):

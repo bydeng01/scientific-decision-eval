@@ -61,9 +61,8 @@ class ExtensionMixin:
                 )
                 self.assertEqual(body['reasoning']['effort'], model['reasoning_effort'])
                 self.assertTrue(body['response_format']['json_schema']['strict'])
-                entry = next(r for r in catalog['rows'] if r['requested_model'] == model['model'])
-                endpoints = entry['response']['data']['endpoints']
-                endpoint = next(e for e in endpoints if e['tag'] == model['provider_slug'])
+                endpoint = catalog['endpoints'][model['model']]
+                self.assertEqual(endpoint['tag'], model['provider_slug'])
                 self.check_endpoint(endpoint, model, body)
             else:
                 self.assertEqual(body['thinking'], {'type': 'adaptive'})
@@ -83,12 +82,7 @@ class ExtensionMixin:
         original = Path.read_text
 
         def guarded(path, *args, **kwargs):
-            if path.name in {
-                'evaluation.json',
-                'review_decisions.json',
-                'source_revisions.json',
-                'references.json',
-            }:
+            if path.name in {'evaluation.json', 'references.json'}:
                 raise AssertionError('Reference read during request assembly')
             return original(path, *args, **kwargs)
 
@@ -145,7 +139,7 @@ class ExtensionMixin:
             parse_response(model, self.packet, response)
 
     def test_usage_field_corrections_and_unknown_charges(self):
-        original = read(self.runner.base / 'regression_config.json')['models']
+        original = read(ROOT / 'development/s2-execution-v1/config.json')['models']
         models = {m['id']: m for m in original + self.models}
         usage = usage_record(
             models['luna'],

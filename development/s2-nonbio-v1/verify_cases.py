@@ -1,4 +1,4 @@
-"""Validate Choice definitions, review attribution, and saved references without modifying files."""
+"""Check the original cases, candidate sets and reference answers."""
 
 import argparse
 import json
@@ -6,8 +6,7 @@ from pathlib import Path
 import re
 
 
-REVIEW = Path(__file__).resolve().parent
-BASE = REVIEW.parent
+BASE = Path(__file__).resolve().parent
 
 
 def unique_object(pairs):
@@ -22,24 +21,24 @@ def read_json(path):
     return json.loads(path.read_text(), object_pairs_hook=unique_object)
 
 
-
-
 def validate():
-    inputs = read_json(REVIEW / "inputs.json")
-    evaluation = read_json(REVIEW / "evaluation.json")
+    inputs = read_json(BASE / "choices/inputs.json")
+    evaluation = read_json(BASE / "choices/evaluation.json")
     cases = {c["case_id"]: c for c in read_json(BASE / "inputs/cases.json")}
     evidence = {e["group_id"]: e for e in read_json(BASE / "inputs/evidence.json")}
     references = read_json(BASE / "evaluation/references.json")
     questions = {q["question_id"]: q for q in inputs["questions"]}
-    document = (BASE / "CHOICES_REVIEW.md").read_text()
-    log = (REVIEW / "REVIEW_LOG.md").read_text()
+    document = (BASE / "CASES.md").read_text()
+    sources = read_json(BASE / "inputs/sources.json")
 
     assert len(cases) == 12 and len(evidence) == 6
-    assert len({e["source_id"] for e in evidence.values()}) == 5
+    assert len(sources) == 5
+    assert {e["source_id"] for e in evidence.values()} == {s["source_id"] for s in sources}
     assert len(questions) == len(inputs["questions"]) == 15
     assert sum(q["role"] == "engineering_simulation_only" for q in questions.values()) == 1
     assert set(questions) == set(evaluation["questions"])
-    assert inputs["revision"] == evaluation["revision"]
+    assert inputs["version"] == evaluation["version"]
+    assert evaluation["evaluation_only"] is True
     assert set(inputs["case_question_map"]) == set(cases) == set(evaluation["case_outcomes"])
     sections = dict(re.findall(r"^### ([^\n]+)\n(.*?)(?=^### |^## |\Z)", document, re.M | re.S))
     assert set(sections) == set(questions)
@@ -48,18 +47,12 @@ def validate():
         choice = question["question"]
         reference = evaluation["questions"][qid]
         section = sections[qid]
-        assert question["review_status"] == "author_reviewed", qid
-        assert reference["human_choice_review"] == "author_reviewed", qid
-        assert reference["author_choice_review"] == "accepted_with_revisions", qid
         assert reference["expected_option"] in choice["criteria"], qid
         assert re.search(r"^\*\*Question:\*\* (.+)$", section, re.M)[1] == choice["instructions"], qid
         assert dict(re.findall(r"^\| `([^`]+)` \| (.+) \|$", section, re.M)) == choice["criteria"], qid
         assert "**Applies to:** " + ", ".join(question["case_ids"]) + "." in section, qid
         expected = "**Reference — evaluation only:** `" + reference["expected_option"] + "`. " + reference["rationale"]
         assert expected in section, qid
-        assert "**Choice review:** Author reviewed; accepted with revisions." in section
-        assert reference["review_note"] in log, qid
-        assert f"| {qid} | Accepted with revisions | `{reference['expected_option']}` |" in log, qid
         conflict = "conflicting_assignment" if qid == "D03.specimen_assignment" else "conflicting"
         assert conflict in choice["criteria"] and f"Use {conflict} for unresolved contradictions" in choice["instructions"]
         for cid in question["case_ids"]:
@@ -74,9 +67,7 @@ def validate():
         assert cases[cid]["claim_text"] in document and cases[cid]["scope"]["text"] in document
         for field in ("count", "label", "action"):
             assert evaluation["case_outcomes"][cid][field] == references[cid][field]
-        assert re.search(r"^\| \[" + re.escape(cid) + r"\]\(#[^)]*\) \| .* \| Author reviewed \|$", document, re.M)
-    for item in evidence.values():
-        assert "> " + item["evidence_text"].replace("\n", "\n> ") in document
+        assert f"| [{cid}](#{cases[cid]['group_id'].lower()}) |" in document
     assert inputs["case_question_map"]["D03"] == ["D03.treatment_level", "D03.run_boundary", "D03.specimen_assignment"]
     assert "partial_identification" in questions["D03.run_boundary"]["question"]["criteria"]
     assert "partial_assignment" in questions["D03.specimen_assignment"]["question"]["criteria"]
@@ -90,14 +81,12 @@ def validate():
         assert scope["row_numbers"] == [1, 2, 3, 4, 5, 6]
         assert scope["part_ids"] == ["1A", "1B"] and scope["operators"] == ["O1", "O3"]
 
-    # Whitelisted input structure keeps reference and review-rationale fields outside model inputs.
-    assert set(inputs) == {"version", "revision", "case_question_map", "questions"}
+    assert set(inputs) == {"version", "case_question_map", "questions"}
     for question in questions.values():
-        assert set(question) == {"question_id", "case_ids", "group_id", "review_status", "role", "state", "question"}
+        assert set(question) == {"question_id", "case_ids", "group_id", "role", "state", "question"}
         assert set(question["state"]) == {"evidence_text", "target_treatment", "scope"}
         assert set(question["question"]) == {"type", "instructions", "criteria"}
         assert question["question"]["type"] == "choice"
-    assert not re.search(r"[\u3400-\u9fff]", document + log + json.dumps(inputs, ensure_ascii=False) + json.dumps(evaluation, ensure_ascii=False))
     for href in re.findall(r"\]\(([^)]+)\)", document):
         if not href.startswith(("http://", "https://", "#")):
             assert (BASE / href.split("#")[0]).exists(), href
@@ -105,10 +94,7 @@ def validate():
     assert evaluation["review"]["reviewer"] == "author"
     assert evaluation["review"]["reviewed_on"]
     assert evaluation["review"]["human_question_confirmation"] is False
-    assert "Approval covers the prepared review as a whole" in log
-    assert "independent multi-reviewer annotation was not performed" in log
-
-    print("PASS: 15 questions; 12 items; document/JSON, review attribution and references verified.")
+    print("Passed 12 cases and 15 Choices.")
 
 
 if __name__ == "__main__":

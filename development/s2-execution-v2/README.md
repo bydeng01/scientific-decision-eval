@@ -38,5 +38,4 @@ fallbacks. Each model has a 32,768-token output limit.
 
 The recorded run is in `results/s2-execution-extension-live-v1`. Use the root
 [reproduction guide](../../REPRODUCING.md) for those saved results, and a new
-output directory for another experiment. `regression_config.json` supplies the
-original six-model configuration for the shared regression tests.
+output directory for another experiment.

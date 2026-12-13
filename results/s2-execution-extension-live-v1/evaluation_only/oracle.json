@@ -1,7 +1,7 @@
 {
   "condition": "reference_oracle",
   "model_performance": false,
-  "purpose": "Check deterministic code with reference answers; not semantic prediction or scientific re-review",
+  "purpose": "Check the downstream calculations using the reference answers.",
   "groups_correct": 20,
   "groups_denominator": 20,
   "rows": [

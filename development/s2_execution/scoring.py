@@ -1,11 +1,10 @@
 from collections import Counter
 from .common import OLD, NONBIO, BIO, read
-from .dataset import INDEPENDENT_REVIEW_GROUPS
 from .derive import derive
 
 
 def load_references(groups):
-    old = read(OLD / 'choice-review-v1/evaluation.json')
+    old = read(OLD / 'choices/evaluation.json')
     refs = {'answers': {q: v['expected_option'] for q, v in old['questions'].items()},
             'outcomes': {g['group_id']: {'cases': {
                 c['case_id']: ({'engineering': old['case_outcomes'][c['case_id']]['engineering']}
@@ -54,7 +53,7 @@ def oracle(groups, refs):
         rows.append({'group_id': g['group_id'], 'answers': a, 'derived': result,
                      'expected': expected, 'exact': actual == expected})
     return {'condition': 'reference_oracle', 'model_performance': False,
-            'purpose': 'Check deterministic code with reference answers; not semantic prediction or scientific re-review',
+            'purpose': 'Check the downstream calculations using the reference answers.',
             'groups_correct': sum(r['exact'] for r in rows), 'groups_denominator': len(rows), 'rows': rows}
 
 
@@ -75,8 +74,7 @@ def score_lane(groups, refs, group_results, repetitions):
                 detail = {'repeat': rep, 'group_id': gid, 'question_id': qid, 'route': g['route'],
                           'reference': refs['answers'][qid], 'prediction': predictions.get(qid),
                           'correct': predictions.get(qid) == refs['answers'][qid],
-                          'failure': row.get('errors', {}).get(qid, None if qid in predictions else 'not_attempted'),
-                          'recent_independent_review': gid in INDEPENDENT_REVIEW_GROUPS}
+                          'failure': row.get('errors', {}).get(qid, None if qid in predictions else 'not_attempted')}
                 (engineering if q['engineering'] else choices).append(detail)
             actual, expected = projection(g, row.get('derived')), expected_projection(g, refs)
             derived_groups.append({'repeat': rep, 'group_id': gid, 'exact': actual == expected,
@@ -103,8 +101,7 @@ def score_lane(groups, refs, group_results, repetitions):
                                'label_exact': actual is not None and label in actual and actual[label] == expected[label]})
     subsets = {'scientific_workflow_choices': choices,
                'model_routed_semantic_choices': [r for r in choices if r['route'] == 'model'],
-               'zero_call_scientific_choices': [r for r in choices if r['route'] == 'code'],
-               'recent_independent_review_subset': [r for r in choices if r['recent_independent_review']]}
+               'zero_call_scientific_choices': [r for r in choices if r['route'] == 'code']}
     result = {name: fraction(sum(r['correct'] for r in rows), len(rows)) for name, rows in subsets.items()}
     result['scientific_claims'] = {k: fraction(sum(r[k] for r in claims), len(claims))
                                    for k in ('exact', 'counts_exact', 'label_exact')}

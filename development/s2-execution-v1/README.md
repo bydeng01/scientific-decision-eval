@@ -57,7 +57,7 @@ Sonnet uses adaptive thinking with medium effort. Their output limit is 32,768
 tokens. Jev leaves reasoning and output-limit parameters unspecified.
 
 Inputs contain evidence, records, questions and candidates. Reference answers,
-review notes, constructed claims and expected outputs are withheld. Counting,
+rationales, constructed claims and expected outputs are withheld. Counting,
 filtering, arithmetic and label composition run in code. A code-only condition
 resolves twenty scientific Choices and the engineering control; a reference
 oracle checks the downstream calculations for all forty scientific Choices.
@@ -70,6 +70,5 @@ cases.
 
 For each request, `attempts/` stores the sent request, raw response and parsed
 prediction. Reports retain service identities, failures, timing and available
-usage. Paper resource metrics are recomputed from raw responses by
-`scripts/verify_paper_resources.py`, including cache and reasoning fields omitted
-by the first cohort's original usage normalizer.
+usage. The paper uses `scripts/verify_paper_resources.py` to compute cost, cache
+usage and reasoning tokens directly from the raw responses.

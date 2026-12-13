@@ -47,7 +47,7 @@ def old_answer(q):
         option = {'column': 'column_region', 'treated_whole_sample': 'whole_specimen'}.get(r['unit'], r['unit'])
         if option not in q['question']['criteria']:
             option = 'other'
-    return option, extraction['evidence_audit']
+    return option
 
 
 # Match the entire passage so an added clause can invalidate the answer.
@@ -68,32 +68,28 @@ ZERO_PATTERNS = {
 
 def zero_answers(group):
     if group['route'] != 'code':
-        return {'status': 'unresolved_by_code', 'answers': {}, 'audit': []}
+        return {'status': 'unresolved_by_code', 'answers': {}}
     if group['package'] == 'original':
-        answers, audit = {}, []
-        for q in group['questions']:
-            answers[q['question_id']], evidence = old_answer(q)
-            audit.append({'question_id': q['question_id'], 'matched_evidence': evidence})
+        answers = {q['question_id']: old_answer(q) for q in group['questions']}
     else:
         p, gid = group['problem'], group['group_id']
         patterns = ZERO_PATTERNS[gid]
         if len(p['evidence']) != len(patterns):
             raise ValueError('zero_call_parser_unresolved')
-        audit = []
         for ev, pattern in zip(p['evidence'], patterns):
             match = re.fullmatch(pattern, ev['text'])
             if not match:
                 raise ValueError('zero_call_parser_unresolved: ' + gid)
-            audit.append({'pattern': pattern, 'matched_text': ev['text'], 'captures': match.groupdict()})
+            if gid == 'E001' and 'n' in match.groupdict():
+                if old_rules.number(match['n']) != len(p['records']['anneal_setting_codes']):
+                    raise ValueError('wafer count/record conflict')
         options = {'E001': ['crossed_regrouping', 'wafer'],
                    'E002': ['hourly_switch', 'transition_exclusion'],
                    'E003': ['recovered_carryover'],
                    'E008': ['complete_setting_equality']}[gid]
         answers = dict(zip([q['question_id'] for q in group['questions']], options))
-        if gid == 'E001' and old_rules.number(audit[0]['captures']['n']) != len(p['records']['anneal_setting_codes']):
-            raise ValueError('wafer count/record conflict')
     validate_answers(group, answers)
-    return {'status': 'resolved', 'answers': answers, 'audit': audit}
+    return {'status': 'resolved', 'answers': answers}
 
 
 def derive_original(group, answers):

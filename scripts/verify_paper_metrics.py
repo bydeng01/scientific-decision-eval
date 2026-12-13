@@ -6,6 +6,7 @@ from verify_release import COHORTS, ROOT, offline, read
 from development.s2_execution import run, scoring
 from development.s2_execution.run import Runner
 
+ANALYSIS = ROOT / 'results/s2-thirteen-model-analysis-v1'
 PAPER_MODELS = (
     'jev', 'luna', 'terra', 'sol', 'astra', 'sonnet', 'opus5',
     'qwen_flash', 'qwen_max', 'deepseek_flash', 'deepseek_pro', 'kimi_k3',
@@ -89,7 +90,8 @@ def verify_cohort(name):
     assert {r['job_id'] for r in records} == set(jobs), 'Incomplete request records'
     by_group = {g['group_id']: g for g in groups}
     models = {m['id']: m for m in config['models']}
-    report = read(sorted((path / 'reports').glob('*.json'))[-1])
+    outcomes = {row['job_id']: row for row in read(ANALYSIS / 'outcomes.json') if row['cohort'] == name}
+    assert set(outcomes) == set(jobs)
     rows = []
     for saved in records:
         mid, gid, jid = saved['model_id'], saved['group_id'], saved['job_id']
@@ -103,17 +105,12 @@ def verify_cohort(name):
         assert strict_equal(fresh['derived'], saved['derived']), jid
         assert not fresh['simulated'], 'Expected a recorded model request'
         metrics = score(group, refs, fresh)
-        historical = report['model_scores'][mid]
-        claim = next(r for r in historical['per_claim']
-                     if r['group_id'] == gid and r['repeat'] == saved['repeat'])
-        outcome = next(r for r in historical['per_group']
-                       if r['group_id'] == gid and r['repeat'] == saved['repeat'])
+        outcome = outcomes[jid]
+        assert strict_equal(scoring.projection(group, fresh['derived']), outcome['actual']), jid
+        assert strict_equal(scoring.expected_projection(group, refs), outcome['reference']), jid
+        assert metrics['label_correct'] == outcome['label_exact'], jid
         rows.append({'model_id': mid, 'group_id': gid, 'job_id': jid,
-                     'complete': fresh['status'] == 'complete', **metrics,
-                     'historical_full_exact': claim['exact'],
-                     'historical_counts_exact': claim['counts_exact'],
-                     'historical_joint_correct': outcome['semantic_and_outcome_exact'],
-                     'historical_label_correct': claim['label_exact']})
+                     'complete': fresh['status'] == 'complete', **metrics})
     return {'requests_reparsed': len(records), 'rows': rows}
 
 
@@ -134,27 +131,24 @@ def main():
     cohorts = [verify_cohort(name) for name in COHORTS]
     rows = [r for cohort in cohorts for r in cohort['rows']]
     assert {r['model_id'] for r in rows} == set(PAPER_MODELS)
+    saved = read(ANALYSIS / 'summary.json')['models']
+    per_model = {}
     for mid in PAPER_MODELS:
         model_rows = [r for r in rows if r['model_id'] == mid]
         assert len(model_rows) == 50 and {r['group_id'] for r in model_rows} == set(FIELDS)
-    comparisons = {
-        'downstream_vs_full': ('downstream_exact', 'historical_full_exact'),
-        'downstream_vs_counts': ('downstream_exact', 'historical_counts_exact'),
-        'joint': ('joint_correct', 'historical_joint_correct'),
-        'label': ('label_correct', 'historical_label_correct'),
-    }
-    differences = {name: [r['job_id'] for r in rows if r[a] != r[b]]
-                   for name, (a, b) in comparisons.items()}
-    passed = not any(differences.values())
+        totals = summarize(model_rows)
+        assert totals['complete_responses'] == saved[mid]['successful_requests'], mid
+        assert totals['semantic_correct'] == saved[mid]['semantic_fixed']['correct'], mid
+        assert totals['downstream_exact'] == saved[mid]['model_dependent_outcomes_exact']['correct'], mid
+        assert totals['label_correct'] == saved[mid]['model_dependent_labels_exact']['correct'], mid
+        assert all(r['joint_correct'] == r['downstream_exact'] for r in model_rows), mid
+        per_model[mid] = totals
     print(json.dumps({
-        'status': 'passed' if passed else 'failed',
+        'status': 'passed',
         'requests_reparsed': sum(c['requests_reparsed'] for c in cohorts),
         'totals': summarize(rows),
-        'per_model': {mid: summarize([r for r in rows if r['model_id'] == mid]) for mid in PAPER_MODELS},
-        'request_level_differences': differences,
+        'per_model': per_model,
     }, indent=2))
-    if not passed:
-        raise SystemExit(1)
 
 
 if __name__ == '__main__':

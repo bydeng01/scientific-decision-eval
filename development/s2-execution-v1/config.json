@@ -118,14 +118,5 @@
     "code_only",
     "model_semantics_plus_code",
     "reference_oracle"
-  ],
-  "rationale": {
-    "repetitions": "Five repeated executions describe within-input answer stability and latency spread. They do not add independent cases and are not a power calculation. No majority-vote replacement.",
-    "concurrency": "One request in flight avoids local queue and cross-model load confounding in this small latency comparison.",
-    "timeout": "300-second total deadline accommodates medium reasoning; timeouts remain operational failures rather than replacement samples.",
-    "retries": "Zero automatic retries or fallback: preserve first-attempt failure rates and prevent duplicate billing after ambiguous transport. Repetitions are planned independent executions, not failure replacements.",
-    "output_cap": "32768 includes reasoning and final JSON, above the OpenAI guidance to initially reserve at least 25000. It is a safety envelope, not a spending budget.",
-    "versions": "Explicit named model IDs; no latest aliases. Jev expected returned dated ID is from the official response example. No distinct dated GPT snapshot was listed on the fetched model pages. Record every served ID and reject drift.",
-    "tiers": "Documented model positioning and standard token prices, not assumed observed accuracy. Sonnet 5 and Astra retain existing project baselines; Luna, Terra, and Sol span the current OpenAI family."
-  }
+  ]
 }

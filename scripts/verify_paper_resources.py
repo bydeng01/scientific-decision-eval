@@ -6,12 +6,11 @@ import json
 import math
 import statistics
 
-from verify_paper_metrics import PAPER_MODELS
+from verify_paper_metrics import ANALYSIS, PAPER_MODELS
 from verify_release import COHORTS, ROOT, offline, read
 from development.s2_execution import run
 from development.s2_execution.run import Runner
 
-ANALYSIS = ROOT / 'results/s2-thirteen-model-analysis-v1'
 TOKEN_FIELDS = ('input_tokens', 'output_tokens', 'cached_input_tokens',
                 'cache_write_tokens', 'reasoning_or_thinking_tokens')
 
@@ -163,8 +162,7 @@ def main():
         compare(model_summary(model_rows), saved[model_id], model_id)
         metrics[model_id] = successful_metrics(model_rows)
     print(json.dumps({'status': 'passed', 'requests_reparsed': len(rows), 'models_verified': len(metrics),
-                      'paper_models': {model_id: metrics[model_id] for model_id in PAPER_MODELS},
-                      'additional_models': {'glm_flash': metrics['glm_flash']}}, indent=2))
+                      'paper_models': {model_id: metrics[model_id] for model_id in PAPER_MODELS}}, indent=2))
 
 
 if __name__ == '__main__':

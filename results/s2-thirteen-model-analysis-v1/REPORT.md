@@ -1,17 +1,15 @@
 # Model comparison
 
-The paper compares twelve configurations on twenty Choices in ten scientific
-cases, repeated five times. Jev and five other configurations answered every
-Choice correctly. Jev had the lowest observed median latency and known mean
-cost among successful responses.
+The paper compares 12 configurations on ten cases, each with two Choices.
+Jev and five other configurations answered all 20 Choices correctly in all
+five repetitions. Jev had the lowest median latency and mean known cost per
+successful response.
 
-## Paper results
+## Results
 
-Correctness uses all planned requests; missing responses receive no credit.
-Downstream and joint correctness coincide on these saved responses. Latency,
-reasoning tokens and cost describe successful responses. Cost is the known mean
-per 1,000 responses: `r` denotes reported charges and `e` denotes estimates from
-saved usage and prices. Reasoning tokens are medians; p95 latency uses nearest rank.
+Missing responses receive no credit. Downstream accuracy requires every
+scientific output to match the reference. Joint accuracy also requires both
+Choices to be correct. These two measures agree on every request in this sample.
 
 | Model | Returned /50 | Semantic /100 | Downstream /50 | Label /50 | Reasoning tokens | Median (s) | p95 (s) | Cost ($/1,000) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,40 +26,45 @@ saved usage and prices. Reasoning tokens are medians; p95 latency uses nearest r
 | DeepSeek V4 Pro 0813 | 49 | 98 | 49 | 49 | 429 | 7.569 | 10.086 | 3.4299 (r) |
 | Kimi K3 | 50 | 100 | 50 | 50 | 244 | 11.116 | 25.744 | 5.4663 (r) |
 
-All ten reference claim labels are `inconsistent`. The substantive comparison
-therefore uses the selected relations and downstream quantities. Seven wrong
-selections by Luna, Qwen Flash and Qwen Max changed the culture counts in B002
-while leaving its final label correct. [ERRORS.md](ERRORS.md) identifies these
-responses and the operational failures.
+Latency, reasoning tokens and cost use successful responses. Reasoning tokens
+are medians. The 95th percentile of latency uses the nearest rank. Costs per
+1,000 responses use reported charges (`r`) or estimates from token usage and
+recorded prices (`e`). They exclude data preparation and unknown charges for
+failed requests.
 
-The results use prepared evidence and fixed candidate relations. Repetitions
-reuse the same cases. Requests were serial, with no retries or provider fallback;
-the three cohorts ran in separate time windows. Resource figures exclude data
-preparation and unmeasured charges for failed requests.
+Of 600 planned requests, 588 returned answers. Rate limits
+blocked 11 requests, and one Terra request was interrupted. The paper
+excludes GLM-5.3-Flash because rate limits blocked 41 of
+its 50 requests.
 
-The additional GLM-5.3-Flash run is retained in the data: rate limits prevented
-41 of 50 requests from completing, so it was excluded from the paper comparison.
-Its nine complete responses had correct semantic answers and downstream outputs.
+## Seven errors on the same Choice
 
-## Data and reproduction
+All seven wrong selections concerned B002-Q01. The reference
+`shared_then_separate` gives one independent culture for series 11a and ten
+for series 11. Each wrong selection changed at least one count. The final
+claim label remained correct in all seven responses. Each repetition number
+links to the original response.
 
-- [summary.json](summary.json): model scores, repeated-run results and resource summaries.
-- [requests.json](requests.json): request-level resources and paths to raw responses.
-- [choices.json](choices.json): selected and reference relations, with source-review coverage.
-- [outcomes.json](outcomes.json): actual and reference downstream outputs.
+| Model | Repetition | Selected relation | Cultures in 11a | Cultures in 11 |
+| --- | --- | --- | --- | --- |
+| GPT-5.6 Luna | [2](../../results/s2-execution-live-v1/attempts/r02-B002-luna/receipt.json) | `separate_then_shared` | 10 | 1 |
+| Qwen3.8 Flash | [1](../../results/s2-execution-extension-live-v1/attempts/r01-B002-qwen_flash/receipt.json) | `separate_then_shared` | 10 | 1 |
+| Qwen3.8 Max 0902 | [1](../../results/s2-execution-extension-live-v1/attempts/r01-B002-qwen_max/receipt.json) | `both_shared` | 1 | 1 |
+| Qwen3.8 Max 0902 | [2](../../results/s2-execution-extension-live-v1/attempts/r02-B002-qwen_max/receipt.json) | `both_shared` | 1 | 1 |
+| Qwen3.8 Max 0902 | [3](../../results/s2-execution-extension-live-v1/attempts/r03-B002-qwen_max/receipt.json) | `separate_then_shared` | 10 | 1 |
+| Qwen3.8 Max 0902 | [4](../../results/s2-execution-extension-live-v1/attempts/r04-B002-qwen_max/receipt.json) | `both_separate` | 10 | 10 |
+| Qwen3.8 Max 0902 | [5](../../results/s2-execution-extension-live-v1/attempts/r05-B002-qwen_max/receipt.json) | `separate_then_shared` | 10 | 1 |
 
-The recorded source-review subset covers fourteen of the twenty model-resolved
-Choices. E004, E005 and E009 use the prepared development references outside
-that subset. Review attribution and scope are documented in the
-[case coverage table](../../development/s2-execution-v1/COVERAGE.md).
+## Scope and data
 
-Recompute the correctness and resource metrics from the repository root:
+All ten reference labels are `inconsistent`. The five repetitions reuse the
+same prepared evidence and candidate relations. The three cohorts ran at
+different times, with serial requests and no retries or provider fallback.
 
-```sh
-python3 -B scripts/verify_paper_metrics.py
-python3 -B scripts/verify_paper_resources.py
-```
+One author reviewed all reference answers. An [additional source check](../../development/s2-execution-v1/COVERAGE.md)
+covered 14 of the 20 model-resolved Choices. E004, E005 and E009 fall outside
+that subset.
 
-These commands read the original responses and compare the recomputed metrics
-with the saved results. To regenerate these Markdown tables, run
-`python3 -B results/s2-thirteen-model-analysis-v1/render_report.py`.
+The [scores](summary.json), [requests](requests.json), [Choices](choices.json)
+and [scientific outputs](outcomes.json) include all 13 configurations.
+See the [reproduction guide](../../REPRODUCING.md) for offline checks.

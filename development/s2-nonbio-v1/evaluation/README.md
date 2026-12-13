@@ -2,7 +2,7 @@
 
 `references.json` is evaluation-only data. Each item stores its reviewed relation, target count, final label and downstream action. The relation oracle is supplied manually and bypasses text extraction. Its result is reported separately from predictions made from `inputs/evidence.json`.
 
-The author reviewed the scientific interpretations and the prepared evidence wording. Dates, source locations and review scope are recorded in [ALL_CASES_REVIEW.md](../ALL_CASES_REVIEW.md#4-source-and-author-review).
+[CASES.md](../CASES.md) gives the evidence, source locations and review scope.
 
 For the eleven scientific items, scoring reports exact relation structure, count correctness, label correctness and action correctness. Labels mean:
 

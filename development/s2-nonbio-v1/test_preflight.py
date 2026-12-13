@@ -34,10 +34,11 @@ class PreflightChecks(unittest.TestCase):
             self.assertTrue(r.get("engineering_correct", True))
 
     def test_evidence_matches_case_documentation(self):
-        review = (BASE/"ALL_CASES_REVIEW.md").read_text().split("## 2. Case inputs")[1].split("## 3.")[0]
-        for g in self.groups:
-            part = review.split("### "+g["group_id"]+": ")[1].split("\n### ")[0]
-            self.assertEqual(g["evidence_text"], "\n".join(s[2:] for s in part.splitlines() if s.startswith("> ")))
+        document = (BASE / "CASES.md").read_text()
+        for group in self.groups:
+            section = document.split("\n## " + group["group_id"] + "\n", 1)[1].split("\n## ", 1)[0]
+            passage = "\n".join(line[2:] for line in section.splitlines() if line.startswith("> "))
+            self.assertEqual(group["evidence_text"], passage)
 
     def test_ids_and_claim_numbers_do_not_drive_relation_extraction(self):
         for case in self.cases:
