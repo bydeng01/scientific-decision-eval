@@ -1,11 +1,12 @@
 # Treatment units and replication claims
 
 These six case groups ask what counts as a treatment application, experimental
-unit or repeated measurement. They contain eleven scientific claims and one
-engineering check, drawn from five sources. D01 and D03 share a source.
+unit or repeated measurement. They cover eleven scientific claims from five
+sources. D01 and D03 share a source.
 
-[CASES.md](CASES.md) gives the evidence, claims, fifteen Choice definitions,
-reference answers and limits of each source.
+[CASES.md](CASES.md) gives the evidence and reference answers for 14 scientific
+Choices. A separate test (D01-O) removes the correct option from D01 to check
+how the code handles an incomplete set of candidates.
 
 ## Files
 
@@ -21,15 +22,17 @@ reference answers and limits of each source.
 
 ## Run the checks
 
-From the repository root:
+Run both commands from the repository root.
 
 ```sh
 python3 -B development/s2-nonbio-v1/verify_cases.py
 python3 -B development/s2-nonbio-v1/test_preflight.py
 ```
 
-The parser was written for these prepared English passages. It matches complete
-clauses, extracts identifiers and quantities, and applies the case's scope before
-counting. Unrecognized or conflicting text remains unresolved. The tests exercise
-scope changes, missing evidence, candidate omission and the reference derivations.
-The full experiment uses the shared [S2 execution harness](../s2-execution-v1/README.md).
+The parser matches complete clauses in the prepared English passages, extracts
+identifiers and quantities, and applies each case's scope before counting.
+Unrecognized or conflicting text remains unresolved. The [scoring guide](evaluation/README.md)
+explains how these outcomes affect the scores.
+
+The [case index](../s2-execution-v1/COVERAGE.md) lists all 20 groups and the
+method used for each.

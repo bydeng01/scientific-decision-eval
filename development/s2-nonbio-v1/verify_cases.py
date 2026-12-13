@@ -1,4 +1,4 @@
-"""Check the original cases, candidate sets and reference answers."""
+"""Check case definitions, candidate sets and reference answers."""
 
 import argparse
 import json

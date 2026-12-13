@@ -30,14 +30,12 @@ in 50 requests. Its records remain available for the full check.
 
 ## Source availability
 
-One author reviewed the reference answers and their rationales. The
-[case table](development/s2-execution-v1/COVERAGE.md) identifies the subset
-with an additional source check. No independent multi-reviewer annotation was
-performed.
+A single author reviewed the reference answers and their rationales. The
+[case index](development/s2-execution-v1/COVERAGE.md) marks the cases that
+also received a source check.
 
-The repository includes the prepared evidence and all inputs needed to reproduce
-the scores. Four source PDFs are omitted from this repository.
-The case records link to the original sources and identify the versions used.
+All inputs needed to reproduce the scores are included. The source records
+give links and version details for the four PDFs omitted from this repository.
 
 - [Non-biological sources](development/s2-nonbio-expansion/batch-001/sources.json)
   cover `paired-fixed-1806.01871v1.pdf`, `metrology-1510.07866v3.pdf` and
@@ -57,8 +55,9 @@ python3 -m pip install -r requirements.txt
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -B -m pytest -p no:cacheprovider -q
 ```
 
-Each cohort also has a standalone check that validates its source records and
-runs the relevant tests with the Python standard library.
+Each command below checks the case records and runs the tests for one set of
+models using only the Python standard library. The tests use simulated
+responses and block network access.
 
 ```sh
 python3 -B development/s2-execution-v1/run.py check
@@ -66,16 +65,16 @@ python3 -B development/s2-execution-v2/run.py check
 python3 -B development/s2-execution-v3/run.py check
 ```
 
-The execution checks use simulated responses with network access blocked in tests.
-
 ## New model runs
 
-The three cohorts share the [execution code](development/s2_execution/).
-Each `run.py` selects the configuration and response format for its models.
+All models use the same [evaluation code](development/s2_execution/).
+Each configuration specifies the model versions, endpoints and request settings.
 
-Follow [execution v1](development/s2-execution-v1/README.md),
-[v2](development/s2-execution-v2/README.md) or
-[v3](development/s2-execution-v3/README.md) for the corresponding model cohort.
-Their configurations record the endpoints, model versions and request settings
-used in the paper. Preparation is offline. Live execution makes paid API requests.
-Use a new output directory for each experiment.
+| Models | Settings | Commands |
+| --- | --- | --- |
+| Jev 1.13, GPT-5.6 Luna, Terra and Sol, GPT-6 Astra, Claude Sonnet 5 | [Configuration](development/s2-execution-v1/config.json) | [Run instructions](development/s2-execution-v1/README.md) |
+| Qwen3.8 Flash and Max 0902, DeepSeek V4.1 Flash and V4 Pro 0813, Claude Opus 5 | [Configuration](development/s2-execution-v2/config.json) | [Run instructions](development/s2-execution-v2/README.md) |
+| GLM-5.3-Flash, Kimi K3 | [Configuration](development/s2-execution-v3/config.json) | [Run instructions](development/s2-execution-v3/README.md) |
+
+Use a new output directory for each experiment. Preparation runs offline.
+`run --live` makes paid API requests.

@@ -1,19 +1,28 @@
 # References and scoring
 
-`references.json` is evaluation-only data. Each item stores its reviewed relation, target count, final label and downstream action. The relation oracle is supplied manually and bypasses text extraction. Its result is reported separately from predictions made from `inputs/evidence.json`.
+[CASES.md](../CASES.md) describes the eleven claims and their sources.
+For each claim, the scorer compares the relation extracted from the
+[evidence](../inputs/evidence.json), the count, the label and the recommended
+action with the [reference answers](references.json). A separate check uses
+the reviewed relation directly to test the calculations independently of
+text extraction.
 
-[CASES.md](../CASES.md) gives the evidence, source locations and review scope.
+| Reference label | Claims | Meaning |
+| --- | --- | --- |
+| `supported` | 5 | All quantities in the claim agree with the relation. |
+| `inconsistent` | 5 | At least one quantity disagrees with the relation. |
+| `insufficient` | 1 | The evidence leaves a required count unknown. |
 
-For the eleven scientific items, scoring reports exact relation structure, count correctness, label correctness and action correctness. Labels mean:
+In [D03](../CASES.md#d03), the evidence identifies where the water temperature
+is controlled (`treatment_level`). It leaves `run_boundary` and
+`specimen_assignment` as `not_stated`, so the count is `null`. The scorer
+checks all three fields and the request for records linking specimens to runs.
 
-- `supported`: all quantities in the scoped claim agree with the extracted relation.
-- `inconsistent`: at least one required quantity disagrees with the complete relation.
-- `insufficient`: the parsed evidence does not establish a required count.
+Unsupported input or a parsing failure triggers review and counts as an error.
+The confusion matrix records the resulting `null` label separately from
+`insufficient`. The scorer also counts missed inconsistencies and false alarms.
 
-Unsupported input or a parser failure receives a null scientific label and a separate review action. It is counted as a failed scientific prediction, not as a correct insufficiency decision. Confusion matrices retain this null-output category.
-
-D03 has three atomic fields: `treatment_level`, `run_boundary` and `specimen_assignment`. The reference identifies water-bath temperature control while leaving boundaries and assignment `not_stated`. The target count is null. Scoring checks all three fields and the request for run-boundary/specimen-to-run records.
-
-D01-O is excluded from the scientific denominator. Its normal rule result and simulated candidate-omission action are checked separately. Selecting `other` in this simulation tests engineering routing, not a model's ability to recognize missing candidates.
-
-The current label distribution is five supported, five inconsistent and one insufficient claim. Error reports include missed incorrect-count claims and false alarms. The six groups come from five sources; D01 and D03 share U. These are reviewed development cases. No model quality or post-record-request quality is measured.
+[D01-O](../CASES.md#d01) falls outside the eleven claims. The test checks
+the ordinary rule output and the action triggered by `other` when the correct
+option is absent. These scores cover the rules on the supplied passages.
+They exclude model performance and any decisions made after requesting records.
