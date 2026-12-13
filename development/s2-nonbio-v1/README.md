@@ -29,10 +29,11 @@ python3 -B development/s2-nonbio-v1/verify_cases.py
 python3 -B development/s2-nonbio-v1/test_preflight.py
 ```
 
-The parser matches complete clauses in the prepared English passages, extracts
-identifiers and quantities, and applies each case's scope before counting.
-Unrecognized or conflicting text remains unresolved. The [scoring guide](evaluation/README.md)
-explains how these outcomes affect the scores.
+The parser matches each complete clause against patterns for the target
+treatment. It extracts identifiers and quantities, then applies the scope
+filters for each case before counting. Unrecognized or conflicting text
+remains unresolved. The [scoring guide](evaluation/README.md) explains how
+these outcomes affect the scores.
 
 The [case index](../s2-execution-v1/COVERAGE.md) lists all 20 groups and the
 method used for each.

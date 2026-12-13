@@ -31,10 +31,10 @@ We compare Jev with 11 other model configurations on 20 such decisions
   independent-culture counts while preserving the correct claim label. Checking
   the relations and quantities exposed errors that label accuracy missed.
 
-The comparison uses prepared English evidence and fixed candidates. Repetitions
-measure consistency on the same ten development cases. All ten reference labels
-are `inconsistent`, so we compare models primarily on semantic and downstream
-correctness.
+All models received the same evidence and answer options. We ran each of the
+ten development cases five times per model to measure consistency. All ten
+reference labels are `inconsistent`, so we focus on the accuracy of the
+selected relations and the resulting scientific outputs.
 
 [See all twelve models and the seven errors](results/s2-thirteen-model-analysis-v1/REPORT.md).
 

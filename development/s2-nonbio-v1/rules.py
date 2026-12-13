@@ -1,4 +1,4 @@
-"""Extract treatment units from the prepared passages and check replication counts."""
+"""Identify treatment units and check replication counts."""
 
 import re
 
