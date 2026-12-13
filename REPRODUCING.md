@@ -29,11 +29,17 @@ the source PDFs needed only for inspecting the original studies.
 
 ## Tests
 
-Install the test dependency and run the metric and execution tests:
+Run the metric, counting and execution tests from the repository root.
 
 ```sh
 python3 -m pip install -r requirements.txt
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -B -m pytest -p no:cacheprovider -q tests
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -B -m pytest -p no:cacheprovider -q
+```
+
+Each cohort also has a standalone check that validates its source records and
+runs the relevant tests with the Python standard library.
+
+```sh
 python3 -B development/s2-execution-v1/run.py check
 python3 -B development/s2-execution-v2/run.py check
 python3 -B development/s2-execution-v3/run.py check
@@ -42,6 +48,11 @@ python3 -B development/s2-execution-v3/run.py check
 The execution checks use simulated responses with network access blocked in tests.
 
 ## New model runs
+
+The three cohorts share the [execution code](development/s2_execution/).
+Each `run.py` selects its own configuration and response format. The first cohort
+retains the original token fields so its saved responses can be checked against
+the original predictions.
 
 Follow [execution v1](development/s2-execution-v1/README.md),
 [v2](development/s2-execution-v2/README.md) or

@@ -1,7 +1,6 @@
 import copy
 import json
 from pathlib import Path
-import subprocess
 import sys
 
 import pytest
@@ -9,32 +8,22 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from verify_paper_metrics import downstream_exact, score, strict_equal
+from development.s2_execution import dataset, derive, scoring
 
 
 @pytest.fixture(scope='module')
 def alternatives():
-    # Each cohort has its own dataset, derive and scoring modules.
-    source = '''
-import json
-from pathlib import Path
-import sys
-sys.path.insert(0, str(Path.cwd() / 'development/s2-execution-v1'))
-from dataset import load_inputs
-from derive import derive
-from scoring import load_references, score_lane
-groups = load_inputs()
-refs = load_references(groups)
-examples = {}
-for gid, option in [('E004', 'one_common_history'), ('E009', 'independent_reference')]:
-    group = next(g for g in groups if g['group_id'] == gid)
-    answers = {q['question_id']: refs['answers'][q['question_id']] for q in group['questions']}
-    answers[gid + '-Q01'] = option
-    row = {'answers': answers, 'derived': derive(group, answers)}
-    execution_score = score_lane([group], refs, {(0, gid): row}, 1)['per_claim'][0]
-    examples[gid] = {'group': group, 'refs': refs, 'row': row, 'execution_score': execution_score}
-print(json.dumps(examples))
-'''
-    return json.loads(subprocess.check_output([sys.executable, '-B', '-c', source], cwd=ROOT, text=True))
+    groups = dataset.load_inputs()
+    refs = scoring.load_references(groups)
+    examples = {}
+    for gid, option in [('E004', 'one_common_history'), ('E009', 'independent_reference')]:
+        group = next(g for g in groups if g['group_id'] == gid)
+        answers = {q['question_id']: refs['answers'][q['question_id']] for q in group['questions']}
+        answers[gid + '-Q01'] = option
+        row = {'answers': answers, 'derived': derive.derive(group, answers)}
+        execution_score = scoring.score_lane([group], refs, {(0, gid): row}, 1)['per_claim'][0]
+        examples[gid] = {'group': group, 'refs': refs, 'row': row, 'execution_score': execution_score}
+    return examples
 
 
 def test_downstream_score_excludes_claim_label(alternatives):

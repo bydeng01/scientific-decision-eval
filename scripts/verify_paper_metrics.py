@@ -1,12 +1,10 @@
 """Reproduce the paper's correctness metrics from saved responses, offline."""
 import argparse
 import json
-from pathlib import Path
-import socket
-import subprocess
-import sys
 
-from verify_release import COHORTS, ROOT, blocked, read
+from verify_release import COHORTS, ROOT, offline, read
+from development.s2_execution import run, scoring
+from development.s2_execution.run import Runner
 
 PAPER_MODELS = (
     'jev', 'luna', 'terra', 'sol', 'astra', 'sonnet', 'opus5',
@@ -76,22 +74,17 @@ def score(group, refs, row):
     }
 
 
+@offline()
 def verify_cohort(name):
-    package, directory = COHORTS[name]
-    sys.path.insert(0, str(ROOT / 'development' / package))
-    import run
-    import providers
-    from scoring import load_references
-
-    socket.socket = socket.create_connection = blocked
-    run.http_transport = providers.http_transport = blocked
+    version, directory = COHORTS[name]
+    runner = Runner(version)
     path = ROOT / 'results' / directory
     groups, config, plan = (read(path / f'{n}.json') for n in ('inputs', 'config', 'plan'))
     refs = read(path / 'evaluation_only/references.json')
     assert groups == run.load_inputs(), 'Published inputs differ from executed inputs'
-    assert refs == load_references(groups), 'Published references differ from executed references'
+    assert refs == scoring.load_references(groups), 'Published references differ from executed references'
     assert plan == run.matrix(groups, config), 'Request assembly changed'
-    records = run.validate_attempts(path)
+    records = runner.validate_attempts(path)
     jobs = {job['job_id']: job for job in plan['jobs']}
     assert {r['job_id'] for r in records} == set(jobs), 'Incomplete request records'
     by_group = {g['group_id']: g for g in groups}
@@ -105,7 +98,7 @@ def verify_cohort(name):
             continue
         group = by_group[gid]
         receipt = read(path / 'attempts' / jid / 'receipt.json')
-        fresh = run.finish(jobs[jid], models[mid], group, receipt)
+        fresh = runner.finish(jobs[jid], models[mid], group, receipt)
         assert strict_equal(fresh['answers'], saved['answers']), jid
         assert strict_equal(fresh['derived'], saved['derived']), jid
         assert not fresh['simulated'], 'Expected a recorded model request'
@@ -138,12 +131,7 @@ def main():
     if args.cohort:
         print(json.dumps(verify_cohort(args.cohort)))
         return
-    # Each execution cohort has its own modules named run/providers/scoring.
-    cohorts = []
-    for name in COHORTS:
-        result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--cohort', name],
-                                check=True, capture_output=True, text=True)
-        cohorts.append(json.loads(result.stdout))
+    cohorts = [verify_cohort(name) for name in COHORTS]
     rows = [r for cohort in cohorts for r in cohort['rows']]
     assert {r['model_id'] for r in rows} == set(PAPER_MODELS)
     for mid in PAPER_MODELS:
@@ -170,7 +158,4 @@ def main():
 
 
 if __name__ == '__main__':
-    try:
-        main()
-    except subprocess.CalledProcessError as exc:
-        raise SystemExit((exc.stdout or '') + (exc.stderr or ''))
+    main()

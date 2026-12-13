@@ -65,6 +65,7 @@ excluded from model requests.
 | Cases, evidence and reference interpretations | [Original cases](development/s2-nonbio-v1/CHOICES_REVIEW.md), [non-biological expansion](development/s2-nonbio-expansion/batch-001/BATCH_REVIEW.md), [biological expansion](development/s2-biology-expansion/batch-001/BATCH_REVIEW.md) |
 | Model and code routing, source-review coverage | [Coverage table](development/s2-execution-v1/COVERAGE.md) |
 | Saved results and request failures | [Model comparison](results/s2-thirteen-model-analysis-v1/REPORT.md), [error analysis](results/s2-thirteen-model-analysis-v1/ERRORS.md) |
+| Shared execution code and tests | [Python package](development/s2_execution/) |
 | Instructions for new model runs | [Execution v1](development/s2-execution-v1/README.md), [v2](development/s2-execution-v2/README.md), [v3](development/s2-execution-v3/README.md) |
 
 The saved results also include GLM-5.3-Flash, excluded from the paper comparison after

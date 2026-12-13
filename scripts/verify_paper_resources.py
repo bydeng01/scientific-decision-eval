@@ -4,14 +4,12 @@ from collections import Counter
 from decimal import Decimal
 import json
 import math
-from pathlib import Path
-import socket
 import statistics
-import subprocess
-import sys
 
 from verify_paper_metrics import PAPER_MODELS
-from verify_release import COHORTS, ROOT, blocked, read
+from verify_release import COHORTS, ROOT, offline, read
+from development.s2_execution import run
+from development.s2_execution.run import Runner
 
 ANALYSIS = ROOT / 'results/s2-thirteen-model-analysis-v1'
 TOKEN_FIELDS = ('input_tokens', 'output_tokens', 'cached_input_tokens',
@@ -123,18 +121,14 @@ def compare(actual, expected, context):
         assert type(actual) is type(expected) and actual == expected, context
 
 
+@offline()
 def verify_cohort(name):
-    package, directory = COHORTS[name]
-    sys.path.insert(0, str(ROOT / 'development' / package))
-    import run
-    import providers
-
-    socket.socket = socket.create_connection = blocked
-    run.http_transport = providers.http_transport = blocked
+    version, directory = COHORTS[name]
+    runner = Runner(version)
     path = ROOT / 'results' / directory
     config, groups, plan = (read(path / f'{item}.json') for item in ('config', 'inputs', 'plan'))
     assert plan == run.matrix(groups, config), 'Request assembly changed'
-    records = run.validate_attempts(path)
+    records = runner.validate_attempts(path)
     assert {row['job_id'] for row in records} == {job['job_id'] for job in plan['jobs']}, 'Incomplete requests'
     models = {model['id']: model for model in config['models']}
     rows = []
@@ -153,11 +147,7 @@ def main():
     if args.cohort:
         print(json.dumps(verify_cohort(args.cohort)))
         return
-    rows = []
-    for name in COHORTS:
-        result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--cohort', name],
-                                check=True, capture_output=True, text=True)
-        rows.extend(json.loads(result.stdout))
+    rows = [row for name in COHORTS for row in verify_cohort(name)]
     saved = read(ANALYSIS / 'summary.json')['models']
     saved_rows = read(ANALYSIS / 'requests.json')
     expected = {row['job_id']: row for row in saved_rows}
@@ -178,7 +168,4 @@ def main():
 
 
 if __name__ == '__main__':
-    try:
-        main()
-    except subprocess.CalledProcessError as exc:
-        raise SystemExit((exc.stdout or '') + (exc.stderr or ''))
+    main()

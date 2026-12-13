@@ -1,6 +1,6 @@
 from collections import defaultdict
 import re
-from common import OLD, BIO, module
+from .common import OLD, BIO, module
 
 old_rules = module('s2_original_rules', OLD / 'rules.py')
 bio_rules = module('s2_biology_derivation', BIO / 'derive.py')

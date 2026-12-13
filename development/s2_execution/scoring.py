@@ -1,7 +1,7 @@
 from collections import Counter
-from common import OLD, NONBIO, BIO, read
-from dataset import INDEPENDENT_REVIEW_GROUPS
-from derive import derive
+from .common import OLD, NONBIO, BIO, read
+from .dataset import INDEPENDENT_REVIEW_GROUPS
+from .derive import derive
 
 
 def load_references(groups):

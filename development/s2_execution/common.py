@@ -4,8 +4,8 @@ import json
 import os
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent
-ROOT = BASE.parents[1]
+PACKAGE = Path(__file__).resolve().parent
+ROOT = PACKAGE.parents[1]
 OLD = ROOT / 'development/s2-nonbio-v1'
 NONBIO = ROOT / 'development/s2-nonbio-expansion/batch-001'
 BIO = ROOT / 'development/s2-biology-expansion/batch-001'

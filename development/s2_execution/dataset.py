@@ -1,5 +1,5 @@
 from collections import Counter
-from common import OLD, NONBIO, BIO, ROOT, read
+from .common import OLD, NONBIO, BIO, ROOT, read
 
 INDEPENDENT_REVIEW_GROUPS = {'E002', 'E003', 'E006', 'E007', 'E008', 'E010',
                              'B001', 'B002', 'B003', 'B004'}
