@@ -97,7 +97,6 @@ def documents():
     for pid, case in es.items():
         for q in case["questions"]:
             log.append(f"| {pid} | {q['question_id']} | {q['review_status']} | {q.get('approval_decision_id') or 'None'} |")
-    # Keep the table as one Markdown block.
     docs["REVIEW_LOG.md"] = "\n\n".join(log[:3]) + "\n\n" + "\n".join(log[3:]) + "\n"
     for d in decisions:
         docs["REVIEW_LOG.md"] += (f"\n## {d['decision_id']}: {', '.join(d['approved_problem_ids'])}\n\n"

@@ -1,10 +1,3 @@
-"""Offline bookkeeping from supplied semantic Choices; never loads references.
-
-This module is not connected to an experimental runner. Unknown scientific
-quantities remain None. Review outcomes and model-format errors are separate.
-"""
-
-
 def compare(observed, claimed):
     if observed is None:
         return "insufficient_evidence"
@@ -20,12 +13,7 @@ def compose(clauses):
 
 
 def derive(problem, answers):
-    """Accept a complete question-ID -> option-ID map for one group.
-
-    Missing keys and illegal options are input errors, not missing source
-    evidence. Scientific fallback answers stop composition for this group;
-    conflicts take precedence, then unlisted answers, then insufficient evidence.
-    """
+    """Compute counts and claim labels from one answer per question."""
     expected = {q["question_id"]: q for q in problem["questions"]}
     if set(answers) != set(expected):
         raise ValueError("Supply exactly the questions belonging to this group")
@@ -50,8 +38,6 @@ def derive(problem, answers):
         pups = sum(r["female_pups"] + r["male_pups"] for r in rows)
         litters = sum(r["weaned_litters"] for r in rows)
         injected = pups if a in {"each_generation", "f3_animals"} else 0
-        # The future generation of the fetal germ cells is an explicit semantic
-        # mapping, not an arithmetic question delegated to a model.
         reach = {"maternal_soma_only": [0],
                  "mother_and_fetal_soma_only": [0, 1],
                  "mother_embryo_and_fetal_germline": [0, 1, 2],
@@ -107,8 +93,7 @@ def derive(problem, answers):
                    "uniform_one_allele_pair": "insufficient_evidence",
                    "one_founder_per_allele": "insufficient_evidence",
                    "no_edit_detected": "inconsistent"}[a]
-        # A uniform #30 alone would not establish the claim about EVERY founder.
-        # Q02 distinguishes the marker, not a count of successfully bred lines.
+        # Evidence about founder #30 alone cannot establish uniformity for all founders.
         clauses = {"every_albino_founder_uniform": uniform,
                    "separately_injected_founders": compare(counts["deep_sequenced_hybrid_founders"], claimed["separately_injected_founders_in_deep_sequencing_subset"]),
                    "validated_new_germline_lines": "insufficient_evidence",

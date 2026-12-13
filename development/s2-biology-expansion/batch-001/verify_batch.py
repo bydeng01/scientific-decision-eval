@@ -1,4 +1,4 @@
-"""Validate the biological cases, reference answers, source assets, and derived outputs without modifying files."""
+"""Check the biological cases, source files and reference calculations."""
 import argparse
 import copy
 import hashlib
@@ -27,7 +27,7 @@ def canonical_sha(value):
 
 
 def reviewed_input_sha(problem, revisions, decision_id):
-    """Check the exact source edits while retaining the original review hash."""
+    """Undo recorded edits to recover the hash of the reviewed input."""
     matches = [r for r in revisions if r["problem_id"] == problem["problem_id"]]
     assert len(matches) <= 1
     restored = copy.deepcopy(problem)
@@ -51,8 +51,6 @@ def reference_content(evaluation):
     return {"questions": [{k: q[k] for k in ("question_id", "reference_option", "rationale", "downstream_role")}
                           for q in evaluation["questions"]],
             **{k: evaluation[k] for k in ("deterministic_work", "inference_boundary", "expected_code_output")}}
-
-
 
 
 def validate():

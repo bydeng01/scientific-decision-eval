@@ -1,5 +1,3 @@
-"""Evaluation only. Load references after text predictions have been persisted."""
-
 from rules import candidate_check, conclude
 
 

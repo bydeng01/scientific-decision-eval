@@ -1,16 +1,24 @@
 """Validate scientific cases and reproduce saved S2 scores without network access."""
 import argparse
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import socket
 import subprocess
 import sys
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from development.s2_execution import providers, run, scoring
+from development.s2_execution.run import Runner
+
 COHORTS = {
-    'original': ('s2-execution-v1', 's2-execution-live-v1'),
-    'extension': ('s2-execution-v2', 's2-execution-extension-live-v1'),
-    'glm_kimi': ('s2-execution-v3', 's2-execution-glm-kimi-live-v1'),
+    'original': ('v1', 's2-execution-live-v1'),
+    'extension': ('v2', 's2-execution-extension-live-v1'),
+    'glm_kimi': ('v3', 's2-execution-glm-kimi-live-v1'),
 }
 
 
@@ -22,34 +30,40 @@ def blocked(*args, **kwargs):
     raise RuntimeError('Release verification is offline')
 
 
-def verify_cohort(name):
-    package, directory = COHORTS[name]
-    sys.path.insert(0, str(ROOT / 'development' / package))
-    import run
-    import providers
-    from scoring import load_references, oracle, score_lane
+@contextmanager
+def offline():
+    with (
+        patch.object(socket, 'socket', blocked),
+        patch.object(socket, 'create_connection', blocked),
+        patch.object(run, 'http_transport', blocked),
+        patch.object(providers, 'http_transport', blocked),
+    ):
+        yield
 
-    socket.socket = socket.create_connection = blocked
-    run.http_transport = providers.http_transport = blocked
+
+@offline()
+def verify_cohort(name):
+    version, directory = COHORTS[name]
+    runner = Runner(version)
     path = ROOT / 'results' / directory
     groups, config, plan = (read(path / f'{n}.json') for n in ('inputs', 'config', 'plan'))
     assert groups == run.load_inputs(), 'Published inputs differ from executed inputs'
     assert plan == run.matrix(groups, config), 'Request assembly changed'
     refs = read(path / 'evaluation_only/references.json')
-    assert refs == load_references(groups), 'Reference answers or outcomes changed'
+    assert refs == scoring.load_references(groups), 'Reference answers or outcomes changed'
     expected_oracle = read(path / 'evaluation_only/oracle.json')
-    assert oracle(groups, refs) == {k: v for k, v in expected_oracle.items() if k != 'wall_seconds'}
+    assert scoring.oracle(groups, refs) == {k: v for k, v in expected_oracle.items() if k != 'wall_seconds'}
     code = read(path / 'code_predictions.json')
     for saved, actual in zip(code, run.run_code(groups), strict=True):
         stable = lambda row: {k: v for k, v in row.items() if k not in {'wall_seconds', 'cpu_seconds'}}
         assert stable(saved) == stable(actual), 'Deterministic output changed'
-    records = run.validate_attempts(path)
+    records = runner.validate_attempts(path)
     assert len(records) == len(plan['jobs'])
     report = read(sorted((path / 'reports').glob('*.json'))[-1])
     for model in config['models']:
         lane = {(rep, row['group_id']): row for rep in range(config['repetitions']) for row in code}
         lane.update({(r['repeat'], r['group_id']): r for r in records if r['model_id'] == model['id']})
-        actual = score_lane(groups, refs, lane, config['repetitions'])
+        actual = scoring.score_lane(groups, refs, lane, config['repetitions'])
         saved = report['model_scores'][model['id']]
         assert actual == {k: v for k, v in saved.items() if k != 'execution_completion'}, model['id']
         assert saved['execution_completion']['recorded_requests'] == sum(r['model_id'] == model['id'] for r in records)
@@ -73,14 +87,9 @@ def main():
     for name in validators:
         subprocess.run([sys.executable, '-B', str(ROOT / name), '--release'],
                        cwd=ROOT, check=True, capture_output=True, text=True)
-    cohorts = []
-    for name in COHORTS:
-        result = subprocess.run([sys.executable, '-B', str(Path(__file__)), '--cohort', name],
-                                cwd=ROOT, check=True, capture_output=True, text=True)
-        cohorts.append(json.loads(result.stdout))
+    cohorts = [verify_cohort(name) for name in COHORTS]
     print(json.dumps({'status': 'passed',
-                      'content_packages_verified': len(validators), 'cohorts': cohorts,
-                      'network_calls': 0, 'result_files_written': 0}, indent=2))
+                      'content_packages_verified': len(validators), 'cohorts': cohorts}, indent=2))
 
 
 if __name__ == '__main__':

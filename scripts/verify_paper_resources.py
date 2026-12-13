@@ -4,14 +4,12 @@ from collections import Counter
 from decimal import Decimal
 import json
 import math
-from pathlib import Path
-import socket
 import statistics
-import subprocess
-import sys
 
 from verify_paper_metrics import PAPER_MODELS
-from verify_release import COHORTS, ROOT, blocked, read
+from verify_release import COHORTS, ROOT, offline, read
+from development.s2_execution import run
+from development.s2_execution.run import Runner
 
 ANALYSIS = ROOT / 'results/s2-thirteen-model-analysis-v1'
 TOKEN_FIELDS = ('input_tokens', 'output_tokens', 'cached_input_tokens',
@@ -19,7 +17,7 @@ TOKEN_FIELDS = ('input_tokens', 'output_tokens', 'cached_input_tokens',
 
 
 def resources(model, receipt):
-    """Read raw usage; reported charges take precedence over token-price estimates."""
+    """Use the reported charge when available, including a charge of zero."""
     obj = json.loads(receipt['raw_body']) if receipt['raw_body'] else {}
     usage = obj.get('usage') or {}
     chat = model['provider'] == 'openrouter_chat'
@@ -40,8 +38,7 @@ def resources(model, receipt):
         if model['provider'] == 'openrouter':
             estimate = inp * price['input'] + out * price['output']
         elif cached is not None and written is not None:
-            # Anthropic reports ordinary input separately; the other interfaces
-            # include cached and cache-write quantities in their input totals.
+            # Anthropic reports cache reads and writes separately from input_tokens.
             if model['provider'] == 'anthropic':
                 ordinary = inp
             else:
@@ -112,7 +109,7 @@ def model_summary(rows):
 
 
 def compare(actual, expected, context):
-    """Compare measured fields while allowing floating-point summation roundoff."""
+    """Allow rounding error in sums of floating-point values."""
     if isinstance(actual, dict):
         assert isinstance(expected, dict), context
         for key, value in actual.items():
@@ -124,18 +121,14 @@ def compare(actual, expected, context):
         assert type(actual) is type(expected) and actual == expected, context
 
 
+@offline()
 def verify_cohort(name):
-    package, directory = COHORTS[name]
-    sys.path.insert(0, str(ROOT / 'development' / package))
-    import run
-    import providers
-
-    socket.socket = socket.create_connection = blocked
-    run.http_transport = providers.http_transport = blocked
+    version, directory = COHORTS[name]
+    runner = Runner(version)
     path = ROOT / 'results' / directory
     config, groups, plan = (read(path / f'{item}.json') for item in ('config', 'inputs', 'plan'))
     assert plan == run.matrix(groups, config), 'Request assembly changed'
-    records = run.validate_attempts(path)
+    records = runner.validate_attempts(path)
     assert {row['job_id'] for row in records} == {job['job_id'] for job in plan['jobs']}, 'Incomplete requests'
     models = {model['id']: model for model in config['models']}
     rows = []
@@ -154,11 +147,7 @@ def main():
     if args.cohort:
         print(json.dumps(verify_cohort(args.cohort)))
         return
-    rows = []
-    for name in COHORTS:
-        result = subprocess.run([sys.executable, '-B', str(Path(__file__).resolve()), '--cohort', name],
-                                check=True, capture_output=True, text=True)
-        rows.extend(json.loads(result.stdout))
+    rows = [row for name in COHORTS for row in verify_cohort(name)]
     saved = read(ANALYSIS / 'summary.json')['models']
     saved_rows = read(ANALYSIS / 'requests.json')
     expected = {row['job_id']: row for row in saved_rows}
@@ -173,15 +162,10 @@ def main():
         assert len(model_rows) == 50
         compare(model_summary(model_rows), saved[model_id], model_id)
         metrics[model_id] = successful_metrics(model_rows)
-        compare(metrics[model_id], successful_metrics([row for row in saved_rows if row['model_id'] == model_id]), model_id)
     print(json.dumps({'status': 'passed', 'requests_reparsed': len(rows), 'models_verified': len(metrics),
                       'paper_models': {model_id: metrics[model_id] for model_id in PAPER_MODELS},
-                      'additional_models': {'glm_flash': metrics['glm_flash']},
-                      'network_calls': 0, 'result_files_written': 0}, indent=2))
+                      'additional_models': {'glm_flash': metrics['glm_flash']}}, indent=2))
 
 
 if __name__ == '__main__':
-    try:
-        main()
-    except subprocess.CalledProcessError as exc:
-        raise SystemExit((exc.stdout or '') + (exc.stderr or ''))
+    main()

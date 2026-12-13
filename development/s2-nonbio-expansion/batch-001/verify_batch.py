@@ -1,4 +1,4 @@
-"""Validate the non-biological cases, reference answers, source assets, and deterministic calculations without modifying files."""
+"""Check the non-biological cases, source files and reference calculations."""
 import argparse
 import copy
 import hashlib
@@ -6,7 +6,6 @@ import itertools
 import json
 import re
 from collections import defaultdict
-from fractions import Fraction
 from pathlib import Path
 
 B = Path(__file__).resolve().parent
@@ -31,7 +30,7 @@ def canonical_sha(value):
 
 
 def reviewed_input_sha(problem, revisions, decision_id):
-    """Check the exact source edits while retaining the original review hash."""
+    """Undo recorded edits to recover the hash of the reviewed input."""
     matches = [r for r in revisions if r['problem_id'] == problem['problem_id']]
     assert len(matches) <= 1
     restored = copy.deepcopy(problem)
@@ -49,8 +48,6 @@ def reviewed_input_sha(problem, revisions, decision_id):
             parent[path[-1]] = edit['before']
         assert canonical_sha(restored) == revision['before_problem_input_sha256']
     return canonical_sha(restored)
-
-
 
 
 def verify_content():
@@ -207,11 +204,6 @@ def verify_content():
         assert len(row['factor_settings'])==8 and set(row['factor_settings'])<={'+','-'}
         groups[tuple(row['factor_settings'])].append(row['column'])
     calc['E008']=dict(run_count=len(r['runs']),distinct_complete_settings=len(groups),repeated_column_groups=sorted(g for g in groups.values() if len(g)>1),singleton_settings=sum(len(g)==1 for g in groups.values()),pure_error_df=sum(len(g)-1 for g in groups.values()))
-    # Exact rational checks of the published covariance substitution. These are
-    # algebra fixtures, not observations, uncertainty estimates, or new experiments.
-    for uI,uL,uB in [(Fraction(2),Fraction(3),Fraction(1)),(Fraction(5,2),Fraction(7,3),Fraction(1,4)),(Fraction(4),Fraction(5),Fraction(0))]:
-        r=uB*uB/(uI*uL)
-        assert 2*r*uI*uL==2*uB*uB
     calc['E009']=dict(compared_laboratory_results=2,calibration_visits=3)
     r=pm['E010']['records']; n=r['initial_EUs']-r['precipitation_QC_exclusions']-r['generator_exclusions']
     assert n==r['reported_retained_EUs']

@@ -27,7 +27,6 @@ From the repository root:
 
 ```sh
 python3 -B development/s2-nonbio-v1/choice-review-v1/verify_review.py
-python3 -B development/s2-nonbio-v1/check_counts.py
 python3 -B development/s2-nonbio-v1/test_preflight.py
 ```
 

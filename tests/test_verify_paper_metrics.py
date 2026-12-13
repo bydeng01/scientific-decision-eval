@@ -1,8 +1,6 @@
-"""Paper metrics distinguish scientific fields from historical full outputs."""
 import copy
 import json
 from pathlib import Path
-import subprocess
 import sys
 
 import pytest
@@ -10,41 +8,31 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from verify_paper_metrics import downstream_exact, score, strict_equal
+from development.s2_execution import dataset, derive, scoring
 
 
 @pytest.fixture(scope='module')
 def alternatives():
-    # Isolate the execution package's generic module names from other tests.
-    source = '''
-import json
-from pathlib import Path
-import sys
-sys.path.insert(0, str(Path.cwd() / 'development/s2-execution-v1'))
-from dataset import load_inputs
-from derive import derive
-from scoring import load_references, score_lane
-groups = load_inputs()
-refs = load_references(groups)
-examples = {}
-for gid, option in [('E004', 'one_common_history'), ('E009', 'independent_reference')]:
-    group = next(g for g in groups if g['group_id'] == gid)
-    answers = {q['question_id']: refs['answers'][q['question_id']] for q in group['questions']}
-    answers[gid + '-Q01'] = option
-    row = {'answers': answers, 'derived': derive(group, answers)}
-    historical = score_lane([group], refs, {(0, gid): row}, 1)['per_claim'][0]
-    examples[gid] = {'group': group, 'refs': refs, 'row': row, 'historical': historical}
-print(json.dumps(examples))
-'''
-    return json.loads(subprocess.check_output([sys.executable, '-B', '-c', source], cwd=ROOT, text=True))
+    groups = dataset.load_inputs()
+    refs = scoring.load_references(groups)
+    examples = {}
+    for gid, option in [('E004', 'one_common_history'), ('E009', 'independent_reference')]:
+        group = next(g for g in groups if g['group_id'] == gid)
+        answers = {q['question_id']: refs['answers'][q['question_id']] for q in group['questions']}
+        answers[gid + '-Q01'] = option
+        row = {'answers': answers, 'derived': derive.derive(group, answers)}
+        execution_score = scoring.score_lane([group], refs, {(0, gid): row}, 1)['per_claim'][0]
+        examples[gid] = {'group': group, 'refs': refs, 'row': row, 'execution_score': execution_score}
+    return examples
 
 
-def test_label_change_does_not_change_scientific_outputs(alternatives):
+def test_downstream_score_excludes_claim_label(alternatives):
     case = alternatives['E004']
     result = score(case['group'], case['refs'], case['row'])
     assert result['downstream_exact']
     assert not result['joint_correct']
     assert not result['label_correct']
-    assert not case['historical']['exact']
+    assert not case['execution_score']['exact']
 
 
 def test_covariance_change_counts_as_downstream_error(alternatives):
@@ -52,7 +40,7 @@ def test_covariance_change_counts_as_downstream_error(alternatives):
     result = score(case['group'], case['refs'], case['row'])
     assert not result['downstream_exact']
     assert not result['joint_correct']
-    assert case['historical']['counts_exact']
+    assert case['execution_score']['counts_exact']
 
 
 @pytest.mark.parametrize('actual, expected', [
@@ -77,7 +65,7 @@ def test_missing_response_gets_no_credit(alternatives):
     assert not any(result[k] for k in ('downstream_exact', 'joint_correct', 'label_correct'))
 
 
-def test_biological_counts_and_canonical_label():
+def test_biological_counts_reject_boolean_values():
     path = ROOT / 'results/s2-execution-live-v1'
     group = next(g for g in json.loads((path / 'inputs.json').read_text()) if g['group_id'] == 'B002')
     refs = json.loads((path / 'evaluation_only/references.json').read_text())

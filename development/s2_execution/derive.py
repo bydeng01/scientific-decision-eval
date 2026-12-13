@@ -1,7 +1,6 @@
-"""Deterministic accounting conditional on supplied Choices; no answer-key reads."""
 from collections import defaultdict
 import re
-from common import OLD, BIO, module
+from .common import OLD, BIO, module
 
 old_rules = module('s2_original_rules', OLD / 'rules.py')
 bio_rules = module('s2_biology_derivation', BIO / 'derive.py')
@@ -51,8 +50,7 @@ def old_answer(q):
     return option, extraction['evidence_audit']
 
 
-# Deliberately narrow development grammar. Every evidence block must match in
-# full; a new clause, negation or conflicting account cannot inherit an answer.
+# Match the entire passage so an added clause can invalidate the answer.
 ZERO_PATTERNS = {
     'E001': [
         r'Each implant setting processes (?P<n>\w+) wafers together\. After all implant batches, every anneal batch receives one wafer from each implant batch and is annealed at its assigned D/E/F setting\. Thus annealing regroups the wafers\. The first implant setting executed is 3 and the first anneal setting executed is 5; treatment codes are not execution-order indices\.',
@@ -99,7 +97,6 @@ def zero_answers(group):
 
 
 def derive_original(group, answers):
-    """Retain the original claim labels and the separate omission-check branch."""
     outcomes = {}
     for case in group['cases']:
         qs = [q for q in group['questions'] if case['case_id'] in q['case_ids']]
@@ -120,8 +117,7 @@ def derive_original(group, answers):
         ext = old_rules.extract(state['evidence_text'], case['target_treatment'], case['scope'])
         if ext['status'] != 'parsed':
             raise ValueError('original record extraction failed')
-        # These finite Choices do not supply a new membership table. A distinct
-        # or partly shared counterfactual must not reuse the original parents.
+        # A different grouping can require membership records absent from the evidence.
         if group['group_id'] == 'D03':
             result = {'count': None, 'label': 'insufficient',
                       'action': 'request_run_boundary_and_specimen_run_records'}
@@ -212,8 +208,6 @@ def derive_nonbio(p, answers):
     elif pid == 'E008':
         bins = defaultdict(list)
         if x != 'complete_setting_equality':
-            # Non-equivalence proposals do not define exact replication. Do
-            # not silently apply equality after the selected relation was wrong.
             return stop('exact_replication_relation_not_selected')
         for row in r['runs']:
             bins[tuple(row['factor_settings'])].append(row['column'])
@@ -240,7 +234,7 @@ def derive_nonbio(p, answers):
     else:
         raise ValueError('unknown nonbio group')
     label = compose(clauses)
-    # Preserve the reviewed compound-label spelling in the reference projection.
+    # Some references record separate judgments for each clause.
     assessment = label
     if pid == 'E004' and clauses == {'single_history': 'inconsistent', 'exact_assignments': 'insufficient_evidence'}:
         assessment = 'inconsistent_single_history; insufficient_exact_assignments'
