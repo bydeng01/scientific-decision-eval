@@ -23,11 +23,11 @@
         "Replication"
       ],
       "limitations": [
-        "Authoritative methodological illustration, not a reported empirical wafer dataset.",
-        "The D/E/F stage is annealing. An operation-label typo in the source is normalized to 'annealed' in the benchmark adaptation, consistently with the factor definitions and diagram. Original source files retain their original wording for provenance."
+        "The wafer design is a methodological example.",
+        "The factor definitions and Figure 5.16 identify D/E/F as annealing factors despite a mislabeled operation in the text."
       ],
       "related_sources": [
-        "Existing source N and problem C01 use the same handbook page, but the electroplating example."
+        "The electroplating example in C01 appears on the same handbook page."
       ],
       "linked_problem_ids": [
         "E001"
@@ -55,11 +55,10 @@
         "Sections 4.1-4.3, pp. 1435-1436 (PDF 9-10)"
       ],
       "limitations": [
-        "Hourly toggling identifies controller-mode application boundaries; it does not establish randomization or independence between applications.",
-        "The paper reports resampling one-minute observations. That analysis description is retained; the present question concerns assignment, not a verdict on all confidence intervals.",
-        "No timestamped campaign log is included in this package; no total number of eligible hourly applications is inferred."
+        "An hourly switch marks a controller-mode assignment. The schedule alone establishes neither independence nor randomization.",
+        "The source bootstraps one-minute observations. The case concerns assignment boundaries and leaves the reported confidence intervals unevaluated.",
+        "The number of eligible hourly applications cannot be recovered without timestamped campaign data."
       ],
-      "related_sources": [],
       "linked_problem_ids": [
         "E002"
       ]
@@ -86,11 +85,10 @@
         "Procedure for recycling, PDF pp. 3 and 6"
       ],
       "limitations": [
-        "Figure 2 endpoint conversion does not establish unchanged kinetics: Figure 3 and the text report slowing after two cycles.",
-        "The recycling procedure uses two hours; the three-hour general procedure is a different scope.",
-        "These eight cycles document one catalyst reuse history. They do not establish independent synthesis-series replication, complete material conservation, or identical catalyst composition across cycles."
+        "Figure 3 shows slower reactions after two cycles despite the similar endpoint conversions in Figure 2.",
+        "The recycling procedure lasts two hours. The general procedure lasts three hours.",
+        "The eight cycles form one reuse series. Recovery does not guarantee complete material conservation or unchanged composition."
       ],
-      "related_sources": [],
       "linked_problem_ids": [
         "E003"
       ]
@@ -117,12 +115,10 @@
         "Build-8 top-up paragraph and final paragraph, PDF p. 6"
       ],
       "limitations": [
-        "The repository PDF visibly overprints earlier text on portions of pp. 5-6, including older peer-review headers. The build-8 statement and final sampling paragraph remain readable; the overprint is saved, not silently repaired.",
-        "The bulk index assumes degradation related to material built and no interactions. It is not a particle-level lineage ledger.",
-        "Exact input-lot IDs, fractions, and per-particle exposure histories are not established by the supplied methods. This is an evidence-coverage statement, not a claim that the investigators never kept such records.",
-        "Publisher HTML returned HTTP 403 during acquisition; the repository copy was inspected."
+        "Overprinted text obscures parts of pp. 5–6 in the repository PDF. The build-8 statement and the final sampling paragraph remain legible.",
+        "The bulk R index assumes degradation depends on the material built and excludes interactions.",
+        "The supplied methods do not establish exact lot IDs, mixture fractions or particle histories."
       ],
-      "related_sources": [],
       "linked_problem_ids": [
         "E004"
       ]
@@ -148,12 +144,14 @@
         "Figure 11(a) and caption, PDF p. 18"
       ],
       "limitations": [
-        "The regular staircase in Figure 11(a) is the selected protocol. The step tests in Figure 11(c,d) repeatedly load the same specimen and must not be merged into this scope.",
+        "Figure 11(a) shows the regular staircase. The step tests in Figure 11(c,d) repeatedly load the same specimen.",
         "Random specimen extraction and randomized protocol order do not imply randomized stress selection.",
-        "No digitized stress-by-specimen dataset is asserted; no exact count at a chosen stress is estimated from plot pixels.",
-        "Figure 11(a)'s visible stress spacing appears smaller than the 30 MPa increment stated in Table 3 and the figure caption. The achieved numerical step is unresolved here; the next-specimen and outcome-dependent allocation descriptions remain explicit."
+        "Table 3 and the Figure 11 caption specify a 30 MPa increment. Adjacent stresses in the authors’ Figure 11 plotting file differ by 16.25 MPa. The available sources do not resolve the step used in the experiment.",
+        "The 295 and 355 MPa values follow from the stated 325 MPa start and 30 MPa step. The observed stress sequence and fixed-stress replicate counts remain unknown."
       ],
-      "related_sources": [],
+      "related_sources": [
+        "Figure 11 regular staircase plotting file: https://github.com/cmmagazz/BayesOptFatigue/tree/7dae4bc61c8929be20dcf818e19c509b5f019cd5/examplefigures/Figure%2011"
+      ],
       "linked_problem_ids": [
         "E005"
       ]
@@ -178,11 +176,12 @@
         "Section 3.2, Equation 10 and discussion of cross-correlation, PDF p. 5"
       ],
       "limitations": [
-        "Phase reversal is a deterministic initial-field relationship; it does not mean every final observable is perfectly anticorrelated.",
-        "The N1000 paired-fixed subset is separate from the 100 standard realizations and the N20/H200/H20 sets.",
-        "The published article DOI 10.3847/1538-4357/aae52b is a related version, not a second source or an audited replacement for v1."
+        "Reversing the initial phases does not imply perfect anticorrelation of all evolved observables.",
+        "The N1000 paired-fixed subset excludes the 100 standard realizations and the N20, H200 and H20 sets."
       ],
-      "related_sources": [],
+      "related_sources": [
+        "The journal version (DOI 10.3847/1538-4357/aae52b) reports the same study. The case uses arXiv v1."
+      ],
       "linked_problem_ids": [
         "E006"
       ],
@@ -207,12 +206,12 @@
         "Modifications incorporated in the second half of the LENS2 simulations, all paragraphs"
       ],
       "limitations": [
-        "The SMBB half also contains emission and carbon-flux code corrections; a between-half contrast does not isolate smoothing alone.",
-        "The project reports no significant model-solution or climate-changing impacts from the respective corrections. That report does not establish identical implementations.",
-        "The local snapshot is authoritative for this problem; a future website update could change the documentation."
+        "The SMBB implementation includes emission and carbon-flux corrections. The comparison cannot isolate the effect of smoothing.",
+        "The project reports no significant model-solution changes from the emission corrections and no climate-changing impacts from the carbon-flux modification.",
+        "The initialization mapping comes from the archived project page."
       ],
       "related_sources": [
-        "The project cites Rodgers et al. (2021); the paper is not counted as another independently inspected source here."
+        "The project page cites Rodgers et al. (2021)."
       ],
       "linked_problem_ids": [
         "E007"
@@ -241,11 +240,10 @@
         "Table 8 caption, PDF p. 23"
       ],
       "limitations": [
-        "The caption describes foldover pairs, while the preceding paragraph explicitly mentions both replicates and foldover pairs. The full matrix resolves which are equal conditions; no incompatible assignment remains.",
-        "Table 1 (PDF p. 3) provides the eight factor names and low/high levels. It lists temperature levels of 750 and 800 °C, whereas Section 6 describes each cycle as operating at 800 °C. This discrepancy remains unresolved for reconstructing physical operating conditions. The present judgment concerns equality of the eight-factor coded settings in Table 7, not chemical equivalence outside that design.",
-        "Later publication is not substituted for the inspected preprint."
+        "Table 7’s caption describes foldover pairs. The preceding paragraph also mentions replicates. Exact repeats can be identified from the eight coded factors.",
+        "Table 1 (p. 3) lists 750 and 800 °C. Section 6 describes every cycle as operating at 800 °C. The physical temperatures remain unresolved.",
+        "The preprint reports three degrees of freedom for the variance estimate, including two for pure error."
       ],
-      "related_sources": [],
       "linked_problem_ids": [
         "E008"
       ]
@@ -266,10 +264,10 @@
         "Foldover design definition and alias explanation"
       ],
       "limitations": [
-        "Methodological corroboration only; the ethylene treatment records come from FOLD-2025."
+        "The handbook defines foldover. The ethylene experiment records come from FOLD-2025."
       ],
       "related_sources": [
-        "N-STRIP and existing source N belong to the same handbook."
+        "The wafer, electroplating and foldover examples share the NIST/SEMATECH handbook."
       ],
       "linked_problem_ids": [
         "E008"
@@ -296,11 +294,10 @@
         "Conclusions, PDF p. 6"
       ],
       "limitations": [
-        "The preprint retains a template identification header; this is not a second experiment.",
-        "The source takes precautions against possible drift and reports instrument stability; a bracketing design does not establish observed drift.",
-        "Shared traceability creates particular correlated uncertainty contributions. Separate laboratory executions remain real; the question does not declare all uncertainty components identical or all errors perfectly correlated."
+        "The preprint’s template header does not identify another experiment.",
+        "Bracketing addresses possible drift. The authors report high stability.",
+        "Only the DC-voltage reference contribution in Equation 5 is shared for the purpose of this case. The total errors need not be perfectly correlated."
       ],
-      "related_sources": [],
       "linked_problem_ids": [
         "E009"
       ],
@@ -322,19 +319,18 @@
         "Figure 1 caption and complementary-shading explanation, pp. 2641-2642",
         "Section 2a, Table 1 and Figure 2, pp. 2642-2643",
         "Section 2 statistical discussion",
-        "Publisher Table 1, printed p. 2642: all monthly generator-exclusion cells and margins, with the caption checked against the author-uploaded full text. https://journals.ametsoc.org/view/journals/apme/57/11/full-jamc-d-17-0335.1-t1.jpg"
+        "Table 1, p. 2642, generator exclusions and caption: https://journals.ametsoc.org/view/journals/apme/57/11/full-jamc-d-17-0335.1-t1.jpg"
       ],
       "limitations": [
-        "Full article text was inspected through the author-uploaded ResearchGate page; full PDF retrieval and publisher article access returned HTTP 403. Publisher Table 1 was retrieved separately and visually checked on 2026-09-21.",
-        "Table 1 generator exclusions sum to eight across monthly cells, but the margins and prose report nine. The March cells sum to zero versus a row total of one; the 2008/09 cells sum to two versus a column total of three. The 118 retained EUs are the author-reported total, not a reconciled reconstruction from every cell. No missing event is imputed.",
-        "The Table 1 caption assigns four EUs failing both precipitation and generator checks to precipitation QC. The nine generator exclusions are additional to the 27 precipitation exclusions; overlapping failures are not subtracted again.",
-        "The prose calls the winters 2008-13, while Table 1 uses 2008/09-2013/14. The present scope is the explicitly reported 118 retained EUs, not reconstructed dates.",
-        "Wind-direction criteria differ between the introductory account and Section 2b; this does not change the documented complementary assignment.",
-        "Cross-range exposure evidence used in E010 comes from CLOUD-2014 slides 24 and 29, not an independently replicated experiment.",
-        "The paper's p-value gloss is not adopted as a probability that the null hypothesis is true; significance testing is outside this problem."
+        "Table 1 lists eight generator exclusions across monthly cells. The margins and text report nine. March sums to zero against a row total of one. The 2008/09 column sums to two against a total of three. The case uses the authors’ reported 118 retained EUs without imputing an event.",
+        "Table 1 includes four EUs that failed both checks in the 27 precipitation exclusions. The nine generator exclusions are additional.",
+        "The text refers to winters 2008–13 and Table 1 to 2008/09–2013/14. The case uses the reported retained total.",
+        "Wind-direction criteria differ between the introduction and Section 2b. Both describe complementary assignment.",
+        "Slides 24 and 29 of CLOUD-2014 report cross-range exposure diagnostics for this trial.",
+        "The case excludes significance testing and makes no inference about the probability of the null hypothesis."
       ],
       "related_sources": [
-        "CLOUD-2014 is the same experiment, not independent source replication."
+        "CLOUD-2014 presents results from the same trial."
       ],
       "linked_problem_ids": [
         "E010"
@@ -362,9 +358,8 @@
         "Slides 24 and 29: possible cross-range contamination"
       ],
       "limitations": [
-        "The slide plot labels Medicine Bow, whereas the 2018 Figure 1 plot labels Sierra Madre. Their colors must not be joined as though they identify the same target.",
-        "The PDF has malformed object offsets tolerated by the PDF readers; rendered slides were checked.",
-        "The slide p-value wording is not used as a statistical reference."
+        "The slide plot labels Medicine Bow. Figure 1 in the 2018 article labels Sierra Madre. Their shading refers to opposite assignments.",
+        "The measured transport and modeled precipitation counts do not identify exposure for individual EUs. The case excludes the slides’ interpretation of p-values."
       ],
       "related_sources": [
         "CLOUD-2018 reports the same WWMPP trial."
@@ -377,7 +372,6 @@
       }
     }
   ],
-  "grouping_note": "Source families group related documents and prior use, not statistically independent observations. N-STRIP shares the existing C01 source N; N-FOLD is the same handbook. CLOUD-2014 and CLOUD-2018 are one trial.",
-  "source_family_count": 10,
-  "newly_introduced_source_families": 9
+  "grouping_note": "The NIST examples share one handbook. Both WWMPP reports describe one trial. A source family identifies related documents and does not establish statistical independence.",
+  "source_family_count": 10
 }

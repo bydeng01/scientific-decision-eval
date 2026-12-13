@@ -192,7 +192,7 @@ def usage_record(model, response, *, original=False):
     cached = u.get('cache_read_input_tokens', details.get('cached_tokens'))
     output_details = u.get('completion_tokens_details' if chat else 'output_tokens_details') or {}
     output_details = output_details if isinstance(output_details, dict) else {}
-    # The original run predates the cache_write_tokens and thinking_tokens aliases.
+    # Only v2 and v3 accept cache_write_tokens and thinking_tokens as aliases.
     creation = details.get('cache_creation_tokens')
     if not original:
         creation = details.get('cache_write_tokens', creation)

@@ -21,7 +21,7 @@ class ExecutionMixin:
         super().setUpClass()
         cls.enterClassContext(patch.object(socket, 'socket', side_effect=AssertionError('Network forbidden')))
         cls.runner = run.Runner(cls.COHORT)
-        cls.config_path = cls.runner.base / cls.CONFIG
+        cls.config_path = ROOT / 'development/s2-execution-v1/config.json'
         cls.config = read(cls.config_path)
         cls.groups = load_inputs()
         cls.g = {g['group_id']: g for g in cls.groups}
@@ -33,15 +33,12 @@ class ExecutionMixin:
     def prep(self, path, mode='dry-run'):
         return self.runner.prepare(path, self.config_path, mode=mode)
 
-    def test_full_inventory_and_subset(self):
+    def test_inventory_and_routing(self):
         i = inventory(self.groups)
         self.assertEqual(
             (i['groups'], i['choices'], i['scientific_choices'], i['engineering_choices']), (20, 41, 40, 1)
         )
         self.assertEqual((i['scientific_claims'], i['source_records'], i['source_families']), (25, 21, 18))
-        self.assertEqual(
-            (i['recent_independent_review_groups'], i['recent_independent_review_choices']), (10, 18)
-        )
         self.assertEqual(i['route_choices'], {'code': 21, 'model': 20})
         self.assertEqual(i['route_groups'], {'code': 10, 'model': 10})
         self.assertEqual(len({r['question_id'] for r in i['rows']}), 41)
@@ -50,12 +47,7 @@ class ExecutionMixin:
         original = Path.read_text
 
         def guarded(path, *args, **kwargs):
-            if path.name in {
-                'evaluation.json',
-                'review_decisions.json',
-                'source_revisions.json',
-                'references.json',
-            }:
+            if path.name in {'evaluation.json', 'references.json'}:
                 raise AssertionError('Reference read during assembly')
             return original(path, *args, **kwargs)
 
@@ -69,9 +61,7 @@ class ExecutionMixin:
         groups = copy.deepcopy(self.groups)
         for g in groups:
             g['reference_option'] = 'ANSWER_KEY_TEST_MARKER'
-            g['review_rationale'] = 'REVIEW_TEST_MARKER'
-            g['approved_by_author'] = True
-            g['author_reviewed_question_ids'] = ['REVIEW_TEST_MARKER']
+            g['review'] = {'reviewer': 'REVIEW_TEST_MARKER'}
             if g['problem']:
                 g['problem']['expected_code_output'] = 'DERIVED_TEST_MARKER'
         for g in groups:
@@ -134,6 +124,12 @@ class ExecutionMixin:
         g['questions'][0]['state']['evidence_text'] += ' No prisms share a batch.'
         with self.assertRaises(ValueError):
             zero_answers(g)
+
+    def test_wafer_count_must_match_anneal_settings(self):
+        group = copy.deepcopy(self.g['E001'])
+        group['problem']['records']['anneal_setting_codes'].pop()
+        with self.assertRaisesRegex(ValueError, 'wafer count/record conflict'):
+            zero_answers(group)
 
     def test_oracle_matches_all_twenty_groups(self):
         result = oracle(self.groups, self.refs)
@@ -206,20 +202,9 @@ class ExecutionMixin:
 
     def test_nested_reference_fields_are_rejected(self):
         fields = (
-            'expected_option',
-            'reviewer',
-            'reviewed_on',
-            'review_attribution',
-            'approved_by_author',
-            'author_reviewed_question_ids',
-            'author_choice_review',
-            'author_review_decision_id',
-            'author_review_summary',
-            'case_content_approved_by_author',
-            'per_question_author_choice_review',
-            'approved_by_user',
-            'user_approved_question_ids',
-            'user_choice_review',
+            'expected_option', 'reference_option', 'expected_code_output', 'expected_outcome',
+            'rationale', 'evidence_rationale', 'case_outcomes', 'final_label', 'downstream_role',
+            'inference_boundary', 'review', 'reviewer', 'reviewed_on', 'review_status',
         )
         for field in fields:
             with self.subTest(field=field):
@@ -537,14 +522,11 @@ class ExecutionMixin:
 
 class V1ExecutionTests(ExecutionMixin, unittest.TestCase):
     COHORT = 'v1'
-    CONFIG = 'config.json'
 
 
 class V2ExecutionTests(ExecutionMixin, unittest.TestCase):
     COHORT = 'v2'
-    CONFIG = 'regression_config.json'
 
 
 class V3ExecutionTests(ExecutionMixin, unittest.TestCase):
     COHORT = 'v3'
-    CONFIG = 'regression_config.json'

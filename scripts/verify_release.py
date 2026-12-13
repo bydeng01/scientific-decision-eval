@@ -4,7 +4,6 @@ from contextlib import contextmanager
 import json
 from pathlib import Path
 import socket
-import subprocess
 import sys
 from unittest.mock import patch
 
@@ -79,21 +78,15 @@ def main():
     if args.cohort:
         print(json.dumps(verify_cohort(args.cohort)))
         return
-    validators = [
-        'development/s2-nonbio-v1/choice-review-v1/verify_review.py',
-        'development/s2-nonbio-expansion/batch-001/verify_batch.py',
-        'development/s2-biology-expansion/batch-001/verify_batch.py',
-    ]
-    for name in validators:
-        subprocess.run([sys.executable, '-B', str(ROOT / name), '--release'],
-                       cwd=ROOT, check=True, capture_output=True, text=True)
+    for path in run.CASE_CHECKS:
+        run.run_check(str(path))
     cohorts = [verify_cohort(name) for name in COHORTS]
     print(json.dumps({'status': 'passed',
-                      'content_packages_verified': len(validators), 'cohorts': cohorts}, indent=2))
+                      'content_packages_verified': len(run.CASE_CHECKS), 'cohorts': cohorts}, indent=2))
 
 
 if __name__ == '__main__':
     try:
         main()
-    except subprocess.CalledProcessError as exc:
-        raise SystemExit((exc.stdout or '') + (exc.stderr or ''))
+    except ValueError as exc:
+        raise SystemExit(str(exc))

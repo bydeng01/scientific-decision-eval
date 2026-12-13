@@ -134,23 +134,7 @@
     "model_semantics_plus_code",
     "reference_oracle"
   ],
-  "rationale": {
-    "repetitions": "Five repeated executions describe within-input answer stability and latency spread. They do not add independent cases and are not a power calculation. No majority-vote replacement.",
-    "concurrency": "One request in flight avoids local queue and cross-model load confounding in this small latency comparison.",
-    "timeout": "300-second total deadline accommodates medium reasoning; timeouts remain operational failures rather than replacement samples.",
-    "retries": "Zero automatic retries or fallback: preserve first-attempt failure rates and prevent duplicate billing after ambiguous transport. Repetitions are planned independent executions, not failure replacements.",
-    "output_cap": "32768 includes reasoning and final JSON, above the OpenAI guidance to initially reserve at least 25000. It is a safety envelope, not a spending budget.",
-    "versions": "Qwen Max 0902 and DeepSeek Pro 0813 are explicit snapshots. Named Flash routes are tied to the saved endpoint catalog and returned IDs; no immutable-weight claim. Unknown returned IDs halt that model.",
-    "tiers": "Five additional model configurations; Opus 4.8 is excluded.",
-    "routing": "Existing OpenRouter credentials serve Qwen via Alibaba and DeepSeek via Fireworks. Both DeepSeek endpoints support JSON schema and the inherited 32768 output cap. DeepInfra Pro currently caps completions at 16384, so it was not chosen. Opus uses the existing direct Anthropic path. No provider fallback.",
-    "effort": "Qwen requests medium through the router; Opus uses adaptive medium to match the existing Sonnet condition. DeepSeek requests its documented ordinary high setting explicitly; medium is a compatibility alias for high in the first-party API. Effort names are not matched compute budgets. Router acceptance does not establish actual internal effort.",
-    "accounting": "OpenRouter-reported dollar charges are primary for the four routed models. Price snapshots are separate estimates, including cached input and writes where available. Cached billing quantities remain unknown when absent."
-  },
   "cohort": {
-    "id": "s2-model-extension-v1",
-    "previous_run": "results/s2-execution-live-v1",
-    "comparison": "Same development inputs and scoring; later execution cohort. No historical calls repeated.",
-    "new_models_only": true,
-    "description": "Five-model extension evaluated on the same S2 development inputs on 2026-09-21."
+    "id": "s2-model-extension-v1"
   }
 }

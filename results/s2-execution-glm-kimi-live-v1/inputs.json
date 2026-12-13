@@ -9,7 +9,7 @@
     "source_families": [
       "original:U"
     ],
-    "input_file": "development/s2-nonbio-v1/choice-review-v1/inputs.json",
+    "input_file": "development/s2-nonbio-v1/choices/inputs.json",
     "input_pointer": "/questions",
     "cases": [
       {
@@ -188,7 +188,7 @@
     "source_families": [
       "original:A"
     ],
-    "input_file": "development/s2-nonbio-v1/choice-review-v1/inputs.json",
+    "input_file": "development/s2-nonbio-v1/choices/inputs.json",
     "input_pointer": "/questions",
     "cases": [
       {
@@ -315,7 +315,7 @@
     "source_families": [
       "original:U"
     ],
-    "input_file": "development/s2-nonbio-v1/choice-review-v1/inputs.json",
+    "input_file": "development/s2-nonbio-v1/choices/inputs.json",
     "input_pointer": "/questions",
     "cases": [
       {
@@ -433,7 +433,7 @@
     "source_families": [
       "NIST-HANDBOOK"
     ],
-    "input_file": "development/s2-nonbio-v1/choice-review-v1/inputs.json",
+    "input_file": "development/s2-nonbio-v1/choices/inputs.json",
     "input_pointer": "/questions",
     "cases": [
       {
@@ -535,7 +535,7 @@
     "source_families": [
       "original:H"
     ],
-    "input_file": "development/s2-nonbio-v1/choice-review-v1/inputs.json",
+    "input_file": "development/s2-nonbio-v1/choices/inputs.json",
     "input_pointer": "/questions",
     "cases": [
       {
@@ -700,7 +700,7 @@
     "source_families": [
       "original:J"
     ],
-    "input_file": "development/s2-nonbio-v1/choice-review-v1/inputs.json",
+    "input_file": "development/s2-nonbio-v1/choices/inputs.json",
     "input_pointer": "/questions",
     "cases": [
       {

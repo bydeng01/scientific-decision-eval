@@ -18,14 +18,33 @@ Resource comparisons use successful responses and the prices recorded for these
 runs. Both scripts leave the saved results unchanged.
 
 To validate the case definitions, reference calculations and all thirteen saved
-model configurations, including GLM, run:
+model configurations, including GLM, run the full offline check.
 
 ```sh
 python3 -B scripts/verify_release.py
 ```
 
-[Source availability](RELEASE.md) describes the included evidence materials and
-the source PDFs needed only for inspecting the original studies.
+The [results table](results/s2-thirteen-model-analysis-v1/REPORT.md) covers
+the twelve paper configurations. GLM-5.3-Flash received 41 rate-limit errors
+in 50 requests. Its records remain available for the full check.
+
+## Source availability
+
+A single author reviewed the reference answers and their rationales. The
+[case index](development/s2-execution-v1/COVERAGE.md) marks the cases that
+also received a source check.
+
+All inputs needed to reproduce the scores are included. The source records
+give links and version details for the four PDFs omitted from this repository.
+
+- [Non-biological sources](development/s2-nonbio-expansion/batch-001/sources.json)
+  cover `paired-fixed-1806.01871v1.pdf`, `metrology-1510.07866v3.pdf` and
+  `cloud-2014-report.pdf`.
+- [Biological sources](development/s2-biology-expansion/batch-001/sources.json)
+  cover `luria-delbruck-1943.pdf`.
+
+The case checks verify these files against their recorded versions if present
+in the corresponding `evidence/` directory.
 
 ## Tests
 
@@ -36,8 +55,9 @@ python3 -m pip install -r requirements.txt
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -B -m pytest -p no:cacheprovider -q
 ```
 
-Each cohort also has a standalone check that validates its source records and
-runs the relevant tests with the Python standard library.
+Each command below checks the case records and runs the tests for one set of
+models using only the Python standard library. The tests use simulated
+responses and block network access.
 
 ```sh
 python3 -B development/s2-execution-v1/run.py check
@@ -45,18 +65,16 @@ python3 -B development/s2-execution-v2/run.py check
 python3 -B development/s2-execution-v3/run.py check
 ```
 
-The execution checks use simulated responses with network access blocked in tests.
-
 ## New model runs
 
-The three cohorts share the [execution code](development/s2_execution/).
-Each `run.py` selects its own configuration and response format. The first cohort
-retains the original token fields so its saved responses can be checked against
-the original predictions.
+All models use the same [evaluation code](development/s2_execution/).
+Each configuration specifies the model versions, endpoints and request settings.
 
-Follow [execution v1](development/s2-execution-v1/README.md),
-[v2](development/s2-execution-v2/README.md) or
-[v3](development/s2-execution-v3/README.md) for the corresponding model cohort.
-Their configurations record the endpoints, model versions and request settings
-used in the paper. Preparation is offline; live execution makes paid API requests.
-Use a new output directory for each experiment.
+| Models | Settings | Commands |
+| --- | --- | --- |
+| Jev 1.13, GPT-5.6 Luna, Terra and Sol, GPT-6 Astra, Claude Sonnet 5 | [Configuration](development/s2-execution-v1/config.json) | [Run instructions](development/s2-execution-v1/README.md) |
+| Qwen3.8 Flash and Max 0902, DeepSeek V4.1 Flash and V4 Pro 0813, Claude Opus 5 | [Configuration](development/s2-execution-v2/config.json) | [Run instructions](development/s2-execution-v2/README.md) |
+| GLM-5.3-Flash, Kimi K3 | [Configuration](development/s2-execution-v3/config.json) | [Run instructions](development/s2-execution-v3/README.md) |
+
+Use a new output directory for each experiment. Preparation runs offline.
+`run --live` makes paid API requests.

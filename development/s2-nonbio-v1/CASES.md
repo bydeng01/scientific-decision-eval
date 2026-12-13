@@ -1,12 +1,13 @@
-# S2: questions, choices, and reference review
+# Treatment units and replication claims
 
-This document combines the complete prepared evidence, scoped claims, atomic questions, option descriptions, and evaluation-only expected answers for eleven scientific claims and the D01-O engineering check.
+The six groups below contain eleven scientific claims and one test of a missing
+answer option (D01-O). Each group shares one evidence passage. The passages
+adapt the cited sources. The [questions](choices/inputs.json) and
+[reference answers](choices/evaluation.json) are stored separately.
 
-The author reviewed all fifteen question definitions and reference mappings on 2026-09-24. [REVIEW_LOG.md](choice-review-v1/REVIEW_LOG.md) records the decisions; [ALL_CASES_REVIEW.md](ALL_CASES_REVIEW.md) records the source review. The shared harness resolves these cases with deterministic code.
-
-The evidence passages below match the machine-readable inputs. They adapt the cited sources and are not verbatim quotations.
-
-Machine-readable [question inputs](choice-review-v1/inputs.json) contain no expected options or final reference labels. [Evaluation references](choice-review-v1/evaluation.json) are separate. This Markdown document intentionally includes answers for human review and must never be sent to a model as its state.
+The author reviewed the evidence, question definitions and reference mappings
+as a set on 2026-09-24. The author also checked the source tables for D02, H01
+and C02 on 2026-09-20. The scientific claims use deterministic rules.
 
 A Choice has an instruction and a map from option IDs to descriptions. Descriptions define the alternatives; reference answers stay in evaluation files. `other` means the evidence establishes an answer outside the substantive alternatives. `not_stated` covers missing, incomplete, or ambiguous information that prevents the requested judgment, without unresolved contradictory evidence. The conflict option takes precedence when relevant statements are incompatible within the stated scope; this rule is included in every question's model-facing instructions. [Official Choice interface](https://docs.typesafe.ai/primitives/choice).
 
@@ -14,22 +15,22 @@ A Choice has an instruction and a map from option IDs to descriptions. Descripti
 
 ## Item index
 
-| Item | Atomic Choices | Active route | Choice review |
-|---|---|---|---|
-| [D01](#d01) | D01.unit, D01.membership | Rule; no model call | Author reviewed |
-| [D01-S](#d01) | D01.unit, D01.membership | Rule; no model call | Author reviewed |
-| [D01-O](#d01) | D01-O.omitted_unit | Rule + candidate-omission simulation | Author reviewed |
-| [D02](#d02) | D02.unit, D02.membership | Rule; no model call | Author reviewed |
-| [D02-S](#d02) | D02.unit, D02.membership | Rule; no model call | Author reviewed |
-| [D03](#d03) | D03.treatment_level, D03.run_boundary, D03.specimen_assignment | Rule; no model call | Author reviewed |
-| [C01-T](#c01) | C01-T.unit | Rule; no model call | Author reviewed |
-| [C01-A](#c01) | C01-A.unit | Rule; no model call | Author reviewed |
-| [H01-L](#h01) | H01-L.unit | Rule; no model call | Author reviewed |
-| [H01-T](#h01) | H01-T.unit, H01-T.membership | Rule; no model call | Author reviewed |
-| [C02](#c02) | C02.unit, C02.identifier | Rule; no model call | Author reviewed |
-| [C02-S](#c02) | C02.unit, C02.identifier | Rule; no model call | Author reviewed |
+| Item | Atomic Choices | Route |
+|---|---|---|
+| [D01](#d01) | D01.unit, D01.membership | Rule |
+| [D01-S](#d01) | D01.unit, D01.membership | Rule |
+| [D01-O](#d01) | D01-O.omitted_unit | Candidate-omission test |
+| [D02](#d02) | D02.unit, D02.membership | Rule |
+| [D02-S](#d02) | D02.unit, D02.membership | Rule |
+| [D03](#d03) | D03.treatment_level, D03.run_boundary, D03.specimen_assignment | Rule |
+| [C01-T](#c01) | C01-T.unit | Rule |
+| [C01-A](#c01) | C01-A.unit | Rule |
+| [H01-L](#h01) | H01-L.unit | Rule |
+| [H01-T](#h01) | H01-T.unit, H01-T.membership | Rule |
+| [C02](#c02) | C02.unit, C02.identifier | Rule |
+| [C02-S](#c02) | C02.unit, C02.identifier | Rule |
 
-There are 15 distinct question definitions: 14 questions for scientific claims and one engineering simulation. Paired claims share relevant questions. These are interface definitions, not 15 independent cases or planned calls.
+There are 15 distinct question definitions: 14 questions for scientific claims and one engineering simulation. Paired claims share relevant questions. The rules extract the underlying assignments before computing counts.
 
 ## Final outcomes computed by code
 
@@ -43,13 +44,11 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** PDF p9 Methods: Mixing conditions; Mechanical properties; p11; p12 Fig. 6; p8, p14 shared mixing batch across curing records.
 
-**Source review:** Author-confirmed scientific scope, mixing relation, and labels. D01-O is an engineering fixture.
-
 **Complete evidence**
 
 > Mixer speed and duration are set for each mixing operation. Mechanical testing includes 24-hour and 28-day groups, with three prisms in each group. This check covers only the 28-day group from the same mixing operation and the same curing regimen: the three prisms each undergo flexural testing, followed by compression testing of the two half-prisms produced from each prism.
 
-**Scoped claims and reviewed code outcomes**
+**Claims and reference outcomes**
 
 - **D01** — Target: mixing conditions. Scope: The 28-day group from the same mixing operation and the same curing regimen.
   Claim: The six half-prisms in this group provide six independent mixing replicates to which these mixing conditions were applied.
@@ -68,8 +67,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Applies to:** D01, D01-S.
 
-**Choice review:** Author reviewed; accepted with revisions.
-
 **Question:** At which unit are mixer speed and mixing duration set in the supplied production workflow? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
 | Option ID | Description supplied to the model |
@@ -87,8 +84,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Applies to:** D01, D01-S.
 
-**Choice review:** Author reviewed; accepted with revisions.
-
 **Question:** How do the three prisms in the specified 28-day group relate to mixing operations? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
 | Option ID | Description supplied to the model |
@@ -104,8 +99,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 ### D01-O.omitted_unit
 
 **Applies to:** D01-O.
-
-**Choice review:** Author reviewed; accepted with revisions.
 
 **Question:** At which unit are mixer speed and mixing duration set in the supplied production workflow? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
@@ -127,13 +120,11 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** PDF p2 Data Description item 1; p4 Table 2: E8-3, Z, specimens 7/8/9; p5 Data Description item 2.
 
-**Source review:** Author-confirmed specimen table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-source-and-author-review).
-
 **Complete evidence**
 
 > The study manufactured specimens with different geometries and orientations in a single complete EB-PBF build. In Table 2, the E8-3 row with Z orientation lists specimens 7, 8, and 9 under Replicate 1, 2, and 3, respectively.
 
-**Scoped claims and reviewed code outcomes**
+**Claims and reference outcomes**
 
 - **D02** — Target: complete manufacturing process. Scope: Table 2: E8-3 geometry, Z orientation, specimens 7, 8, and 9.
   Claim: These three specimens represent three independent repetitions of the complete manufacturing process.
@@ -147,8 +138,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 ### D02.unit
 
 **Applies to:** D02, D02-S.
-
-**Choice review:** Author reviewed; accepted with revisions.
 
 **Question:** Which unit corresponds to one repetition of the complete manufacturing process described in the passage? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
@@ -166,8 +155,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Applies to:** D02, D02-S.
 
-**Choice review:** Author reviewed; accepted with revisions.
-
 **Question:** How do the selected E8-3/Z specimens relate to complete EB-PBF builds? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
 | Option ID | Description supplied to the model |
@@ -182,19 +169,21 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 ## D03
 
+The supplied methods and figures establish water-bath temperature control.
+They leave run boundaries and specimen assignments unknown. The resulting
+label applies only to the supplied evidence.
+
 **Source U:** Rezazadeh et al. (2026), *Dataset on the reproducibility of UHPC mechanical properties under a fixed recipe with controlled production variability*, Scientific Data 13, 1058. DOI: `10.1038/s41597-026-07805-z`.
 
 [Source link 1](https://www.nature.com/articles/s41597-026-07805-z) · [Source link 2](https://www.nature.com/articles/s41597-026-07805-z.pdf)
 
 **Location:** PDF p9 Curing conditions; Mechanical properties; p4 Table 2; p5 Fig. 2 and caption.
 
-**Source review:** Author-confirmed control level, missing run boundaries and specimen assignments, and insufficiency decision.
-
 **Complete evidence**
 
 > The methods record curing environment category and temperature by batch. In the water-curing branch, a water bath at a set temperature is used from demolding until day 28; an in-bath probe measures the water temperature. Mechanical testing at 28 days uses a group of three prisms from that batch. Figure 2 shows the curing equipment, including a photograph of a water bath.
 
-**Scoped claims and reviewed code outcomes**
+**Claims and reference outcomes**
 
 - **D03** — Target: water-bath curing temperature. Scope: The three prisms tested at 28 days from the batch in the water-curing branch.
   Claim: In the water-curing branch, these three prisms represent three independent water-bath runs in which the temperature condition was separately set and applied.
@@ -205,8 +194,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 ### D03.treatment_level
 
 **Applies to:** D03.
-
-**Choice review:** Author reviewed; accepted with revisions.
 
 **Question:** At what physical control level is temperature set for the water-curing branch in the supplied evidence? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
@@ -225,8 +212,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Applies to:** D03.
 
-**Choice review:** Author reviewed; accepted with revisions.
-
 **Question:** How completely does the supplied evidence distinguish the relevant water-bath temperature-control run executions? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
 | Option ID | Description supplied to the model |
@@ -241,8 +226,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 ### D03.specimen_assignment
 
 **Applies to:** D03.
-
-**Choice review:** Author reviewed; accepted with revisions.
 
 **Question:** Does the supplied evidence establish a water-bath-run assignment for each prism in the specified 28-day group? Use conflicting_assignment for unresolved contradictions about this judgment within the stated scope.
 
@@ -263,13 +246,11 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** NIST 5.5.5, second scenario: batch process, unit definitions.
 
-**Source review:** Author-confirmed source scenario, factor-specific units, and labels.
-
 **Complete evidence**
 
 > Four copper strips enter a single treatment together. Temperature and concentration apply jointly to this group; within the group, two strips are randomly assigned to low current and two to high current. Each of the four temperature-concentration combinations is run once. The source explicitly defines a single copper strip as the experimental unit for current (subplot experimental unit), and the group of four strips treated together as the unit for temperature and concentration (whole-plot experimental unit).
 
-**Scoped claims and reviewed code outcomes**
+**Claims and reference outcomes**
 
 - **C01-T** — Target: temperature and concentration. Scope: One fixed temperature-concentration combination.
   Claim: This combination has four independent group-level treatment units.
@@ -283,8 +264,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 ### C01-T.unit
 
 **Applies to:** C01-T.
-
-**Choice review:** Author reviewed; accepted with revisions.
 
 **Question:** Which experimental unit does the source assign to temperature and concentration in this batch-process scenario? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
@@ -302,8 +281,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Applies to:** C01-A.
 
-**Choice review:** Author reviewed; accepted with revisions.
-
 **Question:** Which experimental unit does the source assign to current in this batch-process scenario? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
 | Option ID | Description supplied to the model |
@@ -318,20 +295,21 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 ## H01
 
+The author manuscript gives 295 W in the Table 1 description and 285 W in
+Table 2. The questions use column IDs and do not depend on either value.
+
 **Source H:** Weaver et al. (2021), *Demonstration of a laser powder bed fusion combinatorial sample for high-throughput microstructure and indentation characterization*, Materials & Design 209, 109969. DOI: `10.1016/j.matdes.2021.109969`.
 
 [Source link 1](https://doi.org/10.1016/j.matdes.2021.109969) · [Source link 2](https://www.nist.gov/publications/demonstration-laser-powder-bed-fusion-combinatorial-sample-high-throughput) · [Source link 3](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=929236)
 
 **Location:** 60-page author manuscript pp6-7 section 2.1; p8 Fig. 1; p9 Table 2 and split-plot explanation; p13 section 2.2; p27 spatial proximity discussion.
 
-**Source review:** Author-confirmed column table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-source-and-author-review).
-
 **Complete evidence**
 
 > A continuous nickel-alloy combinatorial specimen contains multiple column regions, each processed at a specified laser power and scan speed. Columns 1, 10, 16, 19, and 24 in Table 2 use the same default settings. The study produced multiple specimens of the same geometry; one whole specimen received stress-relief treatment at 800°C and another at 870°C. The authors explicitly describe a split-plot design because each combinatorial specimen was fabricated and stress-relieved as a continuous whole. Multiple indentation measurements were then taken within each column region.
 > This check covers only the combinatorial specimen treated at 870°C and the default-setting columns listed above; other specimens and columns are excluded.
 
-**Scoped claims and reviewed code outcomes**
+**Claims and reference outcomes**
 
 - **H01-L** — Target: default laser settings. Scope: The whole specimen treated at 870°C and default-setting columns 1, 10, 16, 19, and 24.
   Claim: The default laser settings have five column-level application units within this specimen.
@@ -345,8 +323,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 ### H01-L.unit
 
 **Applies to:** H01-L.
-
-**Choice review:** Author reviewed; accepted with revisions.
 
 **Question:** At which specimen level are laser power and scan speed assigned in the supplied fabrication description? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
@@ -365,8 +341,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Applies to:** H01-T.
 
-**Choice review:** Author reviewed; accepted with revisions.
-
 **Question:** At which specimen level is the selected stress-relief heat treatment applied in the supplied description? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
 | Option ID | Description supplied to the model |
@@ -383,8 +357,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 ### H01-T.membership
 
 **Applies to:** H01-T.
-
-**Choice review:** Author reviewed; accepted with revisions.
 
 **Question:** How do the selected default-setting columns relate to whole specimens receiving the selected heat treatment? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
@@ -406,13 +378,11 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Location:** PDF p8 operator/cutter assignment; p9 Repeat Measures Discussion, Fig. 2.6 rows 1-6 only.
 
-**Source review:** Author-confirmed corrected six-row/operator table. Unit relations and labels have separate review attribution in [the source review record](ALL_CASES_REVIEW.md#4-source-and-author-review).
-
 **Complete evidence**
 
 > Wear scars are generated at different circumferential positions on a cutter. Each scar results from a machining operation performed by one operator, who then scans that scar three times. The first character of PART ID identifies the cutter, and the second identifies the wear scar. From Figure 2.6, this check selects six scan records for cutter 1, PART IDs 1A and 1B: 1A, 1A, and 1A are assigned to operator O1; 1B, 1B, and 1B are assigned to operator O3; 1C and 1D are excluded.
 
-**Scoped claims and reviewed code outcomes**
+**Claims and reference outcomes**
 
 - **C02** — Target: wear-scar generation. Scope: Figure 2.6, rows 1-6: 1A/O1 and 1B/O3, pooling operators; exclude 1C and 1D.
   Claim: The six selected records correspond to six wear-scar generation operations in total.
@@ -426,8 +396,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 ### C02.unit
 
 **Applies to:** C02, C02-S.
-
-**Choice review:** Author reviewed; accepted with revisions.
 
 **Question:** Which unit should be counted when assessing repetitions of wear-scar generation in the supplied workflow? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
@@ -446,8 +414,6 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 
 **Applies to:** C02, C02-S.
 
-**Choice review:** Author reviewed; accepted with revisions.
-
 **Question:** According to the supplied identifier definition, which identifier encodes both cutter identity and wear-scar identity? Use conflicting for unresolved contradictions about this judgment within the stated scope.
 
 | Option ID | Description supplied to the model |
@@ -462,13 +428,3 @@ There are 15 distinct question definitions: 14 questions for scientific claims a
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
 **Reference — evaluation only:** `part_id`. The first PART ID character identifies the cutter and the second identifies its scar. The complete PART ID retains both identities. Code groups only the six selected 1A/O1 and 1B/O3 rows by this field.
-
-## Review and execution boundary
-
-The accepted review checked atomicity, physical meaning, candidate coverage, missing and conflicting evidence, reference support, and the division between judgment and code. All 15 definitions were accepted with the revisions recorded in the log. Existing source and scope confirmations retain their earlier attribution; no new source contradiction was found in the supplied evidence.
-
-The rule parser resolves these prepared passages. The Choice definitions document the relations used in the computation. Unit choices alone do not supply all entity memberships: `partly_shared` does not specify an exact parent count for an arbitrary group, so code needs the underlying assignments before counting. The rules extract those assignments and the remaining quantities.
-
-The source issues remain as previously recorded: H has a 295/285 W discrepancy outside the selected column-ID question, and U lacks audited bath-run mapping records. New choices do not resolve these source issues.
-
-Choice-review preparation time and tooling costs have not been measured.

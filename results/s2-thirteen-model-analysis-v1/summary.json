@@ -22,14 +22,11 @@
         },
         "intents": 250,
         "last_receipt_at": "2026-09-21T07:43:31.100331+00:00",
-        "not_started": [],
-        "pending_intents": [],
         "planned": 250,
         "predictions": 250,
         "receipts": 250,
         "retries": 0,
-        "source_report_created_at": "2026-09-21T07:43:31.276123+00:00",
-        "unfinished_jobs": []
+        "source_report_created_at": "2026-09-21T07:43:31.276123+00:00"
       },
       "report": "results/s2-execution-extension-live-v1/reports/20260921T074331334719Z.json"
     },
@@ -43,14 +40,11 @@
         },
         "intents": 100,
         "last_receipt_at": "2026-09-21T08:21:55.110316+00:00",
-        "not_started": [],
-        "pending_intents": [],
         "planned": 100,
         "predictions": 100,
         "receipts": 100,
         "retries": 0,
-        "source_report_created_at": "2026-09-21T08:21:55.198724+00:00",
-        "unfinished_jobs": []
+        "source_report_created_at": "2026-09-21T08:21:55.198724+00:00"
       },
       "report": "results/s2-execution-glm-kimi-live-v1/reports/20260921T082155221144Z.json"
     },
@@ -64,14 +58,11 @@
         },
         "intents": 300,
         "last_receipt_at": "2026-09-21T06:35:48.493868+00:00",
-        "not_started": [],
-        "pending_intents": [],
         "planned": 300,
         "predictions": 300,
         "receipts": 300,
         "retries": 0,
-        "source_report_created_at": "2026-09-21T06:35:48.688937+00:00",
-        "unfinished_jobs": []
+        "source_report_created_at": "2026-09-21T06:35:48.688937+00:00"
       },
       "report": "results/s2-execution-live-v1/reports/20260921T063548757325Z.json"
     }
@@ -154,11 +145,11 @@
     }
   },
   "limitations": [
-    "Development inputs; repeats do not increase independent task count.",
-    "Latency cohorts were executed at different times; effort and interfaces differ.",
-    "Missing usage or cache fields remain null; 429 charges are not assumed zero.",
-    "Integrity and score reproduction do not constitute scientific source review.",
-    "Human preparation, review, adaptation and local compute costs are unmeasured."
+    "Five repetitions use the same ten development cases.",
+    "The three cohorts ran at different times with different reasoning settings and interfaces.",
+    "Missing usage and cache fields are null. Charges for rate-limited requests are unknown.",
+    "One author reviewed all reference answers. An additional source check covers 14 of the 20 model-resolved Choices.",
+    "Costs exclude human preparation, review, adaptation and local compute."
   ],
   "model_reference_labels": {
     "B001": "inconsistent",
@@ -500,11 +491,6 @@
           "missing_records": 0,
           "total": 0
         }
-      },
-      "reviewed_model_subset": {
-        "accuracy": 1.0,
-        "correct": 70,
-        "denominator": 70
       },
       "semantic_fixed": {
         "accuracy": 1.0,
@@ -1323,11 +1309,6 @@
           "total": null
         }
       },
-      "reviewed_model_subset": {
-        "accuracy": 0.9714285714285714,
-        "correct": 68,
-        "denominator": 70
-      },
       "semantic_fixed": {
         "accuracy": 0.96,
         "correct": 96,
@@ -2145,11 +2126,6 @@
           "missing_records": 1,
           "total": null
         }
-      },
-      "reviewed_model_subset": {
-        "accuracy": 0.9714285714285714,
-        "correct": 68,
-        "denominator": 70
       },
       "semantic_fixed": {
         "accuracy": 0.98,
@@ -3009,11 +2985,6 @@
           "total": null
         }
       },
-      "reviewed_model_subset": {
-        "accuracy": 0.22857142857142856,
-        "correct": 16,
-        "denominator": 70
-      },
       "semantic_fixed": {
         "accuracy": 0.18,
         "correct": 18,
@@ -3810,11 +3781,6 @@
           "missing_records": 50,
           "total": null
         }
-      },
-      "reviewed_model_subset": {
-        "accuracy": 1.0,
-        "correct": 70,
-        "denominator": 70
       },
       "semantic_fixed": {
         "accuracy": 1.0,
@@ -4628,11 +4594,6 @@
           "total": 12347
         }
       },
-      "reviewed_model_subset": {
-        "accuracy": 1.0,
-        "correct": 70,
-        "denominator": 70
-      },
       "semantic_fixed": {
         "accuracy": 1.0,
         "correct": 100,
@@ -5441,11 +5402,6 @@
           "total": 1783
         }
       },
-      "reviewed_model_subset": {
-        "accuracy": 0.9857142857142858,
-        "correct": 69,
-        "denominator": 70
-      },
       "semantic_fixed": {
         "accuracy": 0.99,
         "correct": 99,
@@ -6253,11 +6209,6 @@
           "missing_records": 0,
           "total": 226
         }
-      },
-      "reviewed_model_subset": {
-        "accuracy": 1.0,
-        "correct": 70,
-        "denominator": 70
       },
       "semantic_fixed": {
         "accuracy": 1.0,
@@ -7084,11 +7035,6 @@
           "total": null
         }
       },
-      "reviewed_model_subset": {
-        "accuracy": 0.8428571428571429,
-        "correct": 59,
-        "denominator": 70
-      },
       "semantic_fixed": {
         "accuracy": 0.83,
         "correct": 83,
@@ -7908,11 +7854,6 @@
           "total": 27463
         }
       },
-      "reviewed_model_subset": {
-        "accuracy": 0.9285714285714286,
-        "correct": 65,
-        "denominator": 70
-      },
       "semantic_fixed": {
         "accuracy": 0.95,
         "correct": 95,
@@ -8724,11 +8665,6 @@
           "total": 0
         }
       },
-      "reviewed_model_subset": {
-        "accuracy": 1.0,
-        "correct": 70,
-        "denominator": 70
-      },
       "semantic_fixed": {
         "accuracy": 1.0,
         "correct": 100,
@@ -9533,11 +9469,6 @@
           "missing_records": 0,
           "total": 84
         }
-      },
-      "reviewed_model_subset": {
-        "accuracy": 1.0,
-        "correct": 70,
-        "denominator": 70
       },
       "semantic_fixed": {
         "accuracy": 1.0,
@@ -10348,11 +10279,6 @@
           "total": null
         }
       },
-      "reviewed_model_subset": {
-        "accuracy": 0.9714285714285714,
-        "correct": 68,
-        "denominator": 70
-      },
       "semantic_fixed": {
         "accuracy": 0.98,
         "correct": 98,
@@ -10862,8 +10788,6 @@
     "model_scientific_choices": 20,
     "models": 13,
     "outcomes_per_model": 50,
-    "recent_independent_review_choices": 18,
-    "recent_independent_review_model_choices": 14,
     "repetitions": 5,
     "scientific_choices": 40
   },

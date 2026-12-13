@@ -1,5 +1,5 @@
 {
-  "version": "s2-choice-review-v1",
+  "version": "s2-choices-v1",
   "case_question_map": {
     "D01": [
       "D01.unit",
@@ -55,8 +55,7 @@
         "D01-S"
       ],
       "group_id": "D01",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "Mixer speed and duration are set for each mixing operation. Mechanical testing includes 24-hour and 28-day groups, with three prisms in each group. This check covers only the 28-day group from the same mixing operation and the same curing regimen: the three prisms each undergo flexural testing, followed by compression testing of the two half-prisms produced from each prism.",
         "target_treatment": "mixing conditions",
@@ -87,8 +86,7 @@
         "D01-S"
       ],
       "group_id": "D01",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "Mixer speed and duration are set for each mixing operation. Mechanical testing includes 24-hour and 28-day groups, with three prisms in each group. This check covers only the 28-day group from the same mixing operation and the same curing regimen: the three prisms each undergo flexural testing, followed by compression testing of the two half-prisms produced from each prism.",
         "target_treatment": "mixing conditions",
@@ -117,7 +115,6 @@
         "D01-O"
       ],
       "group_id": "D01",
-      "review_status": "author_reviewed",
       "role": "engineering_simulation_only",
       "state": {
         "evidence_text": "Mixer speed and duration are set for each mixing operation. Mechanical testing includes 24-hour and 28-day groups, with three prisms in each group. This check covers only the 28-day group from the same mixing operation and the same curing regimen: the three prisms each undergo flexural testing, followed by compression testing of the two half-prisms produced from each prism.",
@@ -148,8 +145,7 @@
         "D02-S"
       ],
       "group_id": "D02",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "The study manufactured specimens with different geometries and orientations in a single complete EB-PBF build. In Table 2, the E8-3 row with Z orientation lists specimens 7, 8, and 9 under Replicate 1, 2, and 3, respectively.",
         "target_treatment": "complete manufacturing process",
@@ -183,8 +179,7 @@
         "D02-S"
       ],
       "group_id": "D02",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "The study manufactured specimens with different geometries and orientations in a single complete EB-PBF build. In Table 2, the E8-3 row with Z orientation lists specimens 7, 8, and 9 under Replicate 1, 2, and 3, respectively.",
         "target_treatment": "complete manufacturing process",
@@ -217,8 +212,7 @@
         "D03"
       ],
       "group_id": "D03",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "The methods record curing environment category and temperature by batch. In the water-curing branch, a water bath at a set temperature is used from demolding until day 28; an in-bath probe measures the water temperature. Mechanical testing at 28 days uses a group of three prisms from that batch. Figure 2 shows the curing equipment, including a photograph of a water bath.",
         "target_treatment": "water-bath curing temperature",
@@ -247,8 +241,7 @@
         "D03"
       ],
       "group_id": "D03",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "The methods record curing environment category and temperature by batch. In the water-curing branch, a water bath at a set temperature is used from demolding until day 28; an in-bath probe measures the water temperature. Mechanical testing at 28 days uses a group of three prisms from that batch. Figure 2 shows the curing equipment, including a photograph of a water bath.",
         "target_treatment": "water-bath curing temperature",
@@ -275,8 +268,7 @@
         "D03"
       ],
       "group_id": "D03",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "The methods record curing environment category and temperature by batch. In the water-curing branch, a water bath at a set temperature is used from demolding until day 28; an in-bath probe measures the water temperature. Mechanical testing at 28 days uses a group of three prisms from that batch. Figure 2 shows the curing equipment, including a photograph of a water bath.",
         "target_treatment": "water-bath curing temperature",
@@ -303,8 +295,7 @@
         "C01-T"
       ],
       "group_id": "C01",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "Four copper strips enter a single treatment together. Temperature and concentration apply jointly to this group; within the group, two strips are randomly assigned to low current and two to high current. Each of the four temperature-concentration combinations is run once. The source explicitly defines a single copper strip as the experimental unit for current (subplot experimental unit), and the group of four strips treated together as the unit for temperature and concentration (whole-plot experimental unit).",
         "target_treatment": "temperature and concentration",
@@ -331,8 +322,7 @@
         "C01-A"
       ],
       "group_id": "C01",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "Four copper strips enter a single treatment together. Temperature and concentration apply jointly to this group; within the group, two strips are randomly assigned to low current and two to high current. Each of the four temperature-concentration combinations is run once. The source explicitly defines a single copper strip as the experimental unit for current (subplot experimental unit), and the group of four strips treated together as the unit for temperature and concentration (whole-plot experimental unit).",
         "target_treatment": "current",
@@ -360,8 +350,7 @@
         "H01-L"
       ],
       "group_id": "H01",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "A continuous nickel-alloy combinatorial specimen contains multiple column regions, each processed at a specified laser power and scan speed. Columns 1, 10, 16, 19, and 24 in Table 2 use the same default settings. The study produced multiple specimens of the same geometry; one whole specimen received stress-relief treatment at 800°C and another at 870°C. The authors explicitly describe a split-plot design because each combinatorial specimen was fabricated and stress-relieved as a continuous whole. Multiple indentation measurements were then taken within each column region.\nThis check covers only the combinatorial specimen treated at 870°C and the default-setting columns listed above; other specimens and columns are excluded.",
         "target_treatment": "default laser settings",
@@ -396,8 +385,7 @@
         "H01-T"
       ],
       "group_id": "H01",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "A continuous nickel-alloy combinatorial specimen contains multiple column regions, each processed at a specified laser power and scan speed. Columns 1, 10, 16, 19, and 24 in Table 2 use the same default settings. The study produced multiple specimens of the same geometry; one whole specimen received stress-relief treatment at 800°C and another at 870°C. The authors explicitly describe a split-plot design because each combinatorial specimen was fabricated and stress-relieved as a continuous whole. Multiple indentation measurements were then taken within each column region.\nThis check covers only the combinatorial specimen treated at 870°C and the default-setting columns listed above; other specimens and columns are excluded.",
         "target_treatment": "whole-specimen heat treatment",
@@ -432,8 +420,7 @@
         "H01-T"
       ],
       "group_id": "H01",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "A continuous nickel-alloy combinatorial specimen contains multiple column regions, each processed at a specified laser power and scan speed. Columns 1, 10, 16, 19, and 24 in Table 2 use the same default settings. The study produced multiple specimens of the same geometry; one whole specimen received stress-relief treatment at 800°C and another at 870°C. The authors explicitly describe a split-plot design because each combinatorial specimen was fabricated and stress-relieved as a continuous whole. Multiple indentation measurements were then taken within each column region.\nThis check covers only the combinatorial specimen treated at 870°C and the default-setting columns listed above; other specimens and columns are excluded.",
         "target_treatment": "whole-specimen heat treatment",
@@ -468,8 +455,7 @@
         "C02-S"
       ],
       "group_id": "C02",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "Wear scars are generated at different circumferential positions on a cutter. Each scar results from a machining operation performed by one operator, who then scans that scar three times. The first character of PART ID identifies the cutter, and the second identifies the wear scar. From Figure 2.6, this check selects six scan records for cutter 1, PART IDs 1A and 1B: 1A, 1A, and 1A are assigned to operator O1; 1B, 1B, and 1B are assigned to operator O3; 1C and 1D are excluded.",
         "target_treatment": "wear-scar generation",
@@ -514,8 +500,7 @@
         "C02-S"
       ],
       "group_id": "C02",
-      "review_status": "author_reviewed",
-      "role": "inactive_semantic_choice_draft",
+      "role": "scientific",
       "state": {
         "evidence_text": "Wear scars are generated at different circumferential positions on a cutter. Each scar results from a machining operation performed by one operator, who then scans that scar three times. The first character of PART ID identifies the cutter, and the second identifies the wear scar. From Figure 2.6, this check selects six scan records for cutter 1, PART IDs 1A and 1B: 1A, 1A, and 1A are assigned to operator O1; 1B, 1B, and 1B are assigned to operator O3; 1C and 1D are excluded.",
         "target_treatment": "wear-scar generation",
@@ -555,6 +540,5 @@
         }
       }
     }
-  ],
-  "revision": "s2-choice-review-v1-r2"
+  ]
 }

@@ -1,32 +1,38 @@
-# S2 execution coverage
+# Case index
 
-The current collection has 20 groups, 41 Choice definitions, 25 scientific claim outcomes and one engineering case. The scientific Choice denominator is 40. Its 21 source records form 18 documented source families; these family labels are not a certification of statistical independence.
+The paper compares models on the ten groups marked **Model + code**. Models
+select a relation for each Choice using the supplied evidence and candidates.
+Deterministic rules make the selections for the other ten groups. In both
+settings, code computes the scientific outputs and claim labels.
 
-| Group | Choice IDs | Route | Source IDs | Recorded source-review subset |
+The 20 groups contain 40 scientific Choices and 25 claims. The evidence comes
+from 21 source records across 18 source families. A separate test, D01-O,
+uses the D01 evidence with one answer option removed. It is excluded from
+the scientific totals.
+
+| Case group | Choice IDs | Method | Source IDs | Additional source check |
 |---|---|---|---|---|
-| D01 | D01.unit, D01.membership, D01-O.omitted_unit | Zero calls | U | Outside this subset |
-| D02 | D02.unit, D02.membership | Zero calls | A | Outside this subset |
-| D03 | D03.treatment_level, D03.run_boundary, D03.specimen_assignment | Zero calls | U | Outside this subset |
-| C01 | C01-T.unit, C01-A.unit | Zero calls | N | Outside this subset |
-| H01 | H01-L.unit, H01-T.unit, H01-T.membership | Zero calls | H | Outside this subset |
-| C02 | C02.unit, C02.identifier | Zero calls | J | Outside this subset |
-| E001 | E001-Q01, E001-Q02 | Zero calls | N-STRIP | Outside this subset |
-| E002 | E002-Q01, E002-Q02 | Zero calls | WIND-2021 | Yes |
-| E003 | E003-Q01 | Zero calls | CAT-2020 | Yes |
-| E004 | E004-Q01, E004-Q02 | Model semantics + code | POW-2023 | Outside this subset |
-| E005 | E005-Q01, E005-Q02 | Model semantics + code | FAT-2022 | Outside this subset |
-| E006 | E006-Q01, E006-Q02 | Model semantics + code | COS-2018 | Yes |
-| E007 | E007-Q01, E007-Q02 | Model semantics + code | LENS2-DOC | Yes |
-| E008 | E008-Q01 | Zero calls | FOLD-2025, N-FOLD | Yes |
-| E009 | E009-Q01, E009-Q02 | Model semantics + code | MET-2016 | Outside this subset |
-| E010 | E010-Q01, E010-Q02 | Model semantics + code | CLOUD-2018, CLOUD-2014 | Yes |
-| B001 | B001-Q01, B001-Q02 | Model semantics + code | BIO-EXP-2012 | Yes |
-| B002 | B002-Q01, B002-Q02 | Model semantics + code | BIO-LD-1943 | Yes |
-| B003 | B003-Q01, B003-Q02 | Model semantics + code | BIO-RNA-2015 | Yes |
-| B004 | B004-Q01, B004-Q02 | Model semantics + code | BIO-TYR-2014 | Yes |
+| [D01](../s2-nonbio-v1/CASES.md#d01) · Concrete mixing batches and test prisms | D01.unit, D01.membership, D01-O.omitted_unit | Rules | U | No |
+| [D02](../s2-nonbio-v1/CASES.md#d02) · Titanium specimens and manufacturing builds | D02.unit, D02.membership | Rules | A | No |
+| [D03](../s2-nonbio-v1/CASES.md#d03) · Water-bath runs and specimen assignments | D03.treatment_level, D03.run_boundary, D03.specimen_assignment | Rules | U | No |
+| [C01](../s2-nonbio-v1/CASES.md#c01) · Treatment units for copper strips | C01-T.unit, C01-A.unit | Rules | N | No |
+| [H01](../s2-nonbio-v1/CASES.md#h01) · Laser settings and heat treatments | H01-L.unit, H01-T.unit, H01-T.membership | Rules | H | No |
+| [C02](../s2-nonbio-v1/CASES.md#c02) · Repeated scans of wear scars | C02.unit, C02.identifier | Rules | J | No |
+| [E001](../s2-nonbio-expansion/batch-001/CASES.md#e001) · Wafer regrouping between processing stages | E001-Q01, E001-Q02 | Rules | N-STRIP | No |
+| [E002](../s2-nonbio-expansion/batch-001/CASES.md#e002) · Wind turbine controller switches | E002-Q01, E002-Q02 | Rules | WIND-2021 | Yes |
+| [E003](../s2-nonbio-expansion/batch-001/CASES.md#e003) · Catalyst reuse across reaction cycles | E003-Q01 | Rules | CAT-2020 | Yes |
+| [E004](../s2-nonbio-expansion/batch-001/CASES.md#e004) · Powder reuse in additive manufacturing | E004-Q01, E004-Q02 | Model + code | POW-2023 | No |
+| [E005](../s2-nonbio-expansion/batch-001/CASES.md#e005) · Stress assignment in staircase fatigue tests | E005-Q01, E005-Q02 | Model + code | FAT-2022 | No |
+| [E006](../s2-nonbio-expansion/batch-001/CASES.md#e006) · Paired-fixed cosmological simulations | E006-Q01, E006-Q02 | Model + code | COS-2018 | Yes |
+| [E007](../s2-nonbio-expansion/batch-001/CASES.md#e007) · Biomass-burning protocols in climate simulations | E007-Q01, E007-Q02 | Model + code | LENS2-DOC | Yes |
+| [E008](../s2-nonbio-expansion/batch-001/CASES.md#e008) · Treatment replication in a foldover design | E008-Q01 | Rules | FOLD-2025, N-FOLD | Yes |
+| [E009](../s2-nonbio-expansion/batch-001/CASES.md#e009) · Shared calibration standards across laboratories | E009-Q01, E009-Q02 | Model + code | MET-2016 | No |
+| [E010](../s2-nonbio-expansion/batch-001/CASES.md#e010) · Cloud seeding across paired mountain ranges | E010-Q01, E010-Q02 | Model + code | CLOUD-2018, CLOUD-2014 | Yes |
+| [B001](../s2-biology-expansion/batch-001/CASES.md#b001) · Prenatal exposure across generations | B001-Q01, B001-Q02 | Model + code | BIO-EXP-2012 | Yes |
+| [B002](../s2-biology-expansion/batch-001/CASES.md#b002) · Independent cultures and colony counts | B002-Q01, B002-Q02 | Model + code | BIO-LD-1943 | Yes |
+| [B003](../s2-biology-expansion/batch-001/CASES.md#b003) · Biological replication in pooled RNA samples | B003-Q01, B003-Q02 | Model + code | BIO-RNA-2015 | Yes |
+| [B004](../s2-biology-expansion/batch-001/CASES.md#b004) · Mosaic founders and germline inheritance | B004-Q01, B004-Q02 | Model + code | BIO-TYR-2014 | Yes |
 
-The case review logs record preparation, author acceptance, and source-review scope. The recorded source-review subset covers 10 groups and 18 Choices within the full collection. Of those 18 Choices, four use code and fourteen use models in this execution configuration. The saved field `recent_independent_review` identifies this historical subset; it does not count reviewers or establish independent multi-reviewer annotation. Approval of prepared review content is recorded separately as author review.
-
-D01-O is the candidate-omission engineering fixture. It shares D01 evidence and adds neither a scientific group nor a scientific Choice. Paired original claims reuse their linked questions rather than duplicating calls.
-
-`prepare` writes `inventory.json` for routing and source coverage and `evaluation_only/mapping.json` for the complete join between each input JSON pointer, reference pointer, accepted option, claim IDs and reference downstream output. Every reference remains in the evaluation-only path.
+One author reviewed all reference answers. An additional source check covered
+18 Choices in ten groups, including 14 of the 20 model-resolved Choices.
+The remaining six model-resolved Choices belong to E004, E005 and E009.

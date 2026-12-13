@@ -1,4 +1,4 @@
-"""Extract treatment units from the prepared passages and check replication counts."""
+"""Identify treatment units and check replication counts."""
 
 import re
 
@@ -74,7 +74,7 @@ def require(condition, reason):
 
 def parse(text, grammar):
     patterns = GRAMMARS[grammar]
-    facts, audit, seen = {}, [], set()
+    facts, seen = {}, set()
     for sentence in re.finditer(r".+?(?:\.(?=\s|$)|$)", text, re.DOTALL):
         clause = sentence.group().strip().removesuffix(".")
         if not clause:
@@ -86,10 +86,8 @@ def parse(text, grammar):
         require(i not in seen, "duplicate or conflicting evidence clause")
         seen.add(i)
         facts.update(match.groupdict())
-        audit.append({"rule": f"{grammar}.{i+1}", "start": sentence.start(),
-                      "end": sentence.end(), "text": sentence.group()})
     require(len(seen) == len(patterns), "required evidence clause absent")
-    return facts, audit
+    return facts
 
 
 def aliases(prefix, n):
@@ -103,11 +101,10 @@ def relation(unit, children, parents, entities=None, atoms=None):
 
 
 def extract(evidence_text, target_treatment, scope):
-    audit = []
     try:
         grammar = TARGET_GRAMMAR.get(target_treatment)
         require(grammar is not None, "unsupported target treatment")
-        f, audit = parse(evidence_text, grammar)
+        f = parse(evidence_text, grammar)
         if grammar == "mixing":
             require(scope["same_mixing_operation"] and scope["same_curing_scheme"], "scope changed")
             require(scope["age_days"] == int(f["scope_age"]) == int(f["age"]), "age scope conflict")
@@ -173,9 +170,9 @@ def extract(evidence_text, target_treatment, scope):
             r = relation("wear_event", [f"scan{x['row']}" for x in selected], [x["part"] for x in selected],
                          {"cutter": [x["part"][0] for x in selected], "scan": [f"scan{x['row']}" for x in selected]})
             r["scan_rows"] = selected
-        return {"status": "parsed", "relation": r, "evidence_audit": audit, "failure": None}
+        return {"status": "parsed", "relation": r, "failure": None}
     except (Unresolved, KeyError, ValueError) as exc:
-        return {"status": "needs_review", "relation": None, "evidence_audit": audit,
+        return {"status": "needs_review", "relation": None,
                 "failure": {"stage": "text_or_scope_processing", "reason": str(exc)}}
 
 
