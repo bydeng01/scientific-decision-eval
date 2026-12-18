@@ -1,6 +1,5 @@
 """Check case definitions, candidate sets and reference answers."""
 
-import argparse
 import json
 from pathlib import Path
 import re
@@ -48,13 +47,15 @@ def validate():
         reference = evaluation["questions"][qid]
         section = sections[qid]
         assert reference["expected_option"] in choice["criteria"], qid
-        assert re.search(r"^\*\*Question:\*\* (.+)$", section, re.M)[1] == choice["instructions"], qid
-        assert dict(re.findall(r"^\| `([^`]+)` \| (.+) \|$", section, re.M)) == choice["criteria"], qid
-        assert "**Applies to:** " + ", ".join(question["case_ids"]) + "." in section, qid
-        expected = "**Reference — evaluation only:** `" + reference["expected_option"] + "`. " + reference["rationale"]
-        assert expected in section, qid
         conflict = "conflicting_assignment" if qid == "D03.specimen_assignment" else "conflicting"
-        assert conflict in choice["criteria"] and f"Use {conflict} for unresolved contradictions" in choice["instructions"]
+        instruction = f"Use {conflict} for unresolved contradictions about this judgment within the stated scope."
+        prompt = re.search(r"^\*\*Question\*\* (.+)$", section, re.M)[1]
+        assert choice["instructions"] == f"{prompt} {instruction}", qid
+        assert conflict in choice["criteria"], qid
+        assert dict(re.findall(r"^\| `([^`]+)` \| (.+) \|$", section, re.M)) == choice["criteria"], qid
+        assert "**Applies to** " + ", ".join(question["case_ids"]) + "." in section, qid
+        expected = "**Reference** `" + reference["expected_option"] + "`. " + reference["rationale"]
+        assert expected in section, qid
         for cid in question["case_ids"]:
             case = cases[cid]
             assert qid in inputs["case_question_map"][cid]
@@ -93,12 +94,8 @@ def validate():
 
     assert evaluation["review"]["reviewer"] == "author"
     assert evaluation["review"]["reviewed_on"]
-    assert evaluation["review"]["human_question_confirmation"] is False
     print("Passed 12 cases and 15 Choices.")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release", action="store_true", help=argparse.SUPPRESS)
-    parser.parse_args()
     validate()

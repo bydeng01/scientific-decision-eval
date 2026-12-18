@@ -4,7 +4,7 @@ These ten cases contain 18 Choices. Each passage adapts evidence from the cited 
 The claims were written for the benchmark. The author reviewed all questions, reference
 answers and interpretations within the stated scopes on 2026-09-21.
 
-[Inputs](inputs.json) contain the evidence and candidate answers.
+[Inputs](inputs.json) contain the evidence, full instructions and answer options.
 [References](evaluation.json) give the expected choices and scientific outputs.
 [Source records](sources.json) identify the versions, locations and limitations.
 
@@ -20,6 +20,14 @@ answers and interpretations within the stated scopes on 2026-09-21.
 | [E008](#e008) | Exact treatment repetition within a foldover design |
 | [E009](#e009) | Shared traceability across laboratory calibrations |
 | [E010](#e010) | Complementary allocation to paired mountain ranges |
+
+Each question has one answer. All 18 questions include `not_stated` and
+`conflicting`. All except E004-Q02, E007-Q02, E009-Q01 and E010-Q02 also
+include `other`. The case descriptions list the remaining options.
+
+- `other` applies when the evidence establishes an answer outside the listed alternatives.
+- `not_stated` applies when missing, incomplete or ambiguous evidence prevents a decision.
+- `conflicting` takes precedence when the evidence contains an unresolved contradiction about the same question within the stated scope.
 
 <a id="e001"></a>
 
@@ -64,29 +72,23 @@ The handbook assigns implant effects to implant batches, anneal effects to annea
 
 #### E001-Q01
 
-For this block, how are the wafer memberships of implant batches related to those of anneal batches? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+For this block, how are the wafer memberships of implant batches related to those of anneal batches?
 
 - `same_partition`: Each implant batch remains intact as one corresponding anneal batch.
 - `anneal_nested`: Each anneal batch is wholly contained within one implant batch, and at least one implant batch supplies multiple anneal batches.
 - `implant_nested`: Each implant batch is wholly contained within one anneal batch, and at least one anneal batch contains multiple implant batches.
 - `crossed_regrouping`: Each anneal batch combines wafers from multiple implant batches, and each implant batch supplies multiple anneal batches.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `crossed_regrouping`. The source explicitly sends one wafer from each implant batch to each anneal setting; neither stage's batch partition contains the other.
 
 #### E001-Q02
 
-Which experimental unit does the source assign to interaction effects involving both an implant factor and an anneal factor in this block? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+Which experimental unit does the source assign to interaction effects involving both an implant factor and an anneal factor in this block?
 
 - `implant_batch`: The group of wafers processed together in one implant operation.
 - `anneal_batch`: The group of wafers processed together in one anneal operation.
 - `wafer`: An individual wafer receiving one implant setting and one anneal setting.
 - `whole_block`: The complete block containing all implant and anneal setting combinations.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `wafer`. The handbook explicitly identifies the single wafer as the unit for cross-stage interaction effects.
 
@@ -143,29 +145,23 @@ After operational and power-curve filtering, the first ten minutes after each mo
 
 #### E002-Q01
 
-What defines the reported allocation of baseline versus wake-steering mode on SMV6? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+What defines the reported allocation of baseline versus wake-steering mode on SMV6?
 
 - `fixed_turbine`: Each turbine receives a fixed controller mode for the whole experiment.
 - `hourly_switch`: Controller mode alternates across hourly periods on the same turbine.
 - `minute_randomization`: Each one-minute measurement receives a new independently randomized controller mode.
 - `analysis_bin`: Post hoc wind-direction bins define separate controller-mode assignments.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `hourly_switch`. Figure 5 explicitly gives an hourly toggle on SMV6; one-minute sampling and wind bins do not reassign the controller mode.
 
 #### E002-Q02
 
-What is the role of the first ten minutes after a controller-mode switch in the reported analysis? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+What is the role of the first ten minutes after a controller-mode switch in the reported analysis?
 
 - `transition_exclusion`: They are a transition segment of the switched application, excluded to allow for controller transients.
 - `separate_treatment`: They are a separately assigned third controller treatment.
 - `baseline_relabel`: They are relabeled as baseline observations regardless of the switched mode.
 - `new_replication`: They are independent repeat applications retained to estimate controller replication.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `transition_exclusion`. Section 4.1 removes this interval because of yaw-controller transients; it does not create or relabel an assignment.
 
@@ -215,15 +211,12 @@ The source reports that reaction rates begin to decrease after two cycles, despi
 
 #### E003-Q01
 
-What material relationship connects the catalyst used in consecutive Figure 2 reaction cycles? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+What material relationship connects the catalyst used in consecutive Figure 2 reaction cycles?
 
 - `fresh_preparation`: Each cycle uses catalyst from a newly performed synthesis, with no recovered catalyst carried forward.
 - `recovered_carryover`: Catalyst recovered from the preceding reaction is carried into the next reaction cycle.
 - `fresh_aliquots`: Each cycle uses a previously unused aliquot split from one preparation before any reaction.
 - `one_reaction_samples`: The cycle labels identify repeated samples of one uninterrupted reaction mixture.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `recovered_carryover`. The recycling method recovers, washes, and reuses the solid in the next experimental cycle. These are new reaction operations with inherited catalyst history.
 
@@ -276,26 +269,21 @@ Characterized R values 0.00, 0.04, 0.15, 0.24, and 0.40 refer to virgin powder a
 
 #### E004-Q01
 
-Which membership pattern is established for the prior recycling histories of powder entering the build-8-and-later top-up regime? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+Which membership pattern is established for the prior recycling histories of powder entering the build-8-and-later top-up regime?
 
 - `one_common_history`: All entering powder shares one identical prior recycling history.
 - `mixed_histories`: Entering powder combines portions with different prior recycling histories.
 - `virgin_replacement`: Each build replaces all recovered powder with unused virgin powder.
 - `separate_unmixed`: Different-history portions are processed separately without mixing in a build's feedstock.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `mixed_histories`. The build-8 paragraph explicitly adds previously reused powder with different extents of recycling. This is a known mixture, not ambiguous membership.
 
 #### E004-Q02
 
-How completely does the supplied evidence identify every input portion's original lot, mixture fraction, and prior-build history for build 8? Select exactly one option. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope. Use partial_identification when some required provenance is established but the requested complete assignment is unavailable; this takes precedence over not_stated. A known mixture is not itself a conflict.
+How completely does the supplied evidence identify every input portion's original lot, mixture fraction, and prior-build history for build 8? Use partial_identification when some required provenance is established but the requested complete assignment is unavailable; this takes precedence over not_stated. A known mixture is not itself a conflict.
 
 - `complete_assignment`: All requested lot identities, mixture fractions, and prior-build histories are established for every input portion.
 - `partial_identification`: Some provenance is established, including the presence of different reuse histories, but the complete requested input-portion assignment is unavailable.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `partial_identification`. The protocol establishes the mixed-history origin, but supplies no complete lot/fraction/exposure mapping. R does not uniquely invert to that mapping.
 
@@ -356,28 +344,22 @@ The experimental material is 304L foil. Specimens were extracted randomly across
 
 #### E005-Q01
 
-What determines the next specimen's applied stress in the selected regular staircase protocol? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+What determines the next specimen's applied stress in the selected regular staircase protocol?
 
 - `independent_randomization`: A fresh random draw selects stress independently of preceding outcomes.
 - `response_adaptive`: The preceding specimen's failure or runout determines an upward or downward stress step.
 - `fixed_level`: The initial stress is retained unchanged for every specimen.
 - `preordered_schedule`: A preassigned stress sequence is followed regardless of preceding outcomes.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `response_adaptive`. Table 2 specifies the outcome-dependent update. Randomization of specimen extraction and protocol order is a different operation.
 
 #### E005-Q02
 
-When this regular staircase advances after an outcome, which physical specimen receives the next stress setting? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+When this regular staircase advances after an outcome, which physical specimen receives the next stress setting?
 
 - `new_specimen`: A new specimen receives the next setting, and the preceding specimen's single test is complete.
 - `same_specimen`: The same specimen receives the next setting as another step in its loading history.
 - `whole_foil`: The complete foil receives the next setting collectively before specimens are extracted.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `new_specimen`. The staircase row says next specimen and classifies the protocol as a single test per specimen. Retesting the same specimen belongs to the separate step protocol.
 
@@ -439,29 +421,23 @@ The authors first average the two simulations' values for a paired-fixed realiza
 
 #### E006-Q01
 
-How are the initial phase fields of the two simulations within one paired-fixed realization related? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+How are the initial phase fields of the two simulations within one paired-fixed realization related?
 
 - `independent_draws`: Both phase fields are independently drawn from the specified phase distribution.
 - `phase_reversed`: One phase field is obtained from the other by a pi phase shift, with the same fixed amplitudes.
 - `identical_field`: Both simulations use the identical phase field without phase reversal.
 - `output_resampling`: The pair is produced by resampling outputs from one completed simulation.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `phase_reversed`. The source defines the pair through a pi phase shift; a second execution is not a second independent phase draw.
 
 #### E006-Q02
 
-In the source's paired-fixed statistical construction, which quantity contributes one value before statistics are taken across realizations? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+In the source's paired-fixed statistical construction, which quantity contributes one value before statistics are taken across realizations?
 
 - `individual_execution`: The output of each individual execution, entered separately as an independent realization.
 - `pair_average`: The average of the two corresponding outputs within a paired-fixed realization.
 - `pair_difference`: The difference between the two corresponding outputs within a paired-fixed realization.
 - `all_runs_average`: One average across every N1000 execution, without distinct realization values.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `pair_average`. Equation 10 averages the two members within a pair before ensemble statistics are formed.
 
@@ -526,27 +502,22 @@ The SMBB implementation also corrects emission-dataset issues and changes the ti
 
 #### E007-Q01
 
-How should the documented members be classified with respect to the original versus SMBB biomass-burning forcing protocol? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+How should the documented members be classified with respect to the original versus SMBB biomass-burning forcing protocol?
 
 - `all_original`: Every member uses the original biomass-burning forcing protocol.
 - `all_smbb`: Every member uses the SMBB biomass-burning forcing protocol.
 - `two_protocol_groups`: The collection contains members using each of the two documented forcing protocols.
 - `within_run_replicates`: Each member contains separate original and SMBB runs as internal replicate executions.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `two_protocol_groups`. The official page explicitly divides the collection into original and SMBB halves with a mapping across initialization groups.
 
 #### E007-Q02
 
-Does the documented difference between these halves isolate biomass-burning smoothing as the only implementation change? Select exactly one option. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+Does the documented difference between these halves isolate biomass-burning smoothing as the only implementation change?
 
 - `smoothing_only`: Yes; the two halves differ only in the biomass-burning smoothing operation.
 - `bundled_changes`: No; the SMBB half also incorporates other documented implementation changes.
 - `initialization_only`: No forcing or code difference is present; only the initial conditions differ.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `bundled_changes`. The same documentation lists emission and carbon-flux corrections in the SMBB half. The project reports no significant model-solution changes from the emission corrections and no climate-changing impacts from the carbon-flux modification. These impact evaluations do not establish that smoothing was the only implementation change.
 
@@ -623,15 +594,12 @@ Foldover reverses coded factor signs to create additional treatment settings and
 
 #### E008-Q01
 
-Which relation defines exact repetition of the complete treatment condition for replication accounting in this coded eight-factor experiment? Do not compare columns or count repetitions; code will apply the selected relation to every supplied row. Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+Which relation defines exact repetition of the complete treatment condition for replication accounting in this coded eight-factor experiment? Do not compare columns or count repetitions; code will apply the selected relation to every supplied row.
 
 - `complete_setting_equality`: Separate run executions have identical settings for all eight coded process factors.
 - `sign_complement`: Separate run executions have opposite signs for every coded process factor.
 - `main_factor_match`: Separate run executions match on a selected main factor even if the other seven settings differ.
 - `same_run_gas_samples`: Multiple gas collections come from one run, regardless of that run's complete factor settings.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `complete_setting_equality`. Replication of the full condition requires equal full setting vectors in separate preparations. A sign complement is a different treatment; the fresh-sample procedure establishes separate executions.
 
@@ -695,26 +663,21 @@ Cal-Lab measures before and after INRIM-Lab. Its two values at the same setting 
 
 #### E009-Q01
 
-What relationship does the source establish between the laboratories' DC-voltage results with respect to the reference-calibration contribution in Equation 5? Select exactly one option. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+What relationship does the source establish between the laboratories' DC-voltage results with respect to the reference-calibration contribution in Equation 5?
 
 - `independent_reference`: The laboratories use independent realizations of this reference-calibration contribution.
 - `shared_reference`: The laboratories share a reference-calibration contribution that induces covariance between their results.
 - `identical_measurement`: The laboratory labels refer to the same measurement result copied into both records.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `shared_reference`. The source locates the INRIM 10 V calibration contribution in both traceability chains and retains it in Equation 5. Separate laboratory executions do not eliminate that common contribution.
 
 #### E009-Q02
 
-What role do the Cal-Lab measurements before and after the INRIM visit play in this comparison? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+What role do the Cal-Lab measurements before and after the INRIM visit play in this comparison?
 
 - `bracketing_average`: They are repeated Cal-Lab measurements that bracket the INRIM visit and are averaged for the comparison.
 - `two_laboratories`: They represent two additional laboratories providing separate interlaboratory results.
 - `adjustment_contrast`: They are a before-and-after contrast of an intentional calibrator adjustment performed for this comparison.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `bracketing_average`. Section V averages the two Cal-Lab calibrations to reduce possible drift, while Section III.A specifies verification without adjustment.
 
@@ -784,27 +747,22 @@ The presentation shows the paired design, four-hour measurements, and a 118-case
 
 #### E010-Q01
 
-How are the two range-level seeding assignments related within one retained EU? Select exactly one option. Use other only when the evidence establishes an answer outside the substantive alternatives. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+How are the two range-level seeding assignments related within one retained EU?
 
 - `independent_assignments`: Each range is independently randomized, so both or neither can be assigned seeding within that EU.
 - `complementary_assignment`: One joint allocation selects the seeded range, and the other range receives the complementary unseeded assignment.
 - `both_seeded`: Both ranges are assigned seeding together as one treated pair.
 - `permanent_range`: One range is permanently assigned seeding and the other remains unseeded throughout the study.
-- `other`: The evidence establishes a different substantive answer from those listed.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `complementary_assignment`. The article explicitly describes mutually exclusive seeding and opposite assignment-plot shading for the two ranges.
 
 #### E010-Q02
 
-Does an assigned-unseeded label, by itself, establish zero physical exposure to seeding material in this study? Select exactly one option. Use not_stated when missing, incomplete, or ambiguous supplied evidence prevents this judgment without unresolved incompatible statements. Use conflicting only for unresolved incompatible evidence about this same judgment and scope.
+Does an assigned-unseeded label, by itself, establish zero physical exposure to seeding material in this study?
 
 - `zero_exposure_established`: Yes; assignment to the unseeded range establishes that it received no seeding material.
 - `assignment_only`: No; it establishes the planned allocation, while physical exposure requires additional evidence because cross-range contamination is discussed.
 - `exposure_confirmed_everywhere`: No; the label establishes that every unseeded range-period was physically exposed to seeding material.
-- `not_stated`: The supplied evidence does not establish the requested judgment.
-- `conflicting`: The supplied evidence contains unresolved incompatible accounts of this judgment and scope.
 
 **Reference** `assignment_only`. The 2014 presentation reports measured and modeled cross-range effects. Assignment therefore does not certify zero exposure, and those diagnostics do not establish exposure in every unseeded range-period.
 

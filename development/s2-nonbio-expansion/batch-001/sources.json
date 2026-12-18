@@ -184,10 +184,7 @@
       ],
       "linked_problem_ids": [
         "E006"
-      ],
-      "local_file_sha256": {
-        "evidence/paired-fixed-1806.01871v1.pdf": "b4286fe0b70fe00a55aaca095eb9dcb8d003bd5813b1cf06ac487f60f161ac85"
-      }
+      ]
     },
     {
       "source_id": "LENS2-DOC",
@@ -300,10 +297,7 @@
       ],
       "linked_problem_ids": [
         "E009"
-      ],
-      "local_file_sha256": {
-        "evidence/metrology-1510.07866v3.pdf": "f3e5f0cb12c6f4039ae3402fb231065536e3d1c476f98f515e6ee4ff18972e17"
-      }
+      ]
     },
     {
       "source_id": "CLOUD-2018",
@@ -366,10 +360,7 @@
       ],
       "linked_problem_ids": [
         "E010"
-      ],
-      "local_file_sha256": {
-        "evidence/cloud-2014-report.pdf": "0e6c18b1b8a40ebec8fdc0b61a358ee538afd80a67b9a497590ef0287ddd936a"
-      }
+      ]
     }
   ],
   "grouping_note": "The NIST examples share one handbook. Both WWMPP reports describe one trial. A source family identifies related documents and does not establish statistical independence.",

@@ -132,8 +132,7 @@
             }
           }
         }
-      },
-      "request_sha256": "c1c24ff24e26b8d02d11176853616e3e15843e8ecd0fb45837f57c3ed3346a76"
+      }
     },
     {
       "job_id": "r01-E006-kimi_k3",
@@ -261,8 +260,7 @@
             }
           }
         }
-      },
-      "request_sha256": "e8b582df514c82eb1da5cd437666e802b5a732a75212d64392415394710ebc3f"
+      }
     },
     {
       "job_id": "r01-E010-kimi_k3",
@@ -395,8 +393,7 @@
             }
           }
         }
-      },
-      "request_sha256": "94e61d989bf014c0c257bde00ce903433fdf927687f0092ffbb917822b21b43c"
+      }
     },
     {
       "job_id": "r01-E010-glm_flash",
@@ -529,8 +526,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7f4b3dc793af75895c8dba1cb2383cf662bcbee24c48cf27e7a87eb72c572aff"
+      }
     },
     {
       "job_id": "r01-E009-glm_flash",
@@ -649,8 +645,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a721d090e4f1a5fe864e3f0f2ac247a3ae0023e85554cb5b625e0bf623af1f64"
+      }
     },
     {
       "job_id": "r01-E009-kimi_k3",
@@ -769,8 +764,7 @@
             }
           }
         }
-      },
-      "request_sha256": "afa243512118ec8f8a8bae709b7b0d5b14b0b7261fdb6055e2980f7045b04a50"
+      }
     },
     {
       "job_id": "r01-B002-kimi_k3",
@@ -955,8 +949,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5d36dbfa085f3246a204c7023fafedfdac787371a7517c9851bc83fc21d2f21c"
+      }
     },
     {
       "job_id": "r01-B002-glm_flash",
@@ -1141,8 +1134,7 @@
             }
           }
         }
-      },
-      "request_sha256": "f53be6d5bb12d3369856a240b70c05a6abbdd7099373aba93a71a4a8cdce70d0"
+      }
     },
     {
       "job_id": "r01-E005-glm_flash",
@@ -1268,8 +1260,7 @@
             }
           }
         }
-      },
-      "request_sha256": "931a259f95af516b14e3086769a1584f477c37b3460cf39506f63e25faf203f3"
+      }
     },
     {
       "job_id": "r01-E005-kimi_k3",
@@ -1395,8 +1386,7 @@
             }
           }
         }
-      },
-      "request_sha256": "d3d40f4705766853acd10075db6d925c9b6594e49d88ea8828f23c7cc57287ce"
+      }
     },
     {
       "job_id": "r01-B001-kimi_k3",
@@ -1546,8 +1536,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7c8b3189dfaeb210b80c8ef082beb8b78577cc7dbf37e5f1f4fd51c8228a27fb"
+      }
     },
     {
       "job_id": "r01-B001-glm_flash",
@@ -1697,8 +1686,7 @@
             }
           }
         }
-      },
-      "request_sha256": "bd6d85d675d94a79ffa55c076e0d494b6bf9765670c74dd010c6e5b371467667"
+      }
     },
     {
       "job_id": "r01-B003-glm_flash",
@@ -1928,8 +1916,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5521587edc00e6b2041ecde33f03a9a81aad3d7fa768e4c20893b4c458b38340"
+      }
     },
     {
       "job_id": "r01-B003-kimi_k3",
@@ -2159,8 +2146,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a537fca7da9bddd5565b2952da6c5233cf8514330e06337d7bee7d9f259e8162"
+      }
     },
     {
       "job_id": "r01-B004-kimi_k3",
@@ -2292,8 +2278,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2213878de01d5dfb67b667f8c93479e0be658a5f7b60a0c5e982a2f6b4fb708e"
+      }
     },
     {
       "job_id": "r01-B004-glm_flash",
@@ -2425,8 +2410,7 @@
             }
           }
         }
-      },
-      "request_sha256": "985de426b50bf61a5778d4775d8ee765e5ac4a2b3bb2bea59bdf080a14c2e3df"
+      }
     },
     {
       "job_id": "r01-E004-glm_flash",
@@ -2545,8 +2529,7 @@
             }
           }
         }
-      },
-      "request_sha256": "fad8e1c3a97a7b900f7dea710d72c45d6e3fa1e9fd1d1f985268120096a321ab"
+      }
     },
     {
       "job_id": "r01-E004-kimi_k3",
@@ -2665,8 +2648,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2681090a15235b3174a049234a1120469625a5343d5754536c68a239d6ab2518"
+      }
     },
     {
       "job_id": "r01-E007-kimi_k3",
@@ -2820,8 +2802,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7aea8fb694922348d01251a9cbfc0499951f0060337ebee065076d2ea498712c"
+      }
     },
     {
       "job_id": "r01-E007-glm_flash",
@@ -2975,8 +2956,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5afe8ed203a7f3537e5b9e7cd981c0006630d24924f030091e802a3343f092b3"
+      }
     },
     {
       "job_id": "r02-B002-kimi_k3",
@@ -3161,8 +3141,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5d36dbfa085f3246a204c7023fafedfdac787371a7517c9851bc83fc21d2f21c"
+      }
     },
     {
       "job_id": "r02-B002-glm_flash",
@@ -3347,8 +3326,7 @@
             }
           }
         }
-      },
-      "request_sha256": "f53be6d5bb12d3369856a240b70c05a6abbdd7099373aba93a71a4a8cdce70d0"
+      }
     },
     {
       "job_id": "r02-E009-glm_flash",
@@ -3467,8 +3445,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a721d090e4f1a5fe864e3f0f2ac247a3ae0023e85554cb5b625e0bf623af1f64"
+      }
     },
     {
       "job_id": "r02-E009-kimi_k3",
@@ -3587,8 +3564,7 @@
             }
           }
         }
-      },
-      "request_sha256": "afa243512118ec8f8a8bae709b7b0d5b14b0b7261fdb6055e2980f7045b04a50"
+      }
     },
     {
       "job_id": "r02-B003-kimi_k3",
@@ -3818,8 +3794,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a537fca7da9bddd5565b2952da6c5233cf8514330e06337d7bee7d9f259e8162"
+      }
     },
     {
       "job_id": "r02-B003-glm_flash",
@@ -4049,8 +4024,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5521587edc00e6b2041ecde33f03a9a81aad3d7fa768e4c20893b4c458b38340"
+      }
     },
     {
       "job_id": "r02-E007-glm_flash",
@@ -4204,8 +4178,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5afe8ed203a7f3537e5b9e7cd981c0006630d24924f030091e802a3343f092b3"
+      }
     },
     {
       "job_id": "r02-E007-kimi_k3",
@@ -4359,8 +4332,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7aea8fb694922348d01251a9cbfc0499951f0060337ebee065076d2ea498712c"
+      }
     },
     {
       "job_id": "r02-E004-kimi_k3",
@@ -4479,8 +4451,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2681090a15235b3174a049234a1120469625a5343d5754536c68a239d6ab2518"
+      }
     },
     {
       "job_id": "r02-E004-glm_flash",
@@ -4599,8 +4570,7 @@
             }
           }
         }
-      },
-      "request_sha256": "fad8e1c3a97a7b900f7dea710d72c45d6e3fa1e9fd1d1f985268120096a321ab"
+      }
     },
     {
       "job_id": "r02-B001-glm_flash",
@@ -4750,8 +4720,7 @@
             }
           }
         }
-      },
-      "request_sha256": "bd6d85d675d94a79ffa55c076e0d494b6bf9765670c74dd010c6e5b371467667"
+      }
     },
     {
       "job_id": "r02-B001-kimi_k3",
@@ -4901,8 +4870,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7c8b3189dfaeb210b80c8ef082beb8b78577cc7dbf37e5f1f4fd51c8228a27fb"
+      }
     },
     {
       "job_id": "r02-E006-kimi_k3",
@@ -5030,8 +4998,7 @@
             }
           }
         }
-      },
-      "request_sha256": "e8b582df514c82eb1da5cd437666e802b5a732a75212d64392415394710ebc3f"
+      }
     },
     {
       "job_id": "r02-E006-glm_flash",
@@ -5159,8 +5126,7 @@
             }
           }
         }
-      },
-      "request_sha256": "c1c24ff24e26b8d02d11176853616e3e15843e8ecd0fb45837f57c3ed3346a76"
+      }
     },
     {
       "job_id": "r02-E005-glm_flash",
@@ -5286,8 +5252,7 @@
             }
           }
         }
-      },
-      "request_sha256": "931a259f95af516b14e3086769a1584f477c37b3460cf39506f63e25faf203f3"
+      }
     },
     {
       "job_id": "r02-E005-kimi_k3",
@@ -5413,8 +5378,7 @@
             }
           }
         }
-      },
-      "request_sha256": "d3d40f4705766853acd10075db6d925c9b6594e49d88ea8828f23c7cc57287ce"
+      }
     },
     {
       "job_id": "r02-B004-kimi_k3",
@@ -5546,8 +5510,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2213878de01d5dfb67b667f8c93479e0be658a5f7b60a0c5e982a2f6b4fb708e"
+      }
     },
     {
       "job_id": "r02-B004-glm_flash",
@@ -5679,8 +5642,7 @@
             }
           }
         }
-      },
-      "request_sha256": "985de426b50bf61a5778d4775d8ee765e5ac4a2b3bb2bea59bdf080a14c2e3df"
+      }
     },
     {
       "job_id": "r02-E010-glm_flash",
@@ -5813,8 +5775,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7f4b3dc793af75895c8dba1cb2383cf662bcbee24c48cf27e7a87eb72c572aff"
+      }
     },
     {
       "job_id": "r02-E010-kimi_k3",
@@ -5947,8 +5908,7 @@
             }
           }
         }
-      },
-      "request_sha256": "94e61d989bf014c0c257bde00ce903433fdf927687f0092ffbb917822b21b43c"
+      }
     },
     {
       "job_id": "r03-E005-glm_flash",
@@ -6074,8 +6034,7 @@
             }
           }
         }
-      },
-      "request_sha256": "931a259f95af516b14e3086769a1584f477c37b3460cf39506f63e25faf203f3"
+      }
     },
     {
       "job_id": "r03-E005-kimi_k3",
@@ -6201,8 +6160,7 @@
             }
           }
         }
-      },
-      "request_sha256": "d3d40f4705766853acd10075db6d925c9b6594e49d88ea8828f23c7cc57287ce"
+      }
     },
     {
       "job_id": "r03-B004-kimi_k3",
@@ -6334,8 +6292,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2213878de01d5dfb67b667f8c93479e0be658a5f7b60a0c5e982a2f6b4fb708e"
+      }
     },
     {
       "job_id": "r03-B004-glm_flash",
@@ -6467,8 +6424,7 @@
             }
           }
         }
-      },
-      "request_sha256": "985de426b50bf61a5778d4775d8ee765e5ac4a2b3bb2bea59bdf080a14c2e3df"
+      }
     },
     {
       "job_id": "r03-E009-glm_flash",
@@ -6587,8 +6543,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a721d090e4f1a5fe864e3f0f2ac247a3ae0023e85554cb5b625e0bf623af1f64"
+      }
     },
     {
       "job_id": "r03-E009-kimi_k3",
@@ -6707,8 +6662,7 @@
             }
           }
         }
-      },
-      "request_sha256": "afa243512118ec8f8a8bae709b7b0d5b14b0b7261fdb6055e2980f7045b04a50"
+      }
     },
     {
       "job_id": "r03-B001-kimi_k3",
@@ -6858,8 +6812,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7c8b3189dfaeb210b80c8ef082beb8b78577cc7dbf37e5f1f4fd51c8228a27fb"
+      }
     },
     {
       "job_id": "r03-B001-glm_flash",
@@ -7009,8 +6962,7 @@
             }
           }
         }
-      },
-      "request_sha256": "bd6d85d675d94a79ffa55c076e0d494b6bf9765670c74dd010c6e5b371467667"
+      }
     },
     {
       "job_id": "r03-E006-glm_flash",
@@ -7138,8 +7090,7 @@
             }
           }
         }
-      },
-      "request_sha256": "c1c24ff24e26b8d02d11176853616e3e15843e8ecd0fb45837f57c3ed3346a76"
+      }
     },
     {
       "job_id": "r03-E006-kimi_k3",
@@ -7267,8 +7218,7 @@
             }
           }
         }
-      },
-      "request_sha256": "e8b582df514c82eb1da5cd437666e802b5a732a75212d64392415394710ebc3f"
+      }
     },
     {
       "job_id": "r03-B002-kimi_k3",
@@ -7453,8 +7403,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5d36dbfa085f3246a204c7023fafedfdac787371a7517c9851bc83fc21d2f21c"
+      }
     },
     {
       "job_id": "r03-B002-glm_flash",
@@ -7639,8 +7588,7 @@
             }
           }
         }
-      },
-      "request_sha256": "f53be6d5bb12d3369856a240b70c05a6abbdd7099373aba93a71a4a8cdce70d0"
+      }
     },
     {
       "job_id": "r03-E010-glm_flash",
@@ -7773,8 +7721,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7f4b3dc793af75895c8dba1cb2383cf662bcbee24c48cf27e7a87eb72c572aff"
+      }
     },
     {
       "job_id": "r03-E010-kimi_k3",
@@ -7907,8 +7854,7 @@
             }
           }
         }
-      },
-      "request_sha256": "94e61d989bf014c0c257bde00ce903433fdf927687f0092ffbb917822b21b43c"
+      }
     },
     {
       "job_id": "r03-E007-kimi_k3",
@@ -8062,8 +8008,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7aea8fb694922348d01251a9cbfc0499951f0060337ebee065076d2ea498712c"
+      }
     },
     {
       "job_id": "r03-E007-glm_flash",
@@ -8217,8 +8162,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5afe8ed203a7f3537e5b9e7cd981c0006630d24924f030091e802a3343f092b3"
+      }
     },
     {
       "job_id": "r03-B003-glm_flash",
@@ -8448,8 +8392,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5521587edc00e6b2041ecde33f03a9a81aad3d7fa768e4c20893b4c458b38340"
+      }
     },
     {
       "job_id": "r03-B003-kimi_k3",
@@ -8679,8 +8622,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a537fca7da9bddd5565b2952da6c5233cf8514330e06337d7bee7d9f259e8162"
+      }
     },
     {
       "job_id": "r03-E004-kimi_k3",
@@ -8799,8 +8741,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2681090a15235b3174a049234a1120469625a5343d5754536c68a239d6ab2518"
+      }
     },
     {
       "job_id": "r03-E004-glm_flash",
@@ -8919,8 +8860,7 @@
             }
           }
         }
-      },
-      "request_sha256": "fad8e1c3a97a7b900f7dea710d72c45d6e3fa1e9fd1d1f985268120096a321ab"
+      }
     },
     {
       "job_id": "r04-B002-kimi_k3",
@@ -9105,8 +9045,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5d36dbfa085f3246a204c7023fafedfdac787371a7517c9851bc83fc21d2f21c"
+      }
     },
     {
       "job_id": "r04-B002-glm_flash",
@@ -9291,8 +9230,7 @@
             }
           }
         }
-      },
-      "request_sha256": "f53be6d5bb12d3369856a240b70c05a6abbdd7099373aba93a71a4a8cdce70d0"
+      }
     },
     {
       "job_id": "r04-E010-glm_flash",
@@ -9425,8 +9363,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7f4b3dc793af75895c8dba1cb2383cf662bcbee24c48cf27e7a87eb72c572aff"
+      }
     },
     {
       "job_id": "r04-E010-kimi_k3",
@@ -9559,8 +9496,7 @@
             }
           }
         }
-      },
-      "request_sha256": "94e61d989bf014c0c257bde00ce903433fdf927687f0092ffbb917822b21b43c"
+      }
     },
     {
       "job_id": "r04-B003-kimi_k3",
@@ -9790,8 +9726,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a537fca7da9bddd5565b2952da6c5233cf8514330e06337d7bee7d9f259e8162"
+      }
     },
     {
       "job_id": "r04-B003-glm_flash",
@@ -10021,8 +9956,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5521587edc00e6b2041ecde33f03a9a81aad3d7fa768e4c20893b4c458b38340"
+      }
     },
     {
       "job_id": "r04-E007-glm_flash",
@@ -10176,8 +10110,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5afe8ed203a7f3537e5b9e7cd981c0006630d24924f030091e802a3343f092b3"
+      }
     },
     {
       "job_id": "r04-E007-kimi_k3",
@@ -10331,8 +10264,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7aea8fb694922348d01251a9cbfc0499951f0060337ebee065076d2ea498712c"
+      }
     },
     {
       "job_id": "r04-E009-kimi_k3",
@@ -10451,8 +10383,7 @@
             }
           }
         }
-      },
-      "request_sha256": "afa243512118ec8f8a8bae709b7b0d5b14b0b7261fdb6055e2980f7045b04a50"
+      }
     },
     {
       "job_id": "r04-E009-glm_flash",
@@ -10571,8 +10502,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a721d090e4f1a5fe864e3f0f2ac247a3ae0023e85554cb5b625e0bf623af1f64"
+      }
     },
     {
       "job_id": "r04-E005-glm_flash",
@@ -10698,8 +10628,7 @@
             }
           }
         }
-      },
-      "request_sha256": "931a259f95af516b14e3086769a1584f477c37b3460cf39506f63e25faf203f3"
+      }
     },
     {
       "job_id": "r04-E005-kimi_k3",
@@ -10825,8 +10754,7 @@
             }
           }
         }
-      },
-      "request_sha256": "d3d40f4705766853acd10075db6d925c9b6594e49d88ea8828f23c7cc57287ce"
+      }
     },
     {
       "job_id": "r04-E006-kimi_k3",
@@ -10954,8 +10882,7 @@
             }
           }
         }
-      },
-      "request_sha256": "e8b582df514c82eb1da5cd437666e802b5a732a75212d64392415394710ebc3f"
+      }
     },
     {
       "job_id": "r04-E006-glm_flash",
@@ -11083,8 +11010,7 @@
             }
           }
         }
-      },
-      "request_sha256": "c1c24ff24e26b8d02d11176853616e3e15843e8ecd0fb45837f57c3ed3346a76"
+      }
     },
     {
       "job_id": "r04-B004-glm_flash",
@@ -11216,8 +11142,7 @@
             }
           }
         }
-      },
-      "request_sha256": "985de426b50bf61a5778d4775d8ee765e5ac4a2b3bb2bea59bdf080a14c2e3df"
+      }
     },
     {
       "job_id": "r04-B004-kimi_k3",
@@ -11349,8 +11274,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2213878de01d5dfb67b667f8c93479e0be658a5f7b60a0c5e982a2f6b4fb708e"
+      }
     },
     {
       "job_id": "r04-B001-kimi_k3",
@@ -11500,8 +11424,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7c8b3189dfaeb210b80c8ef082beb8b78577cc7dbf37e5f1f4fd51c8228a27fb"
+      }
     },
     {
       "job_id": "r04-B001-glm_flash",
@@ -11651,8 +11574,7 @@
             }
           }
         }
-      },
-      "request_sha256": "bd6d85d675d94a79ffa55c076e0d494b6bf9765670c74dd010c6e5b371467667"
+      }
     },
     {
       "job_id": "r04-E004-glm_flash",
@@ -11771,8 +11693,7 @@
             }
           }
         }
-      },
-      "request_sha256": "fad8e1c3a97a7b900f7dea710d72c45d6e3fa1e9fd1d1f985268120096a321ab"
+      }
     },
     {
       "job_id": "r04-E004-kimi_k3",
@@ -11891,8 +11812,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2681090a15235b3174a049234a1120469625a5343d5754536c68a239d6ab2518"
+      }
     },
     {
       "job_id": "r05-B001-glm_flash",
@@ -12042,8 +11962,7 @@
             }
           }
         }
-      },
-      "request_sha256": "bd6d85d675d94a79ffa55c076e0d494b6bf9765670c74dd010c6e5b371467667"
+      }
     },
     {
       "job_id": "r05-B001-kimi_k3",
@@ -12193,8 +12112,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7c8b3189dfaeb210b80c8ef082beb8b78577cc7dbf37e5f1f4fd51c8228a27fb"
+      }
     },
     {
       "job_id": "r05-B004-kimi_k3",
@@ -12326,8 +12244,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2213878de01d5dfb67b667f8c93479e0be658a5f7b60a0c5e982a2f6b4fb708e"
+      }
     },
     {
       "job_id": "r05-B004-glm_flash",
@@ -12459,8 +12376,7 @@
             }
           }
         }
-      },
-      "request_sha256": "985de426b50bf61a5778d4775d8ee765e5ac4a2b3bb2bea59bdf080a14c2e3df"
+      }
     },
     {
       "job_id": "r05-E009-glm_flash",
@@ -12579,8 +12495,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a721d090e4f1a5fe864e3f0f2ac247a3ae0023e85554cb5b625e0bf623af1f64"
+      }
     },
     {
       "job_id": "r05-E009-kimi_k3",
@@ -12699,8 +12614,7 @@
             }
           }
         }
-      },
-      "request_sha256": "afa243512118ec8f8a8bae709b7b0d5b14b0b7261fdb6055e2980f7045b04a50"
+      }
     },
     {
       "job_id": "r05-B002-kimi_k3",
@@ -12885,8 +12799,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5d36dbfa085f3246a204c7023fafedfdac787371a7517c9851bc83fc21d2f21c"
+      }
     },
     {
       "job_id": "r05-B002-glm_flash",
@@ -13071,8 +12984,7 @@
             }
           }
         }
-      },
-      "request_sha256": "f53be6d5bb12d3369856a240b70c05a6abbdd7099373aba93a71a4a8cdce70d0"
+      }
     },
     {
       "job_id": "r05-E005-glm_flash",
@@ -13198,8 +13110,7 @@
             }
           }
         }
-      },
-      "request_sha256": "931a259f95af516b14e3086769a1584f477c37b3460cf39506f63e25faf203f3"
+      }
     },
     {
       "job_id": "r05-E005-kimi_k3",
@@ -13325,8 +13236,7 @@
             }
           }
         }
-      },
-      "request_sha256": "d3d40f4705766853acd10075db6d925c9b6594e49d88ea8828f23c7cc57287ce"
+      }
     },
     {
       "job_id": "r05-E004-kimi_k3",
@@ -13445,8 +13355,7 @@
             }
           }
         }
-      },
-      "request_sha256": "2681090a15235b3174a049234a1120469625a5343d5754536c68a239d6ab2518"
+      }
     },
     {
       "job_id": "r05-E004-glm_flash",
@@ -13565,8 +13474,7 @@
             }
           }
         }
-      },
-      "request_sha256": "fad8e1c3a97a7b900f7dea710d72c45d6e3fa1e9fd1d1f985268120096a321ab"
+      }
     },
     {
       "job_id": "r05-E010-glm_flash",
@@ -13699,8 +13607,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7f4b3dc793af75895c8dba1cb2383cf662bcbee24c48cf27e7a87eb72c572aff"
+      }
     },
     {
       "job_id": "r05-E010-kimi_k3",
@@ -13833,8 +13740,7 @@
             }
           }
         }
-      },
-      "request_sha256": "94e61d989bf014c0c257bde00ce903433fdf927687f0092ffbb917822b21b43c"
+      }
     },
     {
       "job_id": "r05-B003-kimi_k3",
@@ -14064,8 +13970,7 @@
             }
           }
         }
-      },
-      "request_sha256": "a537fca7da9bddd5565b2952da6c5233cf8514330e06337d7bee7d9f259e8162"
+      }
     },
     {
       "job_id": "r05-B003-glm_flash",
@@ -14295,8 +14200,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5521587edc00e6b2041ecde33f03a9a81aad3d7fa768e4c20893b4c458b38340"
+      }
     },
     {
       "job_id": "r05-E006-glm_flash",
@@ -14424,8 +14328,7 @@
             }
           }
         }
-      },
-      "request_sha256": "c1c24ff24e26b8d02d11176853616e3e15843e8ecd0fb45837f57c3ed3346a76"
+      }
     },
     {
       "job_id": "r05-E006-kimi_k3",
@@ -14553,8 +14456,7 @@
             }
           }
         }
-      },
-      "request_sha256": "e8b582df514c82eb1da5cd437666e802b5a732a75212d64392415394710ebc3f"
+      }
     },
     {
       "job_id": "r05-E007-kimi_k3",
@@ -14708,8 +14610,7 @@
             }
           }
         }
-      },
-      "request_sha256": "7aea8fb694922348d01251a9cbfc0499951f0060337ebee065076d2ea498712c"
+      }
     },
     {
       "job_id": "r05-E007-glm_flash",
@@ -14863,8 +14764,7 @@
             }
           }
         }
-      },
-      "request_sha256": "5afe8ed203a7f3537e5b9e7cd981c0006630d24924f030091e802a3343f092b3"
+      }
     }
   ]
 }

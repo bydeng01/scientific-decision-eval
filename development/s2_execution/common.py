@@ -1,4 +1,3 @@
-import hashlib
 import importlib.util
 import json
 import os
@@ -32,14 +31,6 @@ def read(path):
 def encoded(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False,
                       separators=(',', ':')).encode()
-
-
-def digest(value):
-    return hashlib.sha256(encoded(value)).hexdigest()
-
-
-def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def write_new(path, value):

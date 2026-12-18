@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from . import run
-from .common import ROOT, loads, read, sha
+from .common import ROOT, loads, read
 from .dataset import bundle, load_inputs
 from .providers import INSTRUCTIONS, ResponseError, parse_response, request_body, usage_record
 
@@ -200,10 +200,11 @@ class ExtensionMixin:
             self.runner.prepare(out, mode='dry-run')
             first = self.runner.execute(out)
             self.assertEqual(first['new_attempts'], self.REQUESTS)
-            hashes = {p: sha(p) for p in (out / 'attempts').rglob('*.json')}
+            attempts = out / 'attempts'
+            original = {p: p.read_bytes() for p in attempts.rglob('*.json')}
             second = self.runner.execute(out)
             self.assertEqual(second['new_attempts'], 0)
-            self.assertEqual(hashes, {p: sha(p) for p in (out / 'attempts').rglob('*.json')})
+            self.assertEqual(original, {p: p.read_bytes() for p in attempts.rglob('*.json')})
             self.assertIsNone(read(Path(second['report']))['model_scores'])
             self.assertEqual(len(self.runner.validate_attempts(out)), self.REQUESTS)
 

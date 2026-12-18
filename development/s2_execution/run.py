@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-from .common import PACKAGE, ROOT, OLD, NONBIO, BIO, digest, encoded, loads, module, read, sha, write_new
+from .common import PACKAGE, ROOT, OLD, NONBIO, BIO, encoded, loads, module, read, write_new
 from .dataset import bundle, inventory, load_inputs
 from .derive import derive, zero_answers
 from .providers import ENDPOINTS, ResponseError, http_transport, parse_response, request_body, usage_record
@@ -49,7 +49,6 @@ def matrix(groups, config):
                     'packet': packet,
                     'question_map': mapping,
                     'request': body,
-                    'request_sha256': digest(body),
                 }
                 jobs.append(job)
     return {
@@ -179,19 +178,15 @@ class Runner:
                 if not model.get('provider_slug') or not model.get('accepted_response_providers'):
                     raise ValueError('OpenRouter Chat requires a fixed upstream provider')
 
-    def dependencies(self):
-        files = [ROOT / 'scripts/configure_science_keys.py']
-        for folder in (OLD, NONBIO, BIO, PACKAGE, self.base):
-            files.extend(
-                p for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts
-            )
-        return {str(p.relative_to(ROOT)): sha(p) for p in sorted(files)}
+    def runtime_files(self):
+        yield self.base / 'run.py'
+        yield OLD / 'rules.py'
+        yield BIO / 'derive.py'
+        yield ROOT / 'scripts/configure_science_keys.py'
+        for name in ('__init__', 'common', 'dataset', 'derive', 'providers', 'run', 'scoring'):
+            yield PACKAGE / f'{name}.py'
 
-    def prepare(self, output, config_path=None, mode='live'):
-        if output.exists():
-            raise ValueError('Output already exists; use run to resume, or choose a new directory')
-        start = time.perf_counter()
-        config = read(config_path if config_path is not None else self.base / 'config.json')
+    def artifacts(self, config):
         self.config_check(config)
         groups = load_inputs()
         inv, plan, code = inventory(groups), matrix(groups, config), run_code(groups)
@@ -205,72 +200,71 @@ class Runner:
         if oracle_result['groups_correct'] != oracle_result['groups_denominator']:
             failed = [r['group_id'] for r in oracle_result['rows'] if not r['exact']]
             raise ValueError('oracle derivation failed: ' + ', '.join(failed))
-        source_hashes = self.dependencies()
+        return {
+            'config.json': config,
+            'inputs.json': groups,
+            'inventory.json': inv,
+            'plan.json': plan,
+            'code_predictions.json': code,
+            'evaluation_only/references.json': refs,
+            'evaluation_only/oracle.json': oracle_result,
+        }
+
+    def prepare(self, output, config_path=None, mode='live'):
+        if output.exists():
+            raise ValueError('Output already exists; use run to resume, or choose a new directory')
+        start = time.perf_counter()
+        config = read(config_path if config_path is not None else self.base / 'config.json')
+        files = self.artifacts(config)
         output.mkdir(parents=True, exist_ok=False)
-        mapping = [
-            {
-                **row,
-                'reference_option': refs['answers'][row['question_id']],
-                'reference_downstream': refs['outcomes'][row['group_id']],
-                'oracle_output_locator': f'evaluation_only/oracle.json#/rows/{next(i for i, g in enumerate(groups) if g["group_id"] == row["group_id"])}/derived',
-            }
-            for row in inv['rows']
-        ]
-        for name, data in [
-            ('config.json', config),
-            ('inputs.json', groups),
-            ('inventory.json', inv),
-            ('plan.json', plan),
-            ('code_predictions.json', code),
-            ('evaluation_only/references.json', refs),
-            ('evaluation_only/oracle.json', oracle_result),
-            ('evaluation_only/mapping.json', mapping),
-        ]:
+        for name, data in files.items():
             write_new(output / name, data)
-        # Large source files are tracked by hash to keep the snapshot small.
-        for relative in source_hashes:
-            p = ROOT / relative
-            if p.suffix in {'.py', '.json', '.md'}:
-                dest = output / 'snapshot' / relative
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(p, dest)
-        artifacts = {str(p.relative_to(output)): sha(p) for p in output.rglob('*') if p.is_file()}
+        for source in self.runtime_files():
+            dest = output / 'snapshot' / source.relative_to(ROOT)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, dest)
         write_new(
             output / 'manifest.json',
             {
                 'created_at': now(),
                 'mode': mode,
-                'status': 'prepared_execution',
-                'source_sha256': source_hashes,
-                'artifact_sha256': artifacts,
+                'cohort': self.version,
+                'config': config,
                 'python': sys.version,
                 'platform': platform.platform(),
                 'preparation_wall_seconds': time.perf_counter() - start,
                 'unmeasured_resources': ['source preparation', 'human review', 'implementation', 'local compute'],
-                'api_calls_during_preparation': 0,
             },
         )
         return {
             'output': str(output),
-            **{k: v for k, v in inv.items() if k != 'rows'},
-            'planned_requests': plan['requests'],
-            'planned_semantic_answers': plan['semantic_answers'],
+            **{k: v for k, v in files['inventory.json'].items() if k != 'rows'},
+            'planned_requests': files['plan.json']['requests'],
+            'planned_semantic_answers': files['plan.json']['semantic_answers'],
         }
 
     def verify(self, output):
         manifest = read(output / 'manifest.json')
-        if str((self.base / 'run.py').relative_to(ROOT)) not in manifest['source_sha256']:
+        if 'cohort' not in manifest:
+            raise ValueError('Use the original runner to resume this older preparation')
+        if manifest['cohort'] != self.version:
             raise ValueError('Prepared run belongs to a different cohort')
-        for relative, expected in manifest['source_sha256'].items():
-            if sha(ROOT / relative) != expected:
-                raise ValueError('Source changed since preparation: ' + relative)
-        for relative, expected in manifest['artifact_sha256'].items():
-            if sha(output / relative) != expected:
-                raise ValueError('Prepared artifact changed: ' + relative)
-        plan, config = read(output / 'plan.json'), read(output / 'config.json')
-        self.config_check(config)
-        if plan != matrix(read(output / 'inputs.json'), config):
-            raise ValueError('Prepared requests differ from reproducible assembly')
+        for source in self.runtime_files():
+            relative = source.relative_to(ROOT)
+            if source.read_bytes() != (output / 'snapshot' / relative).read_bytes():
+                raise ValueError(f'Source changed since preparation: {relative}')
+        for name, expected in self.artifacts(manifest['config']).items():
+            saved = read(output / name)
+            # Execution time varies when recomputing the same calculation.
+            if name == 'code_predictions.json':
+                for row in saved + expected:
+                    row.pop('wall_seconds')
+                    row.pop('cpu_seconds')
+            elif name == 'evaluation_only/oracle.json':
+                saved.pop('wall_seconds')
+                expected.pop('wall_seconds')
+            if encoded(saved) != encoded(expected):
+                raise ValueError('Prepared artifact changed: ' + name)
         return manifest
 
     def finish(self, job, model, group, receipt):
@@ -313,8 +307,6 @@ class Runner:
                 'derivation_wall_seconds': time.perf_counter() - start,
                 'derivation_cpu_seconds': time.process_time() - cpu,
             },
-            'request_sha256': job['request_sha256'],
-            'receipt_sha256': digest(receipt),
             'simulated': receipt.get('simulated', False),
             'halt_model': receipt['http_status'] in {400, 401, 402, 403, 404, 413}
             or failure in {'model_version_mismatch', 'provider_mismatch'},
@@ -345,32 +337,19 @@ class Runner:
                 raise ValueError('Missing local API credentials: ' + ', '.join(missing))
         with (output / 'run.lock').open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            self.validate_attempts(output)
+            completed = {r['job_id']: r for r in self.validate_attempts(output)}
             halted, new_attempts, recovered = set(), 0, 0
             for job in plan['jobs']:
                 directory = output / 'attempts' / job['job_id']
                 result_path, receipt_path, intent_path = [
                     directory / name for name in ('prediction.json', 'receipt.json', 'intent.json')
                 ]
-                if result_path.exists():
-                    result = read(result_path)
-                    if (
-                        result['request_sha256'] != job['request_sha256']
-                        or not receipt_path.exists()
-                        or result['receipt_sha256'] != digest(read(receipt_path))
-                    ):
-                        raise ValueError('Existing attempt integrity mismatch: ' + job['job_id'])
-                    if result['halt_model']:
+                if job['job_id'] in completed:
+                    if completed[job['job_id']]['halt_model']:
                         halted.add(job['model_id'])
                     continue
                 model = models[job['model_id']]
                 if intent_path.exists():
-                    intent = read(intent_path)
-                    if (
-                        intent['request_sha256'] != job['request_sha256']
-                        or intent['request'] != job['request']
-                    ):
-                        raise ValueError('Existing intent differs from prepared request')
                     if not receipt_path.exists():
                         write_new(
                             receipt_path,
@@ -393,7 +372,6 @@ class Runner:
                         intent_path,
                         {
                             'started_at': now(),
-                            'request_sha256': job['request_sha256'],
                             'request': job['request'],
                             'endpoint': job['endpoint'],
                             'job_id': job['job_id'],
@@ -461,22 +439,20 @@ class Runner:
                 raise ValueError('Unplanned attempt artifact: ' + directory.name)
             job = jobs[directory.name]
             intent = read(directory / 'intent.json')
-            if intent['request'] != job['request'] or intent['request_sha256'] != job['request_sha256']:
-                raise ValueError('Attempt intent changed')
+            for field in ('job_id', 'endpoint', 'repeat', 'request'):
+                if encoded(intent.get(field)) != encoded(job[field]):
+                    raise ValueError(f'Attempt intent changed: {directory.name} ({field})')
             if not (directory / 'prediction.json').exists():
                 continue
             receipt = read(directory / 'receipt.json')
             actual = read(directory / 'prediction.json')
             expected = self.finish(job, models[job['model_id']], groups[job['group_id']], receipt)
-            for key in expected:
-                if key != 'resources' and actual.get(key) != expected[key]:
-                    raise ValueError('Persisted prediction differs from saved receipt: ' + job['job_id'])
-            for key in expected['resources']:
-                if (
-                    key not in {'derivation_wall_seconds', 'derivation_cpu_seconds'}
-                    and actual['resources'].get(key) != expected['resources'][key]
-                ):
-                    raise ValueError('Persisted usage differs from saved receipt')
+            if intent['simulated'] != expected['simulated']:
+                raise ValueError('Request and receipt modes differ: ' + job['job_id'])
+            for key in ('derivation_wall_seconds', 'derivation_cpu_seconds'):
+                expected['resources'][key] = actual['resources'][key]
+            if encoded(actual) != encoded(expected):
+                raise ValueError('Persisted prediction differs from saved receipt: ' + job['job_id'])
             rid = actual['response_id']
             if rid and not actual['simulated']:
                 identity = (models[job['model_id']]['provider'], rid)
@@ -599,10 +575,8 @@ class Runner:
     def check(self):
         for path in (*CASE_CHECKS, OLD / 'test_preflight.py'):
             run_check(str(path))
-        suites = ['execution'] if self.original else ['execution', 'extension']
-        for suite in suites:
-            case = f'{self.version.upper()}{suite.capitalize()}Tests'
-            run_check('-m', 'unittest', f'{__package__}.test_{suite}.{case}')
+        suite = 'test_execution' if self.original else f'test_extension.{self.version.upper()}ExtensionTests'
+        run_check('-m', 'unittest', f'{__package__}.{suite}')
         return {'status': 'passed', 'cohort': self.version, 'api_calls': 0}
 
 

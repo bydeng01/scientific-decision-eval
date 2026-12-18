@@ -17,11 +17,17 @@ def render_cases():
     cases = read("inputs.json")["problems"]
     evaluation = read("evaluation.json")
     sources = {s["source_id"]: s for s in read("sources.json")["source_records"]}
+    first = cases[0]["questions"][0]
+    common = {key: first["options"][key] for key in ("other", "not_stated", "conflicting")}
     lines = [
         "# Biological cases",
-        "The evidence adapts passages from the cited studies. The claims were written for this benchmark.",
+        "The cases use evidence adapted from the [cited studies](sources.json) and claims written for this benchmark.",
         f"The author reviewed all eight Choices and reference answers on {evaluation['review']['reviewed_on']}.",
         "\n".join(f"- [{p['problem_id']} — {p['title']}](#{p['problem_id'].lower()})" for p in cases),
+        "Each question asks for one answer. Code computes the counts and claim labels. "
+        "The [full instructions](inputs.json) give priority to `conflicting` when the evidence contradicts itself. "
+        "All eight questions include these options.",
+        "\n".join(f"- `{key}` — {text}" for key, text in common.items()),
     ]
     for case, reference in zip(cases, evaluation["problems"], strict=True):
         pid = case["problem_id"]
@@ -39,20 +45,20 @@ def render_cases():
             lines.extend([f"**{passage['location']}**", passage["text"]])
         lines.extend(["### Claim", case["scientific_claim"], "### Records", block(case["records"]), "### Choices"])
         for question in case["questions"]:
-            options = "\n".join(f"- `{key}` — {text}" for key, text in question["options"].items())
-            lines.extend([f"#### {question['question_id']}", question["instruction"], options])
+            prompt = question["instruction"].partition(" Select exactly one option")[0]
+            options = "\n".join(f"- `{key}` — {text}" for key, text in question["options"].items()
+                                if common.get(key) != text)
+            lines.extend([f"#### {question['question_id']}", prompt, options])
         lines.append("### Reference answers")
         for answer in reference["questions"]:
             lines.extend([
                 f"**{answer['question_id']}** — `{answer['reference_option']}`",
-                answer["rationale"], answer["downstream_role"],
+                f"{answer['rationale']} {answer['downstream_role']}",
             ])
         lines.extend([
             "### Expected output", reference["deterministic_work"], block(reference["expected_code_output"]),
             "### Limits", reference["inference_boundary"],
         ])
-        for sid in case["source_ids"]:
-            lines.append("\n".join("- " + text for text in sources[sid]["limitations"]))
     return "\n\n".join(lines) + "\n"
 
 
