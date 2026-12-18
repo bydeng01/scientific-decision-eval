@@ -1,6 +1,5 @@
 {
   "started_at": "2026-09-21T07:13:10.263692+00:00",
-  "request_sha256": "0be13aa5e013b00ba7ed673126cbd6d4c8a7ed185aa9d8c5bc81600e3ee6d42d",
   "request": {
     "model": "deepseek/deepseek-v4-pro-0813",
     "messages": [

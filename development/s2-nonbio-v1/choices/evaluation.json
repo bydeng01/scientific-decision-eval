@@ -133,7 +133,6 @@
   "review": {
     "reviewer": "author",
     "scope": "The author reviewed the set of 15 Choice definitions and reference mappings as a whole.",
-    "human_question_confirmation": false,
     "reviewed_on": "2026-09-24"
   }
 }

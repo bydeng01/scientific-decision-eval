@@ -1,6 +1,5 @@
 {
   "started_at": "2026-09-21T08:15:24.045600+00:00",
-  "request_sha256": "2213878de01d5dfb67b667f8c93479e0be658a5f7b60a0c5e982a2f6b4fb708e",
   "request": {
     "model": "moonshotai/kimi-k3",
     "messages": [

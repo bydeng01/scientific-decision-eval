@@ -66,8 +66,6 @@
     "derivation_wall_seconds": 6.620900239795446e-05,
     "derivation_cpu_seconds": 6.499999999998174e-05
   },
-  "request_sha256": "3c13c82c742a43765a18b9edf4ab6992091dbb2b5bec0580f15f408176da0ab4",
-  "receipt_sha256": "a275cdc4cee69efbaeea2d5dc6f653da6a4056eb97809b1977472a59b1699de0",
   "simulated": false,
   "halt_model": false
 }

@@ -1,6 +1,5 @@
 {
   "started_at": "2026-09-21T07:42:35.783517+00:00",
-  "request_sha256": "69b3dbcfcd64419e904b390c8d01918f97964561d49558a02614ef7a23a57b7d",
   "request": {
     "model": "qwen/qwen3.8-flash",
     "messages": [

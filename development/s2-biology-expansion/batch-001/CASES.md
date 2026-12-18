@@ -1,6 +1,6 @@
 # Biological cases
 
-The evidence adapts passages from the cited studies. The claims were written for this benchmark.
+The cases use evidence adapted from the [cited studies](sources.json) and claims written for this benchmark.
 
 The author reviewed all eight Choices and reference answers on 2026-09-21.
 
@@ -8,6 +8,12 @@ The author reviewed all eight Choices and reference answers on 2026-09-21.
 - [B002 — Culture growth histories and resistance-mutation origins](#b002)
 - [B003 — Repeated RNA pools and the biological information retained by a library](#b003)
 - [B004 — Mosaic founders and validation of newly induced germline alleles](#b004)
+
+Each question asks for one answer. Code computes the counts and claim labels. The [full instructions](inputs.json) give priority to `conflicting` when the evidence contradicts itself. All eight questions include these options.
+
+- `other` — The evidence establishes a substantive answer outside the listed alternatives.
+- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
+- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 <a id="b001"></a>
 
@@ -68,45 +74,35 @@ The 162 F3 Dioxin-lineage pups are 162 newly injected TCDD treatment units, and 
 
 #### B001-Q01
 
-To which animals was the original experimental injection regimen administered? Select exactly one option using the supplied evidence and stated scope. Do not count records, perform arithmetic, or assign the final claim label; code does that. Choose conflicting before any other option if unresolved statements are incompatible about this judgment in this scope. Choose other only for an established substantive answer outside the listed alternatives. Choose not_stated when missing, partial, or ambiguous evidence prevents the requested judgment without a conflict. Partial evidence is sufficient for a substantive option only when it establishes that option as worded; do not infer missing details.
+To which animals was the original experimental injection regimen administered?
 
 - `f0_pregnant_dams` — The pregnant F0 females received the regimen; descendants were not separately injected with that experimental regimen.
 - `each_generation` — Animals in every generation from F0 through F3 separately received the regimen.
 - `f3_animals` — The F3 animals received the regimen; the F0 females did not.
 - `isolated_germ_cells` — Isolated germ cells received the regimen outside the animals; pregnant females were not injected.
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 #### B001-Q02
 
-Which biological compartments does the source place within the original F0 gestational direct-exposure window? Select exactly one option using the supplied evidence and stated scope. Do not count records, perform arithmetic, or assign the final claim label; code does that. Choose conflicting before any other option if unresolved statements are incompatible about this judgment in this scope. Choose other only for an established substantive answer outside the listed alternatives. Choose not_stated when missing, partial, or ambiguous evidence prevents the requested judgment without a conflict. Partial evidence is sufficient for a substantive option only when it establishes that option as worded; do not infer missing details.
+Which biological compartments does the source place within the original F0 gestational direct-exposure window?
 
 - `maternal_soma_only` — Only the F0 mother is within that window; neither the F1 embryo nor its developing germ cells is included.
 - `mother_and_fetal_soma_only` — The F0 mother and F1 embryo are included, but the germ cells that will generate F2 are excluded.
 - `mother_embryo_and_fetal_germline` — The F0 mother, F1 embryo, and germ cells within that embryo that will generate F2 are included.
 - `all_descendants` — Every later descendant generation remains directly exposed to the original administered compound merely by belonging to the lineage.
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 ### Reference answers
 
 **B001-Q01** — `f0_pregnant_dams`
 
-The treatment and breeding descriptions restrict experimental injections to F0 pregnant females. Descendant census entries do not record new administration.
-
-Select administration recipients before code separates F3 census size from F3 injection count.
+Only pregnant F0 females received injections. None of the pups in the F3 census received that treatment.
 
 **B001-Q02** — `mother_embryo_and_fetal_germline`
 
-The Results explicitly include the F1 embryo and its F2-producing germ cells in the original exposure window. No repeat injection is required for that developmental exposure.
-
-Map the biological compartments to generation indices; code finds the first later generation outside the original window.
+The original exposure included the F1 embryo and the germ cells that give rise to F2. F3 is the first generation beyond that window.
 
 ### Expected output
 
-Filter the Dioxin census and F3 rows; add female and male counts. Use the administration relation to derive the number of newly injected F3 animals. Encode the included developmental compartments as F0/F1/F2 and find the first later generation outside that window. Compare each clause separately.
+The F3 Dioxin row lists 84 female and 78 male pups, for a total of 162 pups in 14 weaned litters.
 
 ```json
 {
@@ -132,10 +128,7 @@ Filter the Dioxin census and F3 rows; add female and male counts. Use the admini
 
 ### Limits
 
-F3 falls outside the exposure window defined by the protocol. That classification alone cannot establish chemical absence, inheritance or a toxicological mechanism. Litter totals do not identify the distinct F0 ancestors of the selected animals.
-
-- No individual pedigree was reconstructed. Four F1 weaned litters are not treated as a complete register of all injected F0 dams.
-- The source's mechanistic and toxicological claims are not benchmark reference conclusions. The generational classification concerns the original exposure window, not measured chemical absence.
+The litter counts cannot establish how many F0 mothers contributed to the F3 generation. The exposure window alone cannot establish inheritance or rule out residual exposure.
 
 <a id="b002"></a>
 
@@ -231,45 +224,35 @@ The ten experiment-11a plates replicate ten independently grown cultures, and ea
 
 #### B002-Q01
 
-How do the pre-selection growth histories differ between the selected experiment-11a and experiment-11 series? Select exactly one option using the supplied evidence and stated scope. Do not count records, perform arithmetic, or assign the final claim label; code does that. Choose conflicting before any other option if unresolved statements are incompatible about this judgment in this scope. Choose other only for an established substantive answer outside the listed alternatives. Choose not_stated when missing, partial, or ambiguous evidence prevents the requested judgment without a conflict. Partial evidence is sufficient for a substantive option only when it establishes that option as worded; do not infer missing details.
+How do the pre-selection growth histories differ between the selected experiment-11a and experiment-11 series?
 
 - `shared_then_separate` — The 11a samples share one grown culture; the 11 samples come from cultures grown separately before selection.
 - `separate_then_shared` — The 11a samples come from separately grown cultures; the 11 samples share one grown culture.
 - `both_separate` — Every selected record in both series comes from a separate pre-selection culture.
 - `both_shared` — Within each series, every selected record samples one common pre-selection culture.
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 #### B002-Q02
 
-Under the source's mutation-and-growth interpretation, what relation can connect distinct resistant cells present at plating? Select exactly one option using the supplied evidence and stated scope. Do not count records, perform arithmetic, or assign the final claim label; code does that. Choose conflicting before any other option if unresolved statements are incompatible about this judgment in this scope. Choose other only for an established substantive answer outside the listed alternatives. Choose not_stated when missing, partial, or ambiguous evidence prevents the requested judgment without a conflict. Partial evidence is sufficient for a substantive option only when it establishes that option as worded; do not infer missing details.
+Under the source's mutation-and-growth interpretation, what relation can connect distinct resistant cells present at plating?
 
 - `one_origin_per_cell` — Each resistant cell necessarily represents a different mutation origin.
 - `clonal_descendants` — Several resistant cells can descend from one earlier resistance mutation; cell or colony abundance does not identify the number of origins.
 - `selection_creates_each_origin` — Each resistant cell acquires a new resistance mutation only when virus is added, independently of pre-selection ancestry.
 - `repeated_image` — The reported colonies are repeated images of one physical colony, with no distinct resistant cells.
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 ### Reference answers
 
 **B002-Q01** — `shared_then_separate`
 
-Table 1 tests sampling from one culture; Table 2 compares separate pre-selection cultures. The selected column headers retain that distinction.
-
-Select the growth-history grouping; code counts the rows and groups each series.
+The ten samples in series 11a came from one culture. Each sample in series 11 came from a separate culture. The two series therefore represent one and ten growth histories, respectively.
 
 **B002-Q02** — `clonal_descendants`
 
-The source distinguishes a mutation from its proliferating descendants. Colony abundance can therefore exceed the number of origins, without revealing the exact origin count.
-
-Prevent colony totals from being used as an exact independent-mutation count.
+In the authors' interpretation, several resistant cells can descend from the same mutation. The tables do not identify how many mutations gave rise to the colonies.
 
 ### Expected output
 
-Count selected table rows, sum colony records, group growth histories using Q01, and use Q02 to block a one-colony/one-origin identity. Do not invent colony-to-mutation links or estimate mutation rates.
+Summing the ten rows in each series gives 514 colonies for 11a and 624 for 11.
 
 ```json
 {
@@ -303,10 +286,7 @@ Count selected table rows, sum colony records, group growth histories using Q01,
 
 ### Limits
 
-Separate growth histories do not identify individual mutation origins or establish statistical independence of all errors. The source supplies the mutation interpretation. The colony totals alone cannot establish it.
-
-- OCR reading order is unreliable for the tables; the numeric transcription uses the rendered scan.
-- No exact mutation-origin allocation, mutation-rate estimate, or new significance test is produced.
+Separate growth histories do not guarantee independent measurement errors. The counts come from the scanned tables because the reading order in the extracted text is unreliable.
 
 <a id="b003"></a>
 
@@ -447,45 +427,35 @@ The four selected eight-animal pools contribute 32 distinct mice and 32 separate
 
 #### B003-Q01
 
-At what stage are the animals' contributions combined in the selected pooled arm? Select exactly one option using the supplied evidence and stated scope. Do not count records, perform arithmetic, or assign the final claim label; code does that. Choose conflicting before any other option if unresolved statements are incompatible about this judgment in this scope. Choose other only for an established substantive answer outside the listed alternatives. Choose not_stated when missing, partial, or ambiguous evidence prevents the requested judgment without a conflict. Partial evidence is sufficient for a substantive option only when it establishes that option as worded; do not infer missing details.
+At what stage are the animals' contributions combined in the selected pooled arm?
 
 - `rna_before_library` — RNA from different animals is physically combined before cDNA synthesis and library preparation.
 - `indexed_libraries_only` — Each animal first receives its own separate library, and only those identifiable libraries are combined for sequencing.
 - `numerical_average_only` — Animals are assayed separately throughout; only their final expression estimates are averaged in software.
 - `tissue_before_extraction` — Intact tissues from different animals are combined before a single shared RNA extraction.
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 #### B003-Q02
 
-What biological attribution is established for a gene-expression profile from one selected pooled library in the reported analysis? Select exactly one option using the supplied evidence and stated scope. Do not count records, perform arithmetic, or assign the final claim label; code does that. Choose conflicting before any other option if unresolved statements are incompatible about this judgment in this scope. Choose other only for an established substantive answer outside the listed alternatives. Choose not_stated when missing, partial, or ambiguous evidence prevents the requested judgment without a conflict. Partial evidence is sufficient for a substantive option only when it establishes that option as worded; do not infer missing details.
+What biological attribution is established for a gene-expression profile from one selected pooled library in the reported analysis?
 
 - `pool_aggregate` — The profile describes the combined contributors to that pool; it is not a separately observed profile for each contributor.
 - `all_individuals_resolved` — The analysis assigns a separate complete expression profile to every contributing animal within that pooled library.
 - `some_individuals_resolved` — The analysis assigns separate complete profiles to some contributors, while retaining an unresolved aggregate for the rest.
 - `new_single_animal` — The library measures one new animal that is distinct from all animals used to make the pool.
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 ### Reference answers
 
 **B003-Q01** — `rna_before_library`
 
-The methods place equal-RNA pooling before cDNA and library preparation. This differs from multiplexing separately indexed animal libraries.
-
-Classify whether pooling precedes individual observation; code evaluates the claimed post-assay-only averaging, filters the selected pools, and deduplicates contributors.
+The study combined equal amounts of RNA before preparing the libraries. The animals' contributions were already pooled when expression was measured.
 
 **B003-Q02** — `pool_aggregate`
 
-The reported bulk profile belongs to the combined RNA preparation. Individual libraries are a separate arm and cannot be credited as profiles produced by the selected pooled libraries.
-
-Keep pool-level profiles separate from source-animal counts and individually observed outcomes.
+Each bulk expression profile describes one pooled library. None of these four libraries provides a separate profile for an individual mouse.
 
 ### Expected output
 
-Filter pool_size=8, deduplicate contributor IDs within genotype and across selected pools, and count libraries. Use Q02 to record the profile level. Never expand one pooled expression vector into per-mouse observations.
+The four eight-animal pools contain 32 contributor entries. Each genotype uses the same eight mice twice, giving 16 distinct contributors across both genotypes.
 
 ```json
 {
@@ -515,10 +485,7 @@ Filter pool_size=8, deduplicate contributor IDs within genotype and across selec
 
 ### Limits
 
-Reusing contributors across preparations leaves the number of distinct animals unchanged. The study also sequenced individual libraries in a separate arm. The counts here apply only to the selected pooled libraries and do not estimate an effective sample size.
-
-- The study also provides individual libraries. Their existence is retained in the evidence; the benchmark claim is explicitly restricted to the pooled arm.
-- No differential-expression analysis is rerun, and no general claim about pooling accuracy or scalar effective sample size is made.
+The 16 mice contributed to four pooled libraries. The study measured individual profiles in a separate arm, which falls outside this comparison.
 
 <a id="b004"></a>
 
@@ -561,45 +528,35 @@ Every albino hybrid founder is a uniform defined Tyr genotype, and the reported 
 
 #### B004-Q01
 
-What does the reported tail-DNA evidence establish about genotype uniformity in albino hybrid founder #30? Select exactly one option using the supplied evidence and stated scope. Do not count records, perform arithmetic, or assign the final claim label; code does that. Choose conflicting before any other option if unresolved statements are incompatible about this judgment in this scope. Choose other only for an established substantive answer outside the listed alternatives. Choose not_stated when missing, partial, or ambiguous evidence prevents the requested judgment without a conflict. Partial evidence is sufficient for a substantive option only when it establishes that option as worded; do not infer missing details.
+What does the reported tail-DNA evidence establish about genotype uniformity in albino hybrid founder #30?
 
 - `uniform_one_allele_pair` — All sampled cells can be represented by one common pair of Tyr alleles; albinism establishes a uniform mutant genotype.
 - `within_founder_mosaicism` — Different mutant alleles occur within the same founder, so complete albinism does not establish one uniform mutant genotype.
 - `one_founder_per_allele` — Each reported allele comes from a different injected animal; the animal identifier combines those founders.
 - `no_edit_detected` — The tail-DNA evidence establishes only the unmodified reference sequence.
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 #### B004-Q02
 
-Why would albino offspring from an albino-mate cross not, by phenotype alone, identify transmission of a newly induced allele in the hybrid pigmentation mosaics? Select exactly one option using the supplied evidence and stated scope. Do not count records, perform arithmetic, or assign the final claim label; code does that. Choose conflicting before any other option if unresolved statements are incompatible about this judgment in this scope. Choose other only for an established substantive answer outside the listed alternatives. Choose not_stated when missing, partial, or ambiguous evidence prevents the requested judgment without a conflict. Partial evidence is sufficient for a substantive option only when it establishes that option as worded; do not infer missing details.
+Why would albino offspring from an albino-mate cross not, by phenotype alone, identify transmission of a newly induced allele in the hybrid pigmentation mosaics?
 
 - `preexisting_albino_allele` — The hybrid founders already carry an inherited albino allele, so the same offspring phenotype need not identify a newly induced allele.
 - `unique_new_allele_marker` — Albinism uniquely marks the newly induced allele because the hybrid parents carry no prior albino allele.
 - `no_germline_possible` — The hybrid founders are established to lack germ cells, making transmission biologically impossible.
 - `all_hybrid_alleles_verified` — Allele-specific progeny sequencing already establishes transmission of every newly induced hybrid-founder allele.
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 ### Reference answers
 
 **B004-Q01** — `within_founder_mosaicism`
 
-Multiple mutant alleles were reported within albino founder #30. A shared visible phenotype does not make those cells one uniform allelic treatment.
-
-Reject phenotype-based homogeneous-genotype replication and keep founder counts separate from allele entries.
+The authors identified multiple mutant alleles in albino founder #30. This observation rules out the claim that every albino founder had a uniform genotype.
 
 **B004-Q02** — `preexisting_albino_allele`
 
-The Discussion explicitly gives the inherited FVB/NJ allele as the reason these hybrid mosaics were not tested with albino mates. The positive C57BL/6N crosses do not validate the hybrids.
-
-Evaluate whether offspring phenotype identifies a newly induced allele. Code keeps the unsupported exact number of validated lines unknown.
+The hybrid mosaics already carried the FVB/NJ albino allele. Offspring phenotype alone could not distinguish that allele from a newly induced one.
 
 ### Expected output
 
-Compare the source-reported founder total with the claimed 57; retain the separately reported allele total. Use Q01 for genotype uniformity and Q02 for the need for discriminating germline evidence. Do not deduplicate alleles into founder IDs or infer an exact number of validated lines.
+The study reports 57 mutant alleles across 23 sequenced hybrid founders. It gives no count of validated new germline lines for this group.
 
 ```json
 {
@@ -625,9 +582,4 @@ Compare the source-reported founder total with the claimed 57; retain the separa
 
 ### Limits
 
-The read threshold determines which alleles the source reports. It cannot establish germline transmission or the number of mosaic cells. The number of validated germline lines remains unknown. The founder #30 observation and the untested hybrid mosaics refer to different groups.
-
-- The archived NCBI BioC XML is author-manuscript text. Publisher Figure 3C was retrieved separately and visually inspected; the full publisher text/PDF remains unavailable for version comparison.
-- The author-manuscript Results paragraph beginning A variety of mutations within exon 4 reports five mutant alleles in mouse #30 and also discusses allele 6. Publisher Figure 3C lists six #30 entries: alleles 1-5 under deletions and allele 6 under insertions. The exact count remains unresolved; both accounts support within-founder mosaicism. The figure column n counts sequenced clones per allele.
-- The Results and Discussion contain inconsistent insertion/deletion or allele-effect wording for C57BL/6N mouse #14; that sequence-level interpretation is excluded.
-- The 5% reporting threshold does not enumerate every allele or cell. No F1 sequence dataset was reanalysed.
+The text and Figure 3C leave the exact allele count for founder #30 unresolved. Both show multiple alleles. Crosses involving C57BL/6N mosaics cannot establish transmission in the untested hybrids.

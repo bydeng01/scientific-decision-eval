@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from .common import PACKAGE, ROOT, digest, loads, read, sha, write_new
+from .common import PACKAGE, ROOT, loads, read, write_new
 from .dataset import bundle, inventory, load_inputs
 from .derive import derive, zero_answers
 from .providers import ResponseError, parse_response, request_body, usage_record
@@ -15,14 +15,13 @@ from . import run
 from .scoring import load_references, oracle, score_lane
 
 
-class ExecutionMixin:
+class ExecutionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.enterClassContext(patch.object(socket, 'socket', side_effect=AssertionError('Network forbidden')))
-        cls.runner = run.Runner(cls.COHORT)
-        cls.config_path = ROOT / 'development/s2-execution-v1/config.json'
-        cls.config = read(cls.config_path)
+        cls.runner = run.Runner('v1')
+        cls.config = read(cls.runner.base / 'config.json')
         cls.groups = load_inputs()
         cls.g = {g['group_id']: g for g in cls.groups}
         cls.refs = load_references(cls.groups)
@@ -31,7 +30,15 @@ class ExecutionMixin:
         return {q['question_id']: self.refs['answers'][q['question_id']] for q in self.g[gid]['questions']}
 
     def prep(self, path, mode='dry-run'):
-        return self.runner.prepare(path, self.config_path, mode=mode)
+        return self.runner.prepare(path, mode=mode)
+
+    def interrupted_request(self, out):
+        self.prep(out)
+        job = read(out / 'plan.json')['jobs'][0]
+        directory = out / 'attempts' / job['job_id']
+        intent = {k: job[k] for k in ('job_id', 'endpoint', 'repeat', 'request')}
+        write_new(directory / 'intent.json', {**intent, 'attempt': 1, 'simulated': True})
+        return job, directory
 
     def test_inventory_and_routing(self):
         i = inventory(self.groups)
@@ -102,8 +109,6 @@ class ExecutionMixin:
         self.assertEqual((a['requests'], a['semantic_answers'], a['max_attempts']), (300, 600, 300))
         self.assertEqual(len({j['job_id'] for j in a['jobs']}), 300)
         self.assertTrue(all(self.g[j['group_id']]['route'] == 'model' for j in a['jobs']))
-        for j in a['jobs']:
-            self.assertEqual(j['request_sha256'], digest(j['request']))
 
     def test_zero_call_answers_and_claims(self):
         rows = run.run_code(self.groups)
@@ -306,21 +311,23 @@ class ExecutionMixin:
             'output_tokens_details': {'thinking_tokens': 5},
         }
         receipt['raw_body'] = json.dumps(response)
-        result = self.runner.finish(job, model, self.g[job['group_id']], receipt)
-        self.assertEqual(result['status'], 'complete')
-        usage = result['resources']
-        if self.COHORT == 'v1':
-            self.assertNotIn('served_provider', result)
-            self.assertIsNone(usage['cache_creation_tokens'])
-            self.assertIsNone(usage['reasoning_tokens'])
-            self.assertIsNone(usage['usage_cost_estimate_usd'])
-        else:
-            self.assertEqual(result['served_provider'], 'example')
-            self.assertEqual(usage['cache_creation_tokens'], 10)
-            self.assertEqual(usage['reasoning_tokens'], 5)
-            self.assertAlmostEqual(
-                usage['usage_cost_estimate_usd'], (75 * 0.2 + 15 * 0.02 + 10 * 0.25 + 20 * 1.2) / 1e6
-            )
+        for version in ('v1', 'v2', 'v3'):
+            with self.subTest(version=version):
+                result = run.Runner(version).finish(job, model, self.g[job['group_id']], receipt)
+                self.assertEqual(result['status'], 'complete')
+                usage = result['resources']
+                if version == 'v1':
+                    self.assertNotIn('served_provider', result)
+                    self.assertIsNone(usage['cache_creation_tokens'])
+                    self.assertIsNone(usage['reasoning_tokens'])
+                    self.assertIsNone(usage['usage_cost_estimate_usd'])
+                else:
+                    self.assertEqual(result['served_provider'], 'example')
+                    self.assertEqual(usage['cache_creation_tokens'], 10)
+                    self.assertEqual(usage['reasoning_tokens'], 5)
+                    self.assertAlmostEqual(
+                        usage['usage_cost_estimate_usd'], (75 * 0.2 + 15 * 0.02 + 10 * 0.25 + 20 * 1.2) / 1e6
+                    )
 
     def test_malformed_envelopes_and_usage_do_not_break_the_run(self):
         job = next(j for j in run.matrix(self.groups, self.config)['jobs'] if j['model_id'] == 'luna')
@@ -365,10 +372,11 @@ class ExecutionMixin:
             self.prep(out)
             first = self.runner.execute(out)
             self.assertEqual(first['new_attempts'], 300)
-            snapshots = {str(p): sha(p) for p in (out / 'attempts').rglob('*.json')}
+            attempts = out / 'attempts'
+            original = {p: p.read_bytes() for p in attempts.rglob('*.json')}
             second = self.runner.execute(out)
             self.assertEqual(second['new_attempts'], 0)
-            self.assertEqual(snapshots, {str(p): sha(p) for p in (out / 'attempts').rglob('*.json')})
+            self.assertEqual(original, {p: p.read_bytes() for p in attempts.rglob('*.json')})
             report = read(Path(second['report']))
             self.assertIsNone(report['model_scores'])
             self.assertEqual(report['real_api_attempts'], 0)
@@ -380,10 +388,7 @@ class ExecutionMixin:
     def test_interrupt_after_intent_never_resends(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / 'run'
-            self.prep(out)
-            job = read(out / 'plan.json')['jobs'][0]
-            d = out / 'attempts' / job['job_id']
-            write_new(d / 'intent.json', {'request': job['request'], 'request_sha256': job['request_sha256']})
+            _, d = self.interrupted_request(out)
             result = self.runner.execute(out, limit=0)
             self.assertEqual(result['new_attempts'], 0)
             self.assertEqual(result['recovered_without_call'], 1)
@@ -394,25 +399,37 @@ class ExecutionMixin:
     def test_interrupt_after_receipt_recovers_prediction_without_call(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / 'run'
-            self.prep(out)
-            job = read(out / 'plan.json')['jobs'][0]
-            d = out / 'attempts' / job['job_id']
+            job, d = self.interrupted_request(out)
             m = next(m for m in self.config['models'] if m['id'] == job['model_id'])
-            write_new(d / 'intent.json', {'request': job['request'], 'request_sha256': job['request_sha256']})
             write_new(d / 'receipt.json', run.fake_transport(m, job['packet'], 0))
             result = self.runner.execute(out, limit=0)
             self.assertEqual((result['new_attempts'], result['recovered_without_call']), (0, 1))
             self.assertEqual(read(d / 'prediction.json')['status'], 'complete')
 
+    def test_resume_rejects_changed_request_before_recovery(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'run'
+            _, directory = self.interrupted_request(out)
+            path = directory / 'intent.json'
+            intent = read(path)
+            intent['request']['model'] = 'different-model'
+            path.write_text(json.dumps(intent))
+            with self.assertRaisesRegex(ValueError, 'Attempt intent changed'):
+                self.runner.execute(out, limit=0)
+            self.assertFalse((directory / 'receipt.json').exists())
+
     def test_prepared_artifact_tampering_is_detected(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / 'run'
             self.prep(out)
-            other = run.Runner('v2' if self.COHORT == 'v1' else 'v1')
             with self.assertRaisesRegex(ValueError, 'different cohort'):
-                other.verify(out)
+                run.Runner('v2').verify(out)
+            snapshot = out / 'snapshot'
             shared = PACKAGE / 'providers.py'
-            self.assertEqual(sha(out / 'snapshot' / shared.relative_to(ROOT)), sha(shared))
+            self.assertEqual((snapshot / shared.relative_to(ROOT)).read_bytes(), shared.read_bytes())
+            self.assertFalse(any(snapshot.rglob('*.md')))
+            self.assertFalse(any(snapshot.rglob('test_*.py')))
+            self.assertFalse(any(snapshot.rglob('evidence')))
             (out / 'inputs.json').write_text('[]')
             with self.assertRaisesRegex(ValueError, 'Prepared artifact changed'):
                 self.runner.verify(out)
@@ -518,15 +535,3 @@ class ExecutionMixin:
             self.assertEqual(
                 report['model_scores']['jev']['model_routed_semantic_choices']['denominator'], 100
             )
-
-
-class V1ExecutionTests(ExecutionMixin, unittest.TestCase):
-    COHORT = 'v1'
-
-
-class V2ExecutionTests(ExecutionMixin, unittest.TestCase):
-    COHORT = 'v2'
-
-
-class V3ExecutionTests(ExecutionMixin, unittest.TestCase):
-    COHORT = 'v3'

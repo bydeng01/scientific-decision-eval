@@ -9,18 +9,18 @@
         {
           "question_id": "B001-Q01",
           "reference_option": "f0_pregnant_dams",
-          "rationale": "The treatment and breeding descriptions restrict experimental injections to F0 pregnant females. Descendant census entries do not record new administration.",
-          "downstream_role": "Select administration recipients before code separates F3 census size from F3 injection count."
+          "rationale": "Only pregnant F0 females received injections.",
+          "downstream_role": "None of the pups in the F3 census received that treatment."
         },
         {
           "question_id": "B001-Q02",
           "reference_option": "mother_embryo_and_fetal_germline",
-          "rationale": "The Results explicitly include the F1 embryo and its F2-producing germ cells in the original exposure window. No repeat injection is required for that developmental exposure.",
-          "downstream_role": "Map the biological compartments to generation indices; code finds the first later generation outside the original window."
+          "rationale": "The original exposure included the F1 embryo and the germ cells that give rise to F2.",
+          "downstream_role": "F3 is the first generation beyond that window."
         }
       ],
-      "deterministic_work": "Filter the Dioxin census and F3 rows; add female and male counts. Use the administration relation to derive the number of newly injected F3 animals. Encode the included developmental compartments as F0/F1/F2 and find the first later generation outside that window. Compare each clause separately.",
-      "inference_boundary": "F3 falls outside the exposure window defined by the protocol. That classification alone cannot establish chemical absence, inheritance or a toxicological mechanism. Litter totals do not identify the distinct F0 ancestors of the selected animals.",
+      "deterministic_work": "The F3 Dioxin row lists 84 female and 78 male pups, for a total of 162 pups in 14 weaned litters.",
+      "inference_boundary": "The litter counts cannot establish how many F0 mothers contributed to the F3 generation. The exposure window alone cannot establish inheritance or rule out residual exposure.",
       "expected_code_output": {
         "status": "derived",
         "semantic_choices": [
@@ -47,18 +47,18 @@
         {
           "question_id": "B002-Q01",
           "reference_option": "shared_then_separate",
-          "rationale": "Table 1 tests sampling from one culture; Table 2 compares separate pre-selection cultures. The selected column headers retain that distinction.",
-          "downstream_role": "Select the growth-history grouping; code counts the rows and groups each series."
+          "rationale": "The ten samples in series 11a came from one culture. Each sample in series 11 came from a separate culture.",
+          "downstream_role": "The two series therefore represent one and ten growth histories, respectively."
         },
         {
           "question_id": "B002-Q02",
           "reference_option": "clonal_descendants",
-          "rationale": "The source distinguishes a mutation from its proliferating descendants. Colony abundance can therefore exceed the number of origins, without revealing the exact origin count.",
-          "downstream_role": "Prevent colony totals from being used as an exact independent-mutation count."
+          "rationale": "In the authors' interpretation, several resistant cells can descend from the same mutation.",
+          "downstream_role": "The tables do not identify how many mutations gave rise to the colonies."
         }
       ],
-      "deterministic_work": "Count selected table rows, sum colony records, group growth histories using Q01, and use Q02 to block a one-colony/one-origin identity. Do not invent colony-to-mutation links or estimate mutation rates.",
-      "inference_boundary": "Separate growth histories do not identify individual mutation origins or establish statistical independence of all errors. The source supplies the mutation interpretation. The colony totals alone cannot establish it.",
+      "deterministic_work": "Summing the ten rows in each series gives 514 colonies for 11a and 624 for 11.",
+      "inference_boundary": "Separate growth histories do not guarantee independent measurement errors. The counts come from the scanned tables because the reading order in the extracted text is unreliable.",
       "expected_code_output": {
         "status": "derived",
         "semantic_choices": [
@@ -93,18 +93,18 @@
         {
           "question_id": "B003-Q01",
           "reference_option": "rna_before_library",
-          "rationale": "The methods place equal-RNA pooling before cDNA and library preparation. This differs from multiplexing separately indexed animal libraries.",
-          "downstream_role": "Classify whether pooling precedes individual observation; code evaluates the claimed post-assay-only averaging, filters the selected pools, and deduplicates contributors."
+          "rationale": "The study combined equal amounts of RNA before preparing the libraries.",
+          "downstream_role": "The animals' contributions were already pooled when expression was measured."
         },
         {
           "question_id": "B003-Q02",
           "reference_option": "pool_aggregate",
-          "rationale": "The reported bulk profile belongs to the combined RNA preparation. Individual libraries are a separate arm and cannot be credited as profiles produced by the selected pooled libraries.",
-          "downstream_role": "Keep pool-level profiles separate from source-animal counts and individually observed outcomes."
+          "rationale": "Each bulk expression profile describes one pooled library.",
+          "downstream_role": "None of these four libraries provides a separate profile for an individual mouse."
         }
       ],
-      "deterministic_work": "Filter pool_size=8, deduplicate contributor IDs within genotype and across selected pools, and count libraries. Use Q02 to record the profile level. Never expand one pooled expression vector into per-mouse observations.",
-      "inference_boundary": "Reusing contributors across preparations leaves the number of distinct animals unchanged. The study also sequenced individual libraries in a separate arm. The counts here apply only to the selected pooled libraries and do not estimate an effective sample size.",
+      "deterministic_work": "The four eight-animal pools contain 32 contributor entries. Each genotype uses the same eight mice twice, giving 16 distinct contributors across both genotypes.",
+      "inference_boundary": "The 16 mice contributed to four pooled libraries. The study measured individual profiles in a separate arm, which falls outside this comparison.",
       "expected_code_output": {
         "status": "derived",
         "semantic_choices": [
@@ -135,18 +135,18 @@
         {
           "question_id": "B004-Q01",
           "reference_option": "within_founder_mosaicism",
-          "rationale": "Multiple mutant alleles were reported within albino founder #30. A shared visible phenotype does not make those cells one uniform allelic treatment.",
-          "downstream_role": "Reject phenotype-based homogeneous-genotype replication and keep founder counts separate from allele entries."
+          "rationale": "The authors identified multiple mutant alleles in albino founder #30.",
+          "downstream_role": "This observation rules out the claim that every albino founder had a uniform genotype."
         },
         {
           "question_id": "B004-Q02",
           "reference_option": "preexisting_albino_allele",
-          "rationale": "The Discussion explicitly gives the inherited FVB/NJ allele as the reason these hybrid mosaics were not tested with albino mates. The positive C57BL/6N crosses do not validate the hybrids.",
-          "downstream_role": "Evaluate whether offspring phenotype identifies a newly induced allele. Code keeps the unsupported exact number of validated lines unknown."
+          "rationale": "The hybrid mosaics already carried the FVB/NJ albino allele.",
+          "downstream_role": "Offspring phenotype alone could not distinguish that allele from a newly induced one."
         }
       ],
-      "deterministic_work": "Compare the source-reported founder total with the claimed 57; retain the separately reported allele total. Use Q01 for genotype uniformity and Q02 for the need for discriminating germline evidence. Do not deduplicate alleles into founder IDs or infer an exact number of validated lines.",
-      "inference_boundary": "The read threshold determines which alleles the source reports. It cannot establish germline transmission or the number of mosaic cells. The number of validated germline lines remains unknown. The founder #30 observation and the untested hybrid mosaics refer to different groups.",
+      "deterministic_work": "The study reports 57 mutant alleles across 23 sequenced hybrid founders. It gives no count of validated new germline lines for this group.",
+      "inference_boundary": "The text and Figure 3C leave the exact allele count for founder #30 unresolved. Both show multiple alleles. Crosses involving C57BL/6N mosaics cannot establish transmission in the untested hybrids.",
       "expected_code_output": {
         "status": "derived",
         "semantic_choices": [

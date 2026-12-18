@@ -43,8 +43,8 @@ give links and version details for the four PDFs omitted from this repository.
 - [Biological sources](development/s2-biology-expansion/batch-001/sources.json)
   cover `luria-delbruck-1943.pdf`.
 
-The case checks verify these files against their recorded versions if present
-in the corresponding `evidence/` directory.
+The case checks require the distributed evidence files. The four PDFs are
+optional. To consult them, use the versions listed in the source records.
 
 ## Tests
 

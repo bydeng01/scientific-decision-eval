@@ -1,6 +1,5 @@
 {
   "started_at": "2026-09-21T08:11:54.052857+00:00",
-  "request_sha256": "931a259f95af516b14e3086769a1584f477c37b3460cf39506f63e25faf203f3",
   "request": {
     "model": "z-ai/glm-5.3-flash",
     "messages": [

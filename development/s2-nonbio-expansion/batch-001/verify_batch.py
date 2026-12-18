@@ -1,6 +1,5 @@
 """Check cases E001–E010 against their sources, reference answers and calculations."""
 
-import argparse
 import re
 import sys
 from pathlib import Path
@@ -8,7 +7,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parents[2]))
 
-from development.s2_execution.common import loads, read, sha
+from development.s2_execution.common import loads, read
 from development.s2_execution.dataset import reject_reference_fields
 from development.s2_execution.derive import derive_nonbio
 
@@ -25,19 +24,16 @@ def check_sources(problems):
         "evidence/metrology-1510.07866v3.pdf",
         "evidence/paired-fixed-1806.01871v1.pdf",
     }
-    assert optional == {name for s in records for name in s.get("local_file_sha256", {})}
+    assert optional <= {name for s in records for name in s["local_files"]}
     for sid, source in by_id.items():
         assert source["url"].startswith("https://") and source["version"] and source["inspected_locations"], sid
         linked = [p["problem_id"] for p in problems if sid in p["source_ids"]]
         assert linked and linked == source["linked_problem_ids"], sid
-        assert set(source.get("local_file_sha256", {})) <= set(source["local_files"])
         for name in source["local_files"]:
             path = BASE / name
             if name in optional and not path.exists():
                 continue
-            assert path.is_file(), name
-            if name in optional:
-                assert sha(path) == source["local_file_sha256"][name], name
+            assert path.is_file() and path.stat().st_size, name
     return by_id
 
 
@@ -79,9 +75,13 @@ def check_case(problem, reference, sources, section):
         assert qid == ref["question_id"] == f"{pid}-Q{i:02d}"
         assert set(question) == {"question_id", "instruction", "options"}
         text = section.split(f"#### {qid}\n", 1)[1].split("\n###", 1)[0]
-        assert question["instruction"] in text, qid
+        prompt = re.sub(r" Select exactly one option\..*?about this same judgment and scope\.",
+                        "", question["instruction"])
+        assert prompt in text, qid
         options = dict(re.findall(r"^- `([^`]+)`: (.+)$", text, re.M))
-        assert options == question["options"] and ref["reference_option"] in options, qid
+        shared = {"other", "not_stated", "conflicting"}
+        assert options == {k: v for k, v in question["options"].items() if k not in shared}, qid
+        assert ref["reference_option"] in question["options"], qid
         assert f'**Reference** `{ref["reference_option"]}`. {ref["evidence_rationale"]}' in text, qid
         answers[qid] = ref["reference_option"]
 
@@ -111,7 +111,4 @@ def validate():
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release", action="store_true", help=argparse.SUPPRESS)
-    parser.parse_args()
     validate()

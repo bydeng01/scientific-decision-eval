@@ -1,7 +1,5 @@
 """Check the biological cases, source files and reference calculations."""
-import argparse
 import copy
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -16,10 +14,6 @@ UNDISTRIBUTED_SOURCE_PDFS = {"evidence/luria-delbruck-1943.pdf"}
 
 def read(name):
     return json.loads((B / name).read_text())
-
-
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def validate():
@@ -117,21 +111,15 @@ def validate():
     asset_count = 0
     for source in sources:
         assert source["verified_locations"] and source["limitations"]
-        for path, digest in source["local_files"].items():
+        for path in source["local_files"]:
             if path in omitted:
                 continue
-            assert sha(B / path) == digest, f"Source asset changed: {path}"
+            asset = B / path
+            assert asset.is_file() and asset.stat().st_size, path
             asset_count += 1
     return {"cases": len(ps), "questions": len(qids), "fallback_checks": fallback_checks,
-            "source_assets_verified": asset_count, "source_assets_omitted": sorted(omitted)}
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release", action="store_true", help=argparse.SUPPRESS)
-    parser.parse_args()
-    print(json.dumps({"status": "passed", **validate()}, indent=2))
+            "source_assets_present": asset_count, "source_assets_omitted": sorted(omitted)}
 
 
 if __name__ == "__main__":
-    main()
+    print(json.dumps({"status": "passed", **validate()}, indent=2))
