@@ -13,12 +13,12 @@
         {
           "question_id": "E001-Q01",
           "reference_option": "crossed_regrouping",
-          "evidence_rationale": "The source explicitly sends one wafer from each implant batch to each anneal setting; neither stage's batch partition contains the other."
+          "evidence_rationale": "Every anneal batch receives one wafer from each implant batch. Neither stage's batches are nested within the other's."
         },
         {
           "question_id": "E001-Q02",
           "reference_option": "wafer",
-          "evidence_rationale": "The handbook explicitly identifies the single wafer as the unit for cross-stage interaction effects."
+          "evidence_rationale": "The handbook assigns cross-stage interaction effects to individual wafers."
         }
       ],
       "deterministic_work": {
@@ -45,12 +45,12 @@
         {
           "question_id": "E002-Q01",
           "reference_option": "hourly_switch",
-          "evidence_rationale": "Figure 5 explicitly gives an hourly toggle on SMV6; one-minute sampling and wind bins do not reassign the controller mode."
+          "evidence_rationale": "Figure 5 shows SMV6 switching between the two modes every hour. One-minute sampling and wind-direction bins leave the assigned mode unchanged."
         },
         {
           "question_id": "E002-Q02",
           "reference_option": "transition_exclusion",
-          "evidence_rationale": "Section 4.1 removes this interval because of yaw-controller transients; it does not create or relabel an assignment."
+          "evidence_rationale": "Section 4.1 removes this interval because of yaw-controller transients. The interval keeps the mode assigned to its hour."
         }
       ],
       "deterministic_work": {
@@ -60,7 +60,7 @@
           "actual_eligible_application_count": null,
           "minute_rows_are_new_assignments": false
         },
-        "inference_boundary": "Hourly switching alone establishes neither randomization nor independence between applications. The assignment question leaves the uncertainty estimates from minute-level resampling unevaluated."
+        "inference_boundary": "Hourly switching alone establishes neither randomization nor independence between applications. The case does not assess the uncertainty estimates from minute-level resampling."
       }
     },
     {
@@ -72,7 +72,7 @@
         {
           "question_id": "E003-Q01",
           "reference_option": "recovered_carryover",
-          "evidence_rationale": "The recycling method recovers, washes, and reuses the solid in the next experimental cycle. These are new reaction operations with inherited catalyst history."
+          "evidence_rationale": "The recycling method recovers, washes and reuses the solid in the next cycle. Each cycle is a new reaction that uses catalyst from the preceding one."
         }
       ],
       "deterministic_work": {
@@ -83,7 +83,7 @@
           "documented_recycling_series": 1,
           "independent_synthesis_count_established_by_cycles": null
         },
-        "inference_boundary": "Recovery does not establish complete material conservation or unchanged catalyst composition. The series does not establish the total number of syntheses in the study."
+        "inference_boundary": "Recovered catalyst may be incomplete or changed in composition. The series leaves the total number of syntheses in the study unknown."
       }
     },
     {
@@ -95,12 +95,12 @@
         {
           "question_id": "E004-Q01",
           "reference_option": "mixed_histories",
-          "evidence_rationale": "The build-8 paragraph explicitly adds previously reused powder with different extents of recycling. This is a known mixture, not ambiguous membership."
+          "evidence_rationale": "From build 8, the authors add previously reused powder with different extents of recycling. The feedstock therefore mixes recycling histories."
         },
         {
           "question_id": "E004-Q02",
           "reference_option": "partial_identification",
-          "evidence_rationale": "The protocol establishes the mixed-history origin, but supplies no complete lot/fraction/exposure mapping. R does not uniquely invert to that mapping."
+          "evidence_rationale": "The protocol establishes that the feedstock mixes histories. It gives no lot identity, mixture fraction or prior-build history for each input portion. The bulk R index cannot recover them."
         }
       ],
       "deterministic_work": {
@@ -150,7 +150,7 @@
         {
           "question_id": "E006-Q01",
           "reference_option": "phase_reversed",
-          "evidence_rationale": "The source defines the pair through a pi phase shift; a second execution is not a second independent phase draw."
+          "evidence_rationale": "The source defines the pair through a pi phase shift. The second simulation's phases are therefore fixed by the first's."
         },
         {
           "question_id": "E006-Q02",
@@ -178,12 +178,12 @@
         {
           "question_id": "E007-Q01",
           "reference_option": "two_protocol_groups",
-          "evidence_rationale": "The official page explicitly divides the collection into original and SMBB halves with a mapping across initialization groups."
+          "evidence_rationale": "The project page divides the members into original and SMBB halves and maps both halves to the initialization groups."
         },
         {
           "question_id": "E007-Q02",
           "reference_option": "bundled_changes",
-          "evidence_rationale": "The same documentation lists emission and carbon-flux corrections in the SMBB half. The project reports no significant model-solution changes from the emission corrections and no climate-changing impacts from the carbon-flux modification. These impact evaluations do not establish that smoothing was the only implementation change."
+          "evidence_rationale": "The same documentation lists emission and carbon-flux corrections in the SMBB half. The project reports no significant model-solution changes from the emission corrections and no climate-changing impacts from the carbon-flux modification. The two halves still differ in more than smoothing."
         }
       ],
       "deterministic_work": {
@@ -208,7 +208,7 @@
         {
           "question_id": "E008-Q01",
           "reference_option": "complete_setting_equality",
-          "evidence_rationale": "Replication of the full condition requires equal full setting vectors in separate preparations. A sign complement is a different treatment; the fresh-sample procedure establishes separate executions."
+          "evidence_rationale": "Repeating the complete condition requires the same eight coded settings in a separate run. A sign complement is a different treatment. The authors prepare a fresh salt sample for each run, so the runs are separate executions."
         }
       ],
       "deterministic_work": {
@@ -272,12 +272,12 @@
         {
           "question_id": "E010-Q01",
           "reference_option": "complementary_assignment",
-          "evidence_rationale": "The article explicitly describes mutually exclusive seeding and opposite assignment-plot shading for the two ranges."
+          "evidence_rationale": "The article assigns seeding to one range and not the other within each EU. It notes that the two ranges' assignment plots have opposite shading."
         },
         {
           "question_id": "E010-Q02",
           "reference_option": "assignment_only",
-          "evidence_rationale": "The 2014 presentation reports measured and modeled cross-range effects. Assignment therefore does not certify zero exposure, and those diagnostics do not establish exposure in every unseeded range-period."
+          "evidence_rationale": "The 2014 presentation reports measured and modeled cross-range effects. An unseeded assignment therefore records only the planned allocation. The reported cases cover only some of the unseeded range-periods."
         }
       ],
       "deterministic_work": {

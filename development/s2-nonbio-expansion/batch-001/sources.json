@@ -56,7 +56,7 @@
       ],
       "limitations": [
         "An hourly switch marks a controller-mode assignment. The schedule alone establishes neither independence nor randomization.",
-        "The source bootstraps one-minute observations. The case concerns assignment boundaries and leaves the reported confidence intervals unevaluated.",
+        "The source bootstraps one-minute observations. The case concerns assignment boundaries and does not assess the reported confidence intervals.",
         "The number of eligible hourly applications cannot be recovered without timestamped campaign data."
       ],
       "linked_problem_ids": [
@@ -321,7 +321,7 @@
         "The text refers to winters 2008–13 and Table 1 to 2008/09–2013/14. The case uses the reported retained total.",
         "Wind-direction criteria differ between the introduction and Section 2b. Both describe complementary assignment.",
         "Slides 24 and 29 of CLOUD-2014 report cross-range exposure diagnostics for this trial.",
-        "The case excludes significance testing and makes no inference about the probability of the null hypothesis."
+        "The case does not use the source's significance tests."
       ],
       "related_sources": [
         "CLOUD-2014 presents results from the same trial."

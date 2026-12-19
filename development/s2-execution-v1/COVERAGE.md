@@ -2,7 +2,8 @@
 
 The paper compares models on the ten groups marked **Model + code**. Models
 select a relation for each Choice using the supplied evidence and candidates.
-Deterministic rules make the selections for the other ten groups. In both
+Deterministic rules written for the prepared passages make the selections for
+the other ten groups. In both
 settings, code computes the scientific outputs and claim labels.
 
 The 20 groups contain 40 scientific Choices and 25 claims. The evidence comes

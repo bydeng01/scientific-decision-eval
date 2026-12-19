@@ -79,7 +79,7 @@ For this block, how are the wafer memberships of implant batches related to thos
 - `implant_nested`: Each implant batch is wholly contained within one anneal batch, and at least one anneal batch contains multiple implant batches.
 - `crossed_regrouping`: Each anneal batch combines wafers from multiple implant batches, and each implant batch supplies multiple anneal batches.
 
-**Reference** `crossed_regrouping`. The source explicitly sends one wafer from each implant batch to each anneal setting; neither stage's batch partition contains the other.
+**Reference** `crossed_regrouping`. Every anneal batch receives one wafer from each implant batch. Neither stage's batches are nested within the other's.
 
 #### E001-Q02
 
@@ -90,7 +90,7 @@ Which experimental unit does the source assign to interaction effects involving 
 - `wafer`: An individual wafer receiving one implant setting and one anneal setting.
 - `whole_block`: The complete block containing all implant and anneal setting combinations.
 
-**Reference** `wafer`. The handbook explicitly identifies the single wafer as the unit for cross-stage interaction effects.
+**Reference** `wafer`. The handbook assigns cross-stage interaction effects to individual wafers.
 
 ### Result
 
@@ -152,7 +152,7 @@ What defines the reported allocation of baseline versus wake-steering mode on SM
 - `minute_randomization`: Each one-minute measurement receives a new independently randomized controller mode.
 - `analysis_bin`: Post hoc wind-direction bins define separate controller-mode assignments.
 
-**Reference** `hourly_switch`. Figure 5 explicitly gives an hourly toggle on SMV6; one-minute sampling and wind bins do not reassign the controller mode.
+**Reference** `hourly_switch`. Figure 5 shows SMV6 switching between the two modes every hour. One-minute sampling and wind-direction bins leave the assigned mode unchanged.
 
 #### E002-Q02
 
@@ -163,7 +163,7 @@ What is the role of the first ten minutes after a controller-mode switch in the 
 - `baseline_relabel`: They are relabeled as baseline observations regardless of the switched mode.
 - `new_replication`: They are independent repeat applications retained to estimate controller replication.
 
-**Reference** `transition_exclusion`. Section 4.1 removes this interval because of yaw-controller transients; it does not create or relabel an assignment.
+**Reference** `transition_exclusion`. Section 4.1 removes this interval because of yaw-controller transients. The interval keeps the mode assigned to its hour.
 
 ### Result
 
@@ -177,7 +177,7 @@ An hourly period retains its assignment when the first ten minutes are excluded.
 }
 ```
 
-Hourly switching alone establishes neither randomization nor independence between applications. The assignment question leaves the uncertainty estimates from minute-level resampling unevaluated.
+Hourly switching alone establishes neither randomization nor independence between applications. The case does not assess the uncertainty estimates from minute-level resampling.
 
 <a id="e003"></a>
 
@@ -218,7 +218,7 @@ What material relationship connects the catalyst used in consecutive Figure 2 re
 - `fresh_aliquots`: Each cycle uses a previously unused aliquot split from one preparation before any reaction.
 - `one_reaction_samples`: The cycle labels identify repeated samples of one uninterrupted reaction mixture.
 
-**Reference** `recovered_carryover`. The recycling method recovers, washes, and reuses the solid in the next experimental cycle. These are new reaction operations with inherited catalyst history.
+**Reference** `recovered_carryover`. The recycling method recovers, washes and reuses the solid in the next cycle. Each cycle is a new reaction that uses catalyst from the preceding one.
 
 ### Result
 
@@ -233,7 +233,7 @@ Figure 2 records eight reactions in one catalyst reuse series. The cycle count a
 }
 ```
 
-Recovery does not establish complete material conservation or unchanged catalyst composition. The series does not establish the total number of syntheses in the study.
+Recovered catalyst may be incomplete or changed in composition. The series leaves the total number of syntheses in the study unknown.
 
 The recycling procedure lasts two hours. The three-hour general procedure falls outside this case. Figure 3 shows slower reactions after two cycles despite similar endpoint conversions.
 
@@ -276,7 +276,7 @@ Which membership pattern is established for the prior recycling histories of pow
 - `virgin_replacement`: Each build replaces all recovered powder with unused virgin powder.
 - `separate_unmixed`: Different-history portions are processed separately without mixing in a build's feedstock.
 
-**Reference** `mixed_histories`. The build-8 paragraph explicitly adds previously reused powder with different extents of recycling. This is a known mixture, not ambiguous membership.
+**Reference** `mixed_histories`. From build 8, the authors add previously reused powder with different extents of recycling. The feedstock therefore mixes recycling histories.
 
 #### E004-Q02
 
@@ -285,7 +285,7 @@ How completely does the supplied evidence identify every input portion's origina
 - `complete_assignment`: All requested lot identities, mixture fractions, and prior-build histories are established for every input portion.
 - `partial_identification`: Some provenance is established, including the presence of different reuse histories, but the complete requested input-portion assignment is unavailable.
 
-**Reference** `partial_identification`. The protocol establishes the mixed-history origin, but supplies no complete lot/fraction/exposure mapping. R does not uniquely invert to that mapping.
+**Reference** `partial_identification`. The protocol establishes that the feedstock mixes histories. It gives no lot identity, mixture fraction or prior-build history for each input portion. The bulk R index cannot recover them.
 
 ### Result
 
@@ -428,7 +428,7 @@ How are the initial phase fields of the two simulations within one paired-fixed 
 - `identical_field`: Both simulations use the identical phase field without phase reversal.
 - `output_resampling`: The pair is produced by resampling outputs from one completed simulation.
 
-**Reference** `phase_reversed`. The source defines the pair through a pi phase shift; a second execution is not a second independent phase draw.
+**Reference** `phase_reversed`. The source defines the pair through a pi phase shift. The second simulation's phases are therefore fixed by the first's.
 
 #### E006-Q02
 
@@ -509,7 +509,7 @@ How should the documented members be classified with respect to the original ver
 - `two_protocol_groups`: The collection contains members using each of the two documented forcing protocols.
 - `within_run_replicates`: Each member contains separate original and SMBB runs as internal replicate executions.
 
-**Reference** `two_protocol_groups`. The official page explicitly divides the collection into original and SMBB halves with a mapping across initialization groups.
+**Reference** `two_protocol_groups`. The project page divides the members into original and SMBB halves and maps both halves to the initialization groups.
 
 #### E007-Q02
 
@@ -519,7 +519,7 @@ Does the documented difference between these halves isolate biomass-burning smoo
 - `bundled_changes`: No; the SMBB half also incorporates other documented implementation changes.
 - `initialization_only`: No forcing or code difference is present; only the initial conditions differ.
 
-**Reference** `bundled_changes`. The same documentation lists emission and carbon-flux corrections in the SMBB half. The project reports no significant model-solution changes from the emission corrections and no climate-changing impacts from the carbon-flux modification. These impact evaluations do not establish that smoothing was the only implementation change.
+**Reference** `bundled_changes`. The same documentation lists emission and carbon-flux corrections in the SMBB half. The project reports no significant model-solution changes from the emission corrections and no climate-changing impacts from the carbon-flux modification. The two halves still differ in more than smoothing.
 
 ### Result
 
@@ -601,7 +601,7 @@ Which relation defines exact repetition of the complete treatment condition for 
 - `main_factor_match`: Separate run executions match on a selected main factor even if the other seven settings differ.
 - `same_run_gas_samples`: Multiple gas collections come from one run, regardless of that run's complete factor settings.
 
-**Reference** `complete_setting_equality`. Replication of the full condition requires equal full setting vectors in separate preparations. A sign complement is a different treatment; the fresh-sample procedure establishes separate executions.
+**Reference** `complete_setting_equality`. Repeating the complete condition requires the same eight coded settings in a separate run. A sign complement is a different treatment. The authors prepare a fresh salt sample for each run, so the runs are separate executions.
 
 ### Result
 
@@ -754,7 +754,7 @@ How are the two range-level seeding assignments related within one retained EU?
 - `both_seeded`: Both ranges are assigned seeding together as one treated pair.
 - `permanent_range`: One range is permanently assigned seeding and the other remains unseeded throughout the study.
 
-**Reference** `complementary_assignment`. The article explicitly describes mutually exclusive seeding and opposite assignment-plot shading for the two ranges.
+**Reference** `complementary_assignment`. The article assigns seeding to one range and not the other within each EU. It notes that the two ranges' assignment plots have opposite shading.
 
 #### E010-Q02
 
@@ -764,7 +764,7 @@ Does an assigned-unseeded label, by itself, establish zero physical exposure to 
 - `assignment_only`: No; it establishes the planned allocation, while physical exposure requires additional evidence because cross-range contamination is discussed.
 - `exposure_confirmed_everywhere`: No; the label establishes that every unseeded range-period was physically exposed to seeding material.
 
-**Reference** `assignment_only`. The 2014 presentation reports measured and modeled cross-range effects. Assignment therefore does not certify zero exposure, and those diagnostics do not establish exposure in every unseeded range-period.
+**Reference** `assignment_only`. The 2014 presentation reports measured and modeled cross-range effects. An unseeded assignment therefore records only the planned allocation. The reported cases cover only some of the unseeded range-periods.
 
 ### Result
 

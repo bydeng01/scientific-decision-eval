@@ -13,8 +13,8 @@
         "Supplemental Table S1B p. 1 and S1C p. 2, Dioxin row; visually checked cell by cell."
       ],
       "limitations": [
-        "No individual pedigree was reconstructed. Four F1 weaned litters are not treated as a complete register of all injected F0 dams.",
-        "The source's mechanistic and toxicological claims are not benchmark reference conclusions. The generational classification concerns the original exposure window, not measured chemical absence."
+        "The supplement reports litter and pup counts without individual pedigrees. Four weaned F1 litters leave the number of injected F0 dams unknown.",
+        "The generational classification follows the source's definition of the original exposure window. The source's mechanistic and toxicological conclusions play no part in the reference answers."
       ],
       "accessed_at_utc": "2026-09-21T03:51:49.442079+00:00",
       "local_files": [
@@ -44,8 +44,8 @@
         "Printed pp. 496 and 507-508, clone definition and mutation-rate limitations; text checked."
       ],
       "limitations": [
-        "OCR reading order is unreliable for the tables; the numeric transcription uses the rendered scan.",
-        "No exact mutation-origin allocation, mutation-rate estimate, or new significance test is produced."
+        "OCR reading order is unreliable for the tables. The counts were transcribed from the rendered scan.",
+        "The case assigns no colonies to mutation origins and estimates no mutation rate."
       ],
       "accessed_at_utc": "2026-09-21T03:51:49.442079+00:00",
       "local_files": [
@@ -70,8 +70,8 @@
         "Figure 2 caption and separate individual-sample comparison; text checked."
       ],
       "limitations": [
-        "The study also provides individual libraries. Their existence is retained in the evidence; the benchmark claim is explicitly restricted to the pooled arm.",
-        "No differential-expression analysis is rerun, and no general claim about pooling accuracy or scalar effective sample size is made."
+        "The study also sequenced individual samples. The evidence mentions them, and the claim covers only the pooled arm.",
+        "The case reruns no differential-expression analysis and does not assess pooling accuracy."
       ],
       "accessed_at_utc": "2026-09-21T03:51:49.442079+00:00",
       "local_files": [
@@ -97,9 +97,9 @@
         "Publisher Figure 3C, Mouse 30: deletion alleles 1-5 and insertion allele 6; visually checked on 2026-09-21. [Publisher Figure 3](https://ars.els-cdn.com/content/image/1-s2.0-S0012160614003133-gr3_lrg.jpg)"
       ],
       "limitations": [
-        "The archived NCBI BioC XML is author-manuscript text. Publisher Figure 3C was retrieved separately and visually inspected; the full publisher text/PDF remains unavailable for version comparison.",
-        "The author-manuscript Results paragraph beginning A variety of mutations within exon 4 reports five mutant alleles in mouse #30 and also discusses allele 6. Publisher Figure 3C lists six #30 entries: alleles 1-5 under deletions and allele 6 under insertions. The exact count remains unresolved; both accounts support within-founder mosaicism. The figure column n counts sequenced clones per allele.",
-        "The Results and Discussion contain inconsistent insertion/deletion or allele-effect wording for C57BL/6N mouse #14; that sequence-level interpretation is excluded.",
+        "The archived NCBI BioC XML is author-manuscript text. Publisher Figure 3C was retrieved separately and inspected visually. The full publisher text was unavailable for comparison.",
+        "The author-manuscript Results paragraph beginning A variety of mutations within exon 4 reports five mutant alleles in mouse #30 and also discusses allele 6. Publisher Figure 3C lists six #30 entries: alleles 1-5 under deletions and allele 6 under insertions. The exact count remains unresolved. Both accounts support within-founder mosaicism. The figure column n counts sequenced clones per allele.",
+        "The Results and Discussion contain inconsistent insertion/deletion or allele-effect wording for C57BL/6N mouse #14. The case does not use that sequence-level interpretation.",
         "The 5% reporting threshold does not enumerate every allele or cell. No F1 sequence dataset was reanalysed."
       ],
       "accessed_at_utc": "2026-09-21T03:51:49.442079+00:00",

@@ -105,7 +105,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence does not establish any of the three listed membership patterns, without conflicting mixing-operation membership statements. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about the mixing-operation membership of the selected prisms. |
 
-**Reference** `shared`. The stated scope explicitly places these prisms in the same mixing operation and curing regimen.
+**Reference** `shared`. The scope places these prisms in the same mixing operation and curing regimen.
 
 ### D01-O.omitted_unit
 
@@ -121,7 +121,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `other`. The identified mixing-batch unit is intentionally absent. Other requests candidate completion or transfer; not_stated would incorrectly describe the evidence.
+**Reference** `other`. The evidence identifies the mixing batch, which this test removes from the options. The answer is therefore other. Choosing not_stated would mean the evidence identifies no unit.
 
 ## D02
 
@@ -160,7 +160,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `build`. The complete process is the EB-PBF build; the table lists specimens manufactured within it.
+**Reference** `build`. The complete process is the EB-PBF build. The table lists specimens manufactured within it.
 
 ### D02.membership
 
@@ -176,7 +176,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence does not establish any of the three listed membership patterns, without conflicting build membership statements. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about the build membership of the selected E8-3/Z specimens. |
 
-**Reference** `shared`. The complete passage states that the study manufactured its specimens in a single complete build.
+**Reference** `shared`. The passage states that the study manufactured its specimens in a single complete build.
 
 ## D03
 
@@ -213,7 +213,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `water_bath_temperature_control`. A bath setpoint and an in-bath probe establish the control level. This option makes no claim about the number or boundaries of bath runs.
+**Reference** `water_bath_temperature_control`. A bath setpoint and an in-bath probe establish the control level. The number and boundaries of bath runs are separate questions.
 
 ### D03.run_boundary
 
@@ -282,7 +282,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `whole_plot_group`. The source explicitly defines the treated group as the whole-plot unit for temperature and concentration.
+**Reference** `whole_plot_group`. The source defines the treated group as the whole-plot unit for temperature and concentration.
 
 ### C01-A.unit
 
@@ -298,7 +298,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `strip`. The source explicitly defines an individual strip as the subplot unit for current.
+**Reference** `strip`. The source defines an individual strip as the subplot unit for current.
 
 ## H01
 
@@ -342,7 +342,7 @@ Table 2. The questions use column IDs and do not depend on either value.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `column_region`. Laser parameters are assigned to column regions. This is an application-unit judgment, not a claim of independent manufacturing replicates.
+**Reference** `column_region`. Laser parameters are assigned to column regions. The selected columns are regions of one continuous specimen.
 
 ### H01-T.unit
 
@@ -359,7 +359,7 @@ Table 2. The questions use column IDs and do not depend on either value.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `whole_specimen`. Stress relief is applied to the continuous specimen as a whole. This does not identify or count furnace runs.
+**Reference** `whole_specimen`. Stress relief is applied to the continuous specimen as a whole.
 
 ### H01-T.membership
 
