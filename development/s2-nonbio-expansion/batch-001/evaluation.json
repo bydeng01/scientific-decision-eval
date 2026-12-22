@@ -13,12 +13,12 @@
         {
           "question_id": "E001-Q01",
           "reference_option": "crossed_regrouping",
-          "evidence_rationale": "The source explicitly sends one wafer from each implant batch to each anneal setting; neither stage's batch partition contains the other."
+          "evidence_rationale": "Every anneal batch receives one wafer from each implant batch. Neither stage's batches are nested within the other's."
         },
         {
           "question_id": "E001-Q02",
           "reference_option": "wafer",
-          "evidence_rationale": "The handbook explicitly identifies the single wafer as the unit for cross-stage interaction effects."
+          "evidence_rationale": "The handbook assigns cross-stage interaction effects to individual wafers."
         }
       ],
       "deterministic_work": {
@@ -33,7 +33,7 @@
           "complete_blocks": 1,
           "description": "64 implant–anneal combinations, each corresponding to one wafer observation."
         },
-        "inference_boundary": "The design illustrates one block. It cannot establish independent errors for all 64 wafers or replication of the complete block."
+        "inference_boundary": "Figure 5.16 shows a single block. It does not show whether the complete design was replicated."
       }
     },
     {
@@ -45,12 +45,12 @@
         {
           "question_id": "E002-Q01",
           "reference_option": "hourly_switch",
-          "evidence_rationale": "Figure 5 explicitly gives an hourly toggle on SMV6; one-minute sampling and wind bins do not reassign the controller mode."
+          "evidence_rationale": "Figure 5 shows SMV6 switching between the two modes every hour. One-minute sampling and wind-direction bins leave the assigned mode unchanged."
         },
         {
           "question_id": "E002-Q02",
           "reference_option": "transition_exclusion",
-          "evidence_rationale": "Section 4.1 removes this interval because of yaw-controller transients; it does not create or relabel an assignment."
+          "evidence_rationale": "Section 4.1 removes this interval because of yaw-controller transients. The interval keeps the mode assigned to its hour."
         }
       ],
       "deterministic_work": {
@@ -60,7 +60,7 @@
           "actual_eligible_application_count": null,
           "minute_rows_are_new_assignments": false
         },
-        "inference_boundary": "Hourly switching alone establishes neither randomization nor independence between applications. The assignment question leaves the uncertainty estimates from minute-level resampling unevaluated."
+        "inference_boundary": "An hourly schedule does not make the applications randomized or independent."
       }
     },
     {
@@ -72,18 +72,18 @@
         {
           "question_id": "E003-Q01",
           "reference_option": "recovered_carryover",
-          "evidence_rationale": "The recycling method recovers, washes, and reuses the solid in the next experimental cycle. These are new reaction operations with inherited catalyst history."
+          "evidence_rationale": "The recycling method recovers, washes and reuses the solid in the next cycle. Each cycle is a new reaction that uses catalyst from the preceding one."
         }
       ],
       "deterministic_work": {
-        "calculation": "Figure 2 records eight reactions in one catalyst reuse series. The cycle count alone cannot identify the number of independent syntheses.",
+        "calculation": "Figure 2 records eight reactions in one catalyst reuse series. The number of catalyst syntheses in the study is unknown.",
         "expected_outcome": {
           "claim_assessment": "inconsistent",
           "reported_reaction_cycles": 8,
           "documented_recycling_series": 1,
           "independent_synthesis_count_established_by_cycles": null
         },
-        "inference_boundary": "Recovery does not establish complete material conservation or unchanged catalyst composition. The series does not establish the total number of syntheses in the study."
+        "inference_boundary": "Recovered catalyst may be incomplete or changed in composition."
       }
     },
     {
@@ -95,22 +95,22 @@
         {
           "question_id": "E004-Q01",
           "reference_option": "mixed_histories",
-          "evidence_rationale": "The build-8 paragraph explicitly adds previously reused powder with different extents of recycling. This is a known mixture, not ambiguous membership."
+          "evidence_rationale": "From build 8, the authors add previously reused powder with different extents of recycling. The feedstock therefore mixes recycling histories."
         },
         {
           "question_id": "E004-Q02",
           "reference_option": "partial_identification",
-          "evidence_rationale": "The protocol establishes the mixed-history origin, but supplies no complete lot/fraction/exposure mapping. R does not uniquely invert to that mapping."
+          "evidence_rationale": "The protocol establishes that the feedstock mixes histories. It gives no lot identity, mixture fraction or prior-build history for each input portion. The bulk R index cannot recover them."
         }
       ],
       "deterministic_work": {
-        "calculation": "The powder combines different recycling histories. The bulk R index cannot identify the parent lots or determine their proportions.",
+        "calculation": "The number of parent lots is unknown.",
         "expected_outcome": {
           "claim_assessment": "inconsistent_single_history; insufficient_exact_assignments",
           "exact_parent_lot_count": null,
           "complete_assignment_available": false
         },
-        "inference_boundary": "A recycling history can combine material from multiple lots. The supplied methods leave the exact genealogy unknown."
+        "inference_boundary": "A recycling history can combine material from multiple lots."
       }
     },
     {
@@ -131,14 +131,14 @@
         }
       ],
       "deterministic_work": {
-        "calculation": "Starting at 325 MPa, the stated 30 MPa step gives 295 MPa after failure and 355 MPa after runout. These are conditional protocol values.",
+        "calculation": "Starting at 325 MPa, the stated 30 MPa step gives 295 MPa after failure and 355 MPa after runout.",
         "expected_outcome": {
           "claim_assessment": "inconsistent",
           "next_stress_after_initial_failure_MPa": 295,
           "next_stress_after_initial_runout_MPa": 355,
           "observed_replicates_at_any_fixed_stress": null
         },
-        "inference_boundary": "The observed stress sequence and fixed-stress replicate counts remain unknown. Dependence in stress allocation does not establish correlation between specimen failures."
+        "inference_boundary": "Figure 11(a) plots the stress sequence, but its spacing does not match the stated 30 MPa step. The number of specimens tested at each stress is therefore unresolved. Adaptive stress assignment does not imply that the specimens' fatigue strengths are correlated."
       }
     },
     {
@@ -150,7 +150,7 @@
         {
           "question_id": "E006-Q01",
           "reference_option": "phase_reversed",
-          "evidence_rationale": "The source defines the pair through a pi phase shift; a second execution is not a second independent phase draw."
+          "evidence_rationale": "The source defines the pair through a pi phase shift. The second simulation's phases are therefore fixed by the first's."
         },
         {
           "question_id": "E006-Q02",
@@ -178,12 +178,12 @@
         {
           "question_id": "E007-Q01",
           "reference_option": "two_protocol_groups",
-          "evidence_rationale": "The official page explicitly divides the collection into original and SMBB halves with a mapping across initialization groups."
+          "evidence_rationale": "The project page divides the members into original and SMBB halves and maps both halves to the initialization groups."
         },
         {
           "question_id": "E007-Q02",
           "reference_option": "bundled_changes",
-          "evidence_rationale": "The same documentation lists emission and carbon-flux corrections in the SMBB half. The project reports no significant model-solution changes from the emission corrections and no climate-changing impacts from the carbon-flux modification. These impact evaluations do not establish that smoothing was the only implementation change."
+          "evidence_rationale": "The same documentation lists emission and carbon-flux corrections in the SMBB half. The project reports no significant model-solution changes from the emission corrections and no climate-changing impacts from the carbon-flux modification. The two halves still differ in more than smoothing."
         }
       ],
       "deterministic_work": {
@@ -195,7 +195,7 @@
           "total_members": 100,
           "smoothing_only_contrast": false
         },
-        "inference_boundary": "The additional implementation changes prevent attribution of differences to smoothing alone. The initialization dates identify members and do not define treatments."
+        "inference_boundary": "Differences between the two halves cannot be attributed to smoothing alone. The initialization dates set the members' starting states and are not part of the forcing change."
       }
     },
     {
@@ -208,7 +208,7 @@
         {
           "question_id": "E008-Q01",
           "reference_option": "complete_setting_equality",
-          "evidence_rationale": "Replication of the full condition requires equal full setting vectors in separate preparations. A sign complement is a different treatment; the fresh-sample procedure establishes separate executions."
+          "evidence_rationale": "Repeating the complete condition requires the same eight coded settings in a separate run. A sign complement is a different treatment. The authors prepare a fresh salt sample for each run, so the runs are separate executions."
         }
       ],
       "deterministic_work": {
@@ -259,7 +259,7 @@
           "shared_covariance_term": "2*u_B(std_DCV)^2",
           "exact_effective_replication_count": null
         },
-        "inference_boundary": "Bracketing addresses possible drift. The shared reference contribution alone cannot establish perfect correlation or an effective sample size."
+        "inference_boundary": "The laboratories' DC-voltage results are partially correlated. The source does not report an effective sample size."
       }
     },
     {
@@ -272,12 +272,12 @@
         {
           "question_id": "E010-Q01",
           "reference_option": "complementary_assignment",
-          "evidence_rationale": "The article explicitly describes mutually exclusive seeding and opposite assignment-plot shading for the two ranges."
+          "evidence_rationale": "The article assigns seeding to one range and not the other within each EU. It notes that the two ranges' assignment plots have opposite shading."
         },
         {
           "question_id": "E010-Q02",
           "reference_option": "assignment_only",
-          "evidence_rationale": "The 2014 presentation reports measured and modeled cross-range effects. Assignment therefore does not certify zero exposure, and those diagnostics do not establish exposure in every unseeded range-period."
+          "evidence_rationale": "The 2014 presentation reports measured and modeled cross-range effects. An unseeded assignment therefore records only the planned allocation. The reported cases cover only some of the unseeded range-periods."
         }
       ],
       "deterministic_work": {
@@ -290,7 +290,7 @@
           "range_level_records": 236,
           "independent_range_draws_claim": false
         },
-        "inference_boundary": "The trial reports 21 measured transport cases and 18 modeled enhancement cases. Neither diagnostic establishes exposure for individual EUs. The assignment count alone cannot establish temporal independence or a seeding effect."
+        "inference_boundary": "The trial reports 21 measured transport cases and 18 modeled enhancement cases. The counts do not show in which EUs seeding material reached the unseeded range. The case does not assess whether the 118 assignments are independent over time."
       }
     }
   ],

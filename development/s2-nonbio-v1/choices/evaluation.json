@@ -8,23 +8,23 @@
     },
     "D01.membership": {
       "expected_option": "shared",
-      "rationale": "The stated scope explicitly places these prisms in the same mixing operation and curing regimen."
+      "rationale": "The scope places these prisms in the same mixing operation and curing regimen."
     },
     "D01-O.omitted_unit": {
       "expected_option": "other",
-      "rationale": "The identified mixing-batch unit is intentionally absent. Other requests candidate completion or transfer; not_stated would incorrectly describe the evidence."
+      "rationale": "The evidence identifies the mixing batch, which this test removes from the options. The answer is therefore other. Choosing not_stated would mean the evidence identifies no unit."
     },
     "D02.unit": {
       "expected_option": "build",
-      "rationale": "The complete process is the EB-PBF build; the table lists specimens manufactured within it."
+      "rationale": "The complete process is the EB-PBF build. The table lists specimens manufactured within it."
     },
     "D02.membership": {
       "expected_option": "shared",
-      "rationale": "The complete passage states that the study manufactured its specimens in a single complete build."
+      "rationale": "The passage states that the study manufactured its specimens in a single complete build."
     },
     "D03.treatment_level": {
       "expected_option": "water_bath_temperature_control",
-      "rationale": "A bath setpoint and an in-bath probe establish the control level. This option makes no claim about the number or boundaries of bath runs."
+      "rationale": "A bath setpoint and an in-bath probe establish the control level. The number and boundaries of bath runs are separate questions."
     },
     "D03.run_boundary": {
       "expected_option": "not_stated",
@@ -36,19 +36,19 @@
     },
     "C01-T.unit": {
       "expected_option": "whole_plot_group",
-      "rationale": "The source explicitly defines the treated group as the whole-plot unit for temperature and concentration."
+      "rationale": "The source defines the treated group as the whole-plot unit for temperature and concentration."
     },
     "C01-A.unit": {
       "expected_option": "strip",
-      "rationale": "The source explicitly defines an individual strip as the subplot unit for current."
+      "rationale": "The source defines an individual strip as the subplot unit for current."
     },
     "H01-L.unit": {
       "expected_option": "column_region",
-      "rationale": "Laser parameters are assigned to column regions. This is an application-unit judgment, not a claim of independent manufacturing replicates."
+      "rationale": "Laser parameters are assigned to column regions. The selected columns are regions of one continuous specimen."
     },
     "H01-T.unit": {
       "expected_option": "whole_specimen",
-      "rationale": "Stress relief is applied to the continuous specimen as a whole. This does not identify or count furnace runs."
+      "rationale": "Stress relief is applied to the continuous specimen as a whole."
     },
     "H01-T.membership": {
       "expected_option": "shared",

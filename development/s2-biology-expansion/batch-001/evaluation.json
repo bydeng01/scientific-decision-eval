@@ -20,7 +20,7 @@
         }
       ],
       "deterministic_work": "The F3 Dioxin row lists 84 female and 78 male pups, for a total of 162 pups in 14 weaned litters.",
-      "inference_boundary": "The litter counts cannot establish how many F0 mothers contributed to the F3 generation. The exposure window alone cannot establish inheritance or rule out residual exposure.",
+      "inference_boundary": "The number of F0 mothers behind the F3 generation is unknown. The exposure window does not rule out residual exposure in later generations.",
       "expected_code_output": {
         "status": "derived",
         "semantic_choices": [
@@ -58,7 +58,7 @@
         }
       ],
       "deterministic_work": "Summing the ten rows in each series gives 514 colonies for 11a and 624 for 11.",
-      "inference_boundary": "Separate growth histories do not guarantee independent measurement errors. The counts come from the scanned tables because the reading order in the extracted text is unreliable.",
+      "inference_boundary": "Colony counts from separate cultures can still share measurement error. The counts come from the scanned tables because the reading order in the extracted text is unreliable.",
       "expected_code_output": {
         "status": "derived",
         "semantic_choices": [
@@ -146,7 +146,7 @@
         }
       ],
       "deterministic_work": "The study reports 57 mutant alleles across 23 sequenced hybrid founders. It gives no count of validated new germline lines for this group.",
-      "inference_boundary": "The text and Figure 3C leave the exact allele count for founder #30 unresolved. Both show multiple alleles. Crosses involving C57BL/6N mosaics cannot establish transmission in the untested hybrids.",
+      "inference_boundary": "The author manuscript counts five alleles for founder #30 but also names an allele 6, and Figure 3C lists six. The exact count is unresolved. Germline transmission was not tested in the hybrid mosaics.",
       "expected_code_output": {
         "status": "derived",
         "semantic_choices": [

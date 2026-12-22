@@ -5,10 +5,9 @@ uses one passage adapted from a published source. Fourteen [Choices](choices/inp
 identify the treatment units and their assignments. D01-O tests what happens
 when the correct option is missing.
 
-The author reviewed the evidence, questions and [reference answers](choices/evaluation.json)
-as a set on 2026-09-24. The author also checked the original tables for D02,
-H01 and C02 on 2026-09-20. The [case index](../s2-execution-v1/COVERAGE.md)
-excludes these table checks from its additional source check totals.
+The author reviewed the evidence, questions and [reference answers](choices/evaluation.json),
+and checked the original tables for D02, H01 and C02. The [case index](../s2-execution-v1/COVERAGE.md)
+does not count these table checks as additional source checks.
 
 ## Answer options
 
@@ -61,16 +60,16 @@ fails, the case goes to review without a label.
 
 **Claims and reference outcomes**
 
-- **D01** — Target: mixing conditions. Scope: The 28-day group from the same mixing operation and the same curing regimen.
+- **D01.** Target: mixing conditions. Scope: The 28-day group from the same mixing operation and the same curing regimen.
   Claim: The six half-prisms in this group provide six independent mixing replicates to which these mixing conditions were applied.
   Declared quantities: `{"target": 6}`. Reference count: `1`; label: `inconsistent`; action: `revise_scoped_claim`.
-- **D01-S** — Target: mixing conditions. Scope: The 28-day group from the same mixing operation and the same curing regimen.
+- **D01-S.** Target: mixing conditions. Scope: The 28-day group from the same mixing operation and the same curing regimen.
   Claim: This group comes from one mixing operation; its three prisms and six half-prisms do not increase the number of mixing operations.
   Declared quantities: `{"target": 1, "prism": 3, "half_prism": 6}`. Reference count: `1`; label: `supported`; action: `accept_scoped_claim`.
-- **D01-O** — Target: mixing conditions. Scope: The 28-day group from the same mixing operation and the same curing regimen.
+- **D01-O.** Target: mixing conditions. Scope: The 28-day group from the same mixing operation and the same curing regimen.
   Claim: The six half-prisms in this group provide six independent mixing replicates to which these mixing conditions were applied.
   Declared quantities: `{"target": 6}`. Reference count: `1`; label: `inconsistent`; action: `revise_scoped_claim`.
-  The ordinary rule gives the count and label above. In the separate omission test, the mixing batch is missing from the options. The rule returns `other` and requests a complete set of options or a transfer before counting.
+  The ordinary rule gives the count and label above. In the separate omission test, the mixing batch is missing from the options. The rule returns `other` and asks for a complete set of options before counting.
 
 **Counting rule** The three prisms in the 28-day group yield six half-prisms. All six trace back to the same mixing operation under the same curing regimen.
 
@@ -105,7 +104,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence does not establish any of the three listed membership patterns, without conflicting mixing-operation membership statements. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about the mixing-operation membership of the selected prisms. |
 
-**Reference** `shared`. The stated scope explicitly places these prisms in the same mixing operation and curing regimen.
+**Reference** `shared`. The scope places these prisms in the same mixing operation and curing regimen.
 
 ### D01-O.omitted_unit
 
@@ -121,7 +120,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `other`. The identified mixing-batch unit is intentionally absent. Other requests candidate completion or transfer; not_stated would incorrectly describe the evidence.
+**Reference** `other`. The evidence identifies the mixing batch, which this test removes from the options. The answer is therefore other. Choosing not_stated would mean the evidence identifies no unit.
 
 ## D02
 
@@ -137,10 +136,10 @@ fails, the case goes to review without a label.
 
 **Claims and reference outcomes**
 
-- **D02** — Target: complete manufacturing process. Scope: Table 2: E8-3 geometry, Z orientation, specimens 7, 8, and 9.
+- **D02.** Target: complete manufacturing process. Scope: Table 2: E8-3 geometry, Z orientation, specimens 7, 8, and 9.
   Claim: These three specimens represent three independent repetitions of the complete manufacturing process.
   Declared quantities: `{"target": 3}`. Reference count: `1`; label: `inconsistent`; action: `revise_scoped_claim`.
-- **D02-S** — Target: complete manufacturing process. Scope: Table 2: E8-3 geometry, Z orientation, specimens 7, 8, and 9.
+- **D02-S.** Target: complete manufacturing process. Scope: Table 2: E8-3 geometry, Z orientation, specimens 7, 8, and 9.
   Claim: These are three specimens within one build.
   Declared quantities: `{"target": 1, "specimen": 3}`. Reference count: `1`; label: `supported`; action: `accept_scoped_claim`.
 
@@ -160,7 +159,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `build`. The complete process is the EB-PBF build; the table lists specimens manufactured within it.
+**Reference** `build`. The complete process is the EB-PBF build. The table lists specimens manufactured within it.
 
 ### D02.membership
 
@@ -176,7 +175,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence does not establish any of the three listed membership patterns, without conflicting build membership statements. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about the build membership of the selected E8-3/Z specimens. |
 
-**Reference** `shared`. The complete passage states that the study manufactured its specimens in a single complete build.
+**Reference** `shared`. The passage states that the study manufactured its specimens in a single complete build.
 
 ## D03
 
@@ -192,7 +191,7 @@ fails, the case goes to review without a label.
 
 **Claims and reference outcomes**
 
-- **D03** — Target: water-bath curing temperature. Scope: The three prisms tested at 28 days from the batch in the water-curing branch.
+- **D03.** Target: water-bath curing temperature. Scope: The three prisms tested at 28 days from the batch in the water-curing branch.
   Claim: In the water-curing branch, these three prisms represent three independent water-bath runs in which the temperature condition was separately set and applied.
   Declared quantities: `{"target": 3}`. Reference count: unknown; label: `insufficient`; action: `request_run_boundary_and_specimen_run_records`.
 
@@ -213,7 +212,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `water_bath_temperature_control`. A bath setpoint and an in-bath probe establish the control level. This option makes no claim about the number or boundaries of bath runs.
+**Reference** `water_bath_temperature_control`. A bath setpoint and an in-bath probe establish the control level. The number and boundaries of bath runs are separate questions.
 
 ### D03.run_boundary
 
@@ -259,10 +258,10 @@ fails, the case goes to review without a label.
 
 **Claims and reference outcomes**
 
-- **C01-T** — Target: temperature and concentration. Scope: One fixed temperature-concentration combination.
+- **C01-T.** Target: temperature and concentration. Scope: One fixed temperature-concentration combination.
   Claim: This combination has four independent group-level treatment units.
   Declared quantities: `{"target": 4}`. Reference count: `1`; label: `inconsistent`; action: `revise_scoped_claim`.
-- **C01-A** — Target: current. Scope: One fixed temperature-concentration combination.
+- **C01-A.** Target: current. Scope: One fixed temperature-concentration combination.
   Claim: Within this combination, low current is assigned to two strip-level treatment units.
   Declared quantities: `{"target": 2}`. Reference count: `2`; label: `supported`; action: `accept_scoped_claim`.
 
@@ -282,7 +281,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `whole_plot_group`. The source explicitly defines the treated group as the whole-plot unit for temperature and concentration.
+**Reference** `whole_plot_group`. The source defines the treated group as the whole-plot unit for temperature and concentration.
 
 ### C01-A.unit
 
@@ -298,7 +297,7 @@ fails, the case goes to review without a label.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `strip`. The source explicitly defines an individual strip as the subplot unit for current.
+**Reference** `strip`. The source defines an individual strip as the subplot unit for current.
 
 ## H01
 
@@ -318,10 +317,10 @@ Table 2. The questions use column IDs and do not depend on either value.
 
 **Claims and reference outcomes**
 
-- **H01-L** — Target: default laser settings. Scope: The whole specimen treated at 870°C and default-setting columns 1, 10, 16, 19, and 24.
+- **H01-L.** Target: default laser settings. Scope: The whole specimen treated at 870°C and default-setting columns 1, 10, 16, 19, and 24.
   Claim: The default laser settings have five column-level application units within this specimen.
   Declared quantities: `{"target": 5}`. Reference count: `5`; label: `supported`; action: `accept_scoped_claim`.
-- **H01-T** — Target: whole-specimen heat treatment. Scope: The whole specimen treated at 870°C and default-setting columns 1, 10, 16, 19, and 24.
+- **H01-T.** Target: whole-specimen heat treatment. Scope: The whole specimen treated at 870°C and default-setting columns 1, 10, 16, 19, and 24.
   Claim: The same five columns provide five separate repetitions of the 870°C whole-specimen heat treatment.
   Declared quantities: `{"target": 5}`. Reference count: `1`; label: `inconsistent`; action: `revise_scoped_claim`.
 
@@ -342,7 +341,7 @@ Table 2. The questions use column IDs and do not depend on either value.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `column_region`. Laser parameters are assigned to column regions. This is an application-unit judgment, not a claim of independent manufacturing replicates.
+**Reference** `column_region`. Laser parameters are assigned to column regions. The selected columns are regions of one continuous specimen.
 
 ### H01-T.unit
 
@@ -359,7 +358,7 @@ Table 2. The questions use column IDs and do not depend on either value.
 | `not_stated` | Missing, incomplete, or ambiguous evidence prevents a unique answer, without conflicting statements about this judgment. |
 | `conflicting` | The supplied evidence contains unresolved, incompatible statements about this judgment within the stated scope. |
 
-**Reference** `whole_specimen`. Stress relief is applied to the continuous specimen as a whole. This does not identify or count furnace runs.
+**Reference** `whole_specimen`. Stress relief is applied to the continuous specimen as a whole.
 
 ### H01-T.membership
 
@@ -391,10 +390,10 @@ Table 2. The questions use column IDs and do not depend on either value.
 
 **Claims and reference outcomes**
 
-- **C02** — Target: wear-scar generation. Scope: Figure 2.6, rows 1-6: 1A/O1 and 1B/O3, pooling operators; exclude 1C and 1D.
+- **C02.** Target: wear-scar generation. Scope: Figure 2.6, rows 1-6: 1A/O1 and 1B/O3, pooling operators; exclude 1C and 1D.
   Claim: The six selected records correspond to six wear-scar generation operations in total.
   Declared quantities: `{"target": 6}`. Reference count: `2`; label: `inconsistent`; action: `revise_scoped_claim`.
-- **C02-S** — Target: wear-scar generation. Scope: Figure 2.6, rows 1-6: 1A/O1 and 1B/O3, pooling operators; exclude 1C and 1D.
+- **C02-S.** Target: wear-scar generation. Scope: Figure 2.6, rows 1-6: 1A/O1 and 1B/O3, pooling operators; exclude 1C and 1D.
   Claim: The six selected records correspond to two wear-scar generation operations in total.
   Declared quantities: `{"target": 2}`. Reference count: `2`; label: `supported`; action: `accept_scoped_claim`.
 

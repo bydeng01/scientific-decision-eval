@@ -25,7 +25,7 @@ class PreflightChecks(unittest.TestCase):
     def all_predictions(self):
         return [predict(*self.example(c["case_id"])) for c in self.cases]
 
-    def test_reviewed_text_predictions_and_separate_oracle(self):
+    def test_predictions_match_references(self):
         scores, oracle = evaluate(self.all_predictions(), self.cases, self.refs)
         self.assertEqual(len(oracle), 12)
         for r in scores["per_case"]:
@@ -40,7 +40,7 @@ class PreflightChecks(unittest.TestCase):
             passage = "\n".join(line[2:] for line in section.splitlines() if line.startswith("> "))
             self.assertEqual(group["evidence_text"], passage)
 
-    def test_ids_and_claim_numbers_do_not_drive_relation_extraction(self):
+    def test_extraction_ignores_ids_and_claim_text(self):
         for case in self.cases:
             c, text = self.example(case["case_id"])
             before = predict(c, text)
@@ -100,7 +100,7 @@ class PreflightChecks(unittest.TestCase):
         c["scope"]["part_ids"].append("1C")
         self.assertIsNone(predict(c, text)["result"]["label"])
 
-    def test_d03_three_fields_and_no_invented_run_count(self):
+    def test_d03_fields_and_unknown_run_count(self):
         c, text = self.example("D03")
         p = predict(c, text)
         self.assertEqual(p["extraction"]["relation"]["atoms"], {"treatment_level": "water_bath_temperature_control", "run_boundary": "not_stated", "specimen_assignment": "not_stated"})
@@ -109,7 +109,7 @@ class PreflightChecks(unittest.TestCase):
         self.assertIsNone(p["result"]["label"])
         self.assertEqual(p["route"], "review_before_model_design")
 
-    def test_unknown_or_missing_clauses_are_not_scientific_insufficiency(self):
+    def test_unparsed_text_gets_no_label(self):
         for case in self.cases:
             c, text = self.example(case["case_id"])
             for changed in (text+" Additional run details are available.", text.split(". ", 1)[1]):
@@ -117,7 +117,7 @@ class PreflightChecks(unittest.TestCase):
                 self.assertIsNone(p["result"]["label"])
                 self.assertEqual(p["model_calls"], 0)
 
-    def test_candidate_omission_only_gates_simulated_branch(self):
+    def test_omitted_option_returns_other(self):
         c, text = self.example("D01-O")
         p = predict(c, text)
         self.assertEqual(p["engineering"]["choice"], "other")
@@ -126,7 +126,7 @@ class PreflightChecks(unittest.TestCase):
         c["engineering"]["choices"].append({"id": "mixing_batch", "text": "One batch from one mixing operation"})
         self.assertEqual(predict(c, text)["engineering"]["action"], "continue")
 
-    def test_no_reference_or_network_access_during_predictions(self):
+    def test_predictions_read_no_files(self):
         examples = [self.example(c["case_id"]) for c in self.cases]
         with patch("pathlib.Path.open", side_effect=AssertionError("file access")), patch("builtins.open", side_effect=AssertionError("file access")), patch("socket.socket", side_effect=AssertionError("network")):
             for c, text in examples:

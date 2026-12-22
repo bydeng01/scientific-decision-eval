@@ -2,11 +2,13 @@
 
 The paper compares models on the ten groups marked **Model + code**. Models
 select a relation for each Choice using the supplied evidence and candidates.
-Deterministic rules make the selections for the other ten groups. In both
+Deterministic rules written for the prepared passages make the selections for
+the other ten groups. In both
 settings, code computes the scientific outputs and claim labels.
 
 The 20 groups contain 40 scientific Choices and 25 claims. The evidence comes
-from 21 source records across 18 source families. A separate test, D01-O,
+from 21 source records. Three share one NIST handbook and two describe one
+cloud-seeding trial, which leaves 18 distinct sources. A separate test, D01-O,
 uses the D01 evidence with one answer option removed. It is excluded from
 the scientific totals.
 
@@ -34,5 +36,5 @@ the scientific totals.
 | [B004](../s2-biology-expansion/batch-001/CASES.md#b004) · Mosaic founders and germline inheritance | B004-Q01, B004-Q02 | Model + code | BIO-TYR-2014 | Yes |
 
 One author reviewed all reference answers. An additional source check covered
-18 Choices in ten groups, including 14 of the 20 model-resolved Choices.
-The remaining six model-resolved Choices belong to E004, E005 and E009.
+18 Choices in ten groups, including 14 of the 20 Choices answered by models.
+The other six belong to E004, E005 and E009.

@@ -23,17 +23,17 @@ def render_cases():
         "# Biological cases",
         "The cases use evidence adapted from the [cited studies](sources.json) and claims written for this benchmark.",
         f"The author reviewed all eight Choices and reference answers on {evaluation['review']['reviewed_on']}.",
-        "\n".join(f"- [{p['problem_id']} — {p['title']}](#{p['problem_id'].lower()})" for p in cases),
+        "\n".join(f"- [{p['problem_id']}: {p['title']}](#{p['problem_id'].lower()})" for p in cases),
         "Each question asks for one answer. Code computes the counts and claim labels. "
         "The [full instructions](inputs.json) give priority to `conflicting` when the evidence contradicts itself. "
         "All eight questions include these options.",
-        "\n".join(f"- `{key}` — {text}" for key, text in common.items()),
+        "\n".join(f"- `{key}`: {text}" for key, text in common.items()),
     ]
     for case, reference in zip(cases, evaluation["problems"], strict=True):
         pid = case["problem_id"]
         lines.extend([
             f'<a id="{pid.lower()}"></a>',
-            f"## {pid} — {case['title']}",
+            f"## {pid}: {case['title']}",
             f"**Target treatment** {case['target_treatment']}",
             f"**Scope** {case['scope']}",
             "### Evidence",
@@ -46,13 +46,13 @@ def render_cases():
         lines.extend(["### Claim", case["scientific_claim"], "### Records", block(case["records"]), "### Choices"])
         for question in case["questions"]:
             prompt = question["instruction"].partition(" Select exactly one option")[0]
-            options = "\n".join(f"- `{key}` — {text}" for key, text in question["options"].items()
+            options = "\n".join(f"- `{key}`: {text}" for key, text in question["options"].items()
                                 if common.get(key) != text)
             lines.extend([f"#### {question['question_id']}", prompt, options])
         lines.append("### Reference answers")
         for answer in reference["questions"]:
             lines.extend([
-                f"**{answer['question_id']}** — `{answer['reference_option']}`",
+                f"**{answer['question_id']}** `{answer['reference_option']}`",
                 f"{answer['rationale']} {answer['downstream_role']}",
             ])
         lines.extend([

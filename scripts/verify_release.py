@@ -1,4 +1,4 @@
-"""Validate scientific cases and reproduce saved S2 scores without network access."""
+"""Validate scientific cases and reproduce saved scores without network access."""
 import argparse
 from contextlib import contextmanager
 import json

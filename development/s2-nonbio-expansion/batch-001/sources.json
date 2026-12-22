@@ -56,7 +56,7 @@
       ],
       "limitations": [
         "An hourly switch marks a controller-mode assignment. The schedule alone establishes neither independence nor randomization.",
-        "The source bootstraps one-minute observations. The case concerns assignment boundaries and leaves the reported confidence intervals unevaluated.",
+        "The source bootstraps one-minute observations. The case concerns assignment boundaries and does not assess the reported confidence intervals.",
         "The number of eligible hourly applications cannot be recovered without timestamped campaign data."
       ],
       "linked_problem_ids": [
@@ -147,7 +147,7 @@
         "Figure 11(a) shows the regular staircase. The step tests in Figure 11(c,d) repeatedly load the same specimen.",
         "Random specimen extraction and randomized protocol order do not imply randomized stress selection.",
         "Table 3 and the Figure 11 caption specify a 30 MPa increment. Adjacent stresses in the authors’ Figure 11 plotting file differ by 16.25 MPa. The available sources do not resolve the step used in the experiment.",
-        "The 295 and 355 MPa values follow from the stated 325 MPa start and 30 MPa step. The observed stress sequence and fixed-stress replicate counts remain unknown."
+        "The 295 and 355 MPa values follow from the stated 325 MPa start and 30 MPa step. The number of specimens tested at each stress remains unresolved."
       ],
       "related_sources": [
         "Figure 11 regular staircase plotting file: https://github.com/cmmagazz/BayesOptFatigue/tree/7dae4bc61c8929be20dcf818e19c509b5f019cd5/examplefigures/Figure%2011"
@@ -321,7 +321,7 @@
         "The text refers to winters 2008–13 and Table 1 to 2008/09–2013/14. The case uses the reported retained total.",
         "Wind-direction criteria differ between the introduction and Section 2b. Both describe complementary assignment.",
         "Slides 24 and 29 of CLOUD-2014 report cross-range exposure diagnostics for this trial.",
-        "The case excludes significance testing and makes no inference about the probability of the null hypothesis."
+        "The case does not use the source's significance tests."
       ],
       "related_sources": [
         "CLOUD-2014 presents results from the same trial."

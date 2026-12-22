@@ -4,20 +4,20 @@ The cases use evidence adapted from the [cited studies](sources.json) and claims
 
 The author reviewed all eight Choices and reference answers on 2026-09-21.
 
-- [B001 — Prenatal dosing and the generations reached by one exposure window](#b001)
-- [B002 — Culture growth histories and resistance-mutation origins](#b002)
-- [B003 — Repeated RNA pools and the biological information retained by a library](#b003)
-- [B004 — Mosaic founders and validation of newly induced germline alleles](#b004)
+- [B001: Prenatal dosing and the generations reached by one exposure window](#b001)
+- [B002: Culture growth histories and resistance-mutation origins](#b002)
+- [B003: Repeated RNA pools and the biological information retained by a library](#b003)
+- [B004: Mosaic founders and validation of newly induced germline alleles](#b004)
 
 Each question asks for one answer. Code computes the counts and claim labels. The [full instructions](inputs.json) give priority to `conflicting` when the evidence contradicts itself. All eight questions include these options.
 
-- `other` — The evidence establishes a substantive answer outside the listed alternatives.
-- `not_stated` — Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
-- `conflicting` — Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
+- `other`: The evidence establishes a substantive answer outside the listed alternatives.
+- `not_stated`: Missing, partial, or ambiguous evidence does not establish the requested judgment, and no unresolved contradiction is present.
+- `conflicting`: Unresolved evidence gives incompatible accounts of this judgment within the stated scope.
 
 <a id="b001"></a>
 
-## B001 — Prenatal dosing and the generations reached by one exposure window
+## B001: Prenatal dosing and the generations reached by one exposure window
 
 **Target treatment** The original gestational dioxin (TCDD) injection regimen, distinguished from descendant lineage membership.
 
@@ -76,27 +76,27 @@ The 162 F3 Dioxin-lineage pups are 162 newly injected TCDD treatment units, and 
 
 To which animals was the original experimental injection regimen administered?
 
-- `f0_pregnant_dams` — The pregnant F0 females received the regimen; descendants were not separately injected with that experimental regimen.
-- `each_generation` — Animals in every generation from F0 through F3 separately received the regimen.
-- `f3_animals` — The F3 animals received the regimen; the F0 females did not.
-- `isolated_germ_cells` — Isolated germ cells received the regimen outside the animals; pregnant females were not injected.
+- `f0_pregnant_dams`: The pregnant F0 females received the regimen; descendants were not separately injected with that experimental regimen.
+- `each_generation`: Animals in every generation from F0 through F3 separately received the regimen.
+- `f3_animals`: The F3 animals received the regimen; the F0 females did not.
+- `isolated_germ_cells`: Isolated germ cells received the regimen outside the animals; pregnant females were not injected.
 
 #### B001-Q02
 
 Which biological compartments does the source place within the original F0 gestational direct-exposure window?
 
-- `maternal_soma_only` — Only the F0 mother is within that window; neither the F1 embryo nor its developing germ cells is included.
-- `mother_and_fetal_soma_only` — The F0 mother and F1 embryo are included, but the germ cells that will generate F2 are excluded.
-- `mother_embryo_and_fetal_germline` — The F0 mother, F1 embryo, and germ cells within that embryo that will generate F2 are included.
-- `all_descendants` — Every later descendant generation remains directly exposed to the original administered compound merely by belonging to the lineage.
+- `maternal_soma_only`: Only the F0 mother is within that window; neither the F1 embryo nor its developing germ cells is included.
+- `mother_and_fetal_soma_only`: The F0 mother and F1 embryo are included, but the germ cells that will generate F2 are excluded.
+- `mother_embryo_and_fetal_germline`: The F0 mother, F1 embryo, and germ cells within that embryo that will generate F2 are included.
+- `all_descendants`: Every later descendant generation remains directly exposed to the original administered compound merely by belonging to the lineage.
 
 ### Reference answers
 
-**B001-Q01** — `f0_pregnant_dams`
+**B001-Q01** `f0_pregnant_dams`
 
 Only pregnant F0 females received injections. None of the pups in the F3 census received that treatment.
 
-**B001-Q02** — `mother_embryo_and_fetal_germline`
+**B001-Q02** `mother_embryo_and_fetal_germline`
 
 The original exposure included the F1 embryo and the germ cells that give rise to F2. F3 is the first generation beyond that window.
 
@@ -128,11 +128,11 @@ The F3 Dioxin row lists 84 female and 78 male pups, for a total of 162 pups in 1
 
 ### Limits
 
-The litter counts cannot establish how many F0 mothers contributed to the F3 generation. The exposure window alone cannot establish inheritance or rule out residual exposure.
+The number of F0 mothers behind the F3 generation is unknown. The exposure window does not rule out residual exposure in later generations.
 
 <a id="b002"></a>
 
-## B002 — Culture growth histories and resistance-mutation origins
+## B002: Culture growth histories and resistance-mutation origins
 
 **Target treatment** Independent pre-selection culture growth histories and the interpretation of resistance after phage selection.
 
@@ -226,27 +226,27 @@ The ten experiment-11a plates replicate ten independently grown cultures, and ea
 
 How do the pre-selection growth histories differ between the selected experiment-11a and experiment-11 series?
 
-- `shared_then_separate` — The 11a samples share one grown culture; the 11 samples come from cultures grown separately before selection.
-- `separate_then_shared` — The 11a samples come from separately grown cultures; the 11 samples share one grown culture.
-- `both_separate` — Every selected record in both series comes from a separate pre-selection culture.
-- `both_shared` — Within each series, every selected record samples one common pre-selection culture.
+- `shared_then_separate`: The 11a samples share one grown culture; the 11 samples come from cultures grown separately before selection.
+- `separate_then_shared`: The 11a samples come from separately grown cultures; the 11 samples share one grown culture.
+- `both_separate`: Every selected record in both series comes from a separate pre-selection culture.
+- `both_shared`: Within each series, every selected record samples one common pre-selection culture.
 
 #### B002-Q02
 
 Under the source's mutation-and-growth interpretation, what relation can connect distinct resistant cells present at plating?
 
-- `one_origin_per_cell` — Each resistant cell necessarily represents a different mutation origin.
-- `clonal_descendants` — Several resistant cells can descend from one earlier resistance mutation; cell or colony abundance does not identify the number of origins.
-- `selection_creates_each_origin` — Each resistant cell acquires a new resistance mutation only when virus is added, independently of pre-selection ancestry.
-- `repeated_image` — The reported colonies are repeated images of one physical colony, with no distinct resistant cells.
+- `one_origin_per_cell`: Each resistant cell necessarily represents a different mutation origin.
+- `clonal_descendants`: Several resistant cells can descend from one earlier resistance mutation; cell or colony abundance does not identify the number of origins.
+- `selection_creates_each_origin`: Each resistant cell acquires a new resistance mutation only when virus is added, independently of pre-selection ancestry.
+- `repeated_image`: The reported colonies are repeated images of one physical colony, with no distinct resistant cells.
 
 ### Reference answers
 
-**B002-Q01** — `shared_then_separate`
+**B002-Q01** `shared_then_separate`
 
 The ten samples in series 11a came from one culture. Each sample in series 11 came from a separate culture. The two series therefore represent one and ten growth histories, respectively.
 
-**B002-Q02** — `clonal_descendants`
+**B002-Q02** `clonal_descendants`
 
 In the authors' interpretation, several resistant cells can descend from the same mutation. The tables do not identify how many mutations gave rise to the colonies.
 
@@ -286,11 +286,11 @@ Summing the ten rows in each series gives 514 colonies for 11a and 624 for 11.
 
 ### Limits
 
-Separate growth histories do not guarantee independent measurement errors. The counts come from the scanned tables because the reading order in the extracted text is unreliable.
+Colony counts from separate cultures can still share measurement error. The counts come from the scanned tables because the reading order in the extracted text is unreliable.
 
 <a id="b003"></a>
 
-## B003 — Repeated RNA pools and the biological information retained by a library
+## B003: Repeated RNA pools and the biological information retained by a library
 
 **Target treatment** Brd1 genotype-group replication in the eight-animal RNA-pooling arm.
 
@@ -429,27 +429,27 @@ The four selected eight-animal pools contribute 32 distinct mice and 32 separate
 
 At what stage are the animals' contributions combined in the selected pooled arm?
 
-- `rna_before_library` — RNA from different animals is physically combined before cDNA synthesis and library preparation.
-- `indexed_libraries_only` — Each animal first receives its own separate library, and only those identifiable libraries are combined for sequencing.
-- `numerical_average_only` — Animals are assayed separately throughout; only their final expression estimates are averaged in software.
-- `tissue_before_extraction` — Intact tissues from different animals are combined before a single shared RNA extraction.
+- `rna_before_library`: RNA from different animals is physically combined before cDNA synthesis and library preparation.
+- `indexed_libraries_only`: Each animal first receives its own separate library, and only those identifiable libraries are combined for sequencing.
+- `numerical_average_only`: Animals are assayed separately throughout; only their final expression estimates are averaged in software.
+- `tissue_before_extraction`: Intact tissues from different animals are combined before a single shared RNA extraction.
 
 #### B003-Q02
 
 What biological attribution is established for a gene-expression profile from one selected pooled library in the reported analysis?
 
-- `pool_aggregate` — The profile describes the combined contributors to that pool; it is not a separately observed profile for each contributor.
-- `all_individuals_resolved` — The analysis assigns a separate complete expression profile to every contributing animal within that pooled library.
-- `some_individuals_resolved` — The analysis assigns separate complete profiles to some contributors, while retaining an unresolved aggregate for the rest.
-- `new_single_animal` — The library measures one new animal that is distinct from all animals used to make the pool.
+- `pool_aggregate`: The profile describes the combined contributors to that pool; it is not a separately observed profile for each contributor.
+- `all_individuals_resolved`: The analysis assigns a separate complete expression profile to every contributing animal within that pooled library.
+- `some_individuals_resolved`: The analysis assigns separate complete profiles to some contributors, while retaining an unresolved aggregate for the rest.
+- `new_single_animal`: The library measures one new animal that is distinct from all animals used to make the pool.
 
 ### Reference answers
 
-**B003-Q01** — `rna_before_library`
+**B003-Q01** `rna_before_library`
 
 The study combined equal amounts of RNA before preparing the libraries. The animals' contributions were already pooled when expression was measured.
 
-**B003-Q02** — `pool_aggregate`
+**B003-Q02** `pool_aggregate`
 
 Each bulk expression profile describes one pooled library. None of these four libraries provides a separate profile for an individual mouse.
 
@@ -489,7 +489,7 @@ The 16 mice contributed to four pooled libraries. The study measured individual 
 
 <a id="b004"></a>
 
-## B004 — Mosaic founders and validation of newly induced germline alleles
+## B004: Mosaic founders and validation of newly induced germline alleles
 
 **Target treatment** Tyr-targeted CRISPR/Cas9 zygote treatment versus replication of a defined, heritable mutant genotype.
 
@@ -530,27 +530,27 @@ Every albino hybrid founder is a uniform defined Tyr genotype, and the reported 
 
 What does the reported tail-DNA evidence establish about genotype uniformity in albino hybrid founder #30?
 
-- `uniform_one_allele_pair` — All sampled cells can be represented by one common pair of Tyr alleles; albinism establishes a uniform mutant genotype.
-- `within_founder_mosaicism` — Different mutant alleles occur within the same founder, so complete albinism does not establish one uniform mutant genotype.
-- `one_founder_per_allele` — Each reported allele comes from a different injected animal; the animal identifier combines those founders.
-- `no_edit_detected` — The tail-DNA evidence establishes only the unmodified reference sequence.
+- `uniform_one_allele_pair`: All sampled cells can be represented by one common pair of Tyr alleles; albinism establishes a uniform mutant genotype.
+- `within_founder_mosaicism`: Different mutant alleles occur within the same founder, so complete albinism does not establish one uniform mutant genotype.
+- `one_founder_per_allele`: Each reported allele comes from a different injected animal; the animal identifier combines those founders.
+- `no_edit_detected`: The tail-DNA evidence establishes only the unmodified reference sequence.
 
 #### B004-Q02
 
 Why would albino offspring from an albino-mate cross not, by phenotype alone, identify transmission of a newly induced allele in the hybrid pigmentation mosaics?
 
-- `preexisting_albino_allele` — The hybrid founders already carry an inherited albino allele, so the same offspring phenotype need not identify a newly induced allele.
-- `unique_new_allele_marker` — Albinism uniquely marks the newly induced allele because the hybrid parents carry no prior albino allele.
-- `no_germline_possible` — The hybrid founders are established to lack germ cells, making transmission biologically impossible.
-- `all_hybrid_alleles_verified` — Allele-specific progeny sequencing already establishes transmission of every newly induced hybrid-founder allele.
+- `preexisting_albino_allele`: The hybrid founders already carry an inherited albino allele, so the same offspring phenotype need not identify a newly induced allele.
+- `unique_new_allele_marker`: Albinism uniquely marks the newly induced allele because the hybrid parents carry no prior albino allele.
+- `no_germline_possible`: The hybrid founders are established to lack germ cells, making transmission biologically impossible.
+- `all_hybrid_alleles_verified`: Allele-specific progeny sequencing already establishes transmission of every newly induced hybrid-founder allele.
 
 ### Reference answers
 
-**B004-Q01** — `within_founder_mosaicism`
+**B004-Q01** `within_founder_mosaicism`
 
 The authors identified multiple mutant alleles in albino founder #30. This observation rules out the claim that every albino founder had a uniform genotype.
 
-**B004-Q02** — `preexisting_albino_allele`
+**B004-Q02** `preexisting_albino_allele`
 
 The hybrid mosaics already carried the FVB/NJ albino allele. Offspring phenotype alone could not distinguish that allele from a newly induced one.
 
@@ -582,4 +582,4 @@ The study reports 57 mutant alleles across 23 sequenced hybrid founders. It give
 
 ### Limits
 
-The text and Figure 3C leave the exact allele count for founder #30 unresolved. Both show multiple alleles. Crosses involving C57BL/6N mosaics cannot establish transmission in the untested hybrids.
+The author manuscript counts five alleles for founder #30 but also names an allele 6, and Figure 3C lists six. The exact count is unresolved. Germline transmission was not tested in the hybrid mosaics.

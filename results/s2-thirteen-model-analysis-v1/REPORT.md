@@ -58,11 +58,12 @@ links to the original response.
 ## Scope and data
 
 All ten reference labels are `inconsistent`. For each case, we used the same
-evidence and candidate relations in all five repetitions. The three cohorts
-ran at different times, with serial requests and no retries or provider fallback.
+evidence and candidate relations in all five repetitions. We ran the
+configurations in three batches at different times, with serial requests and
+no retries or provider fallback.
 
 One author reviewed all reference answers. An [additional source check](../../development/s2-execution-v1/COVERAGE.md)
-covered 14 of the 20 model-resolved Choices. E004, E005 and E009 fall outside
+covered 14 of the 20 Choices answered by models. E004, E005 and E009 fall outside
 that subset.
 
 The [scores](summary.json), [requests](requests.json), [Choices](choices.json)

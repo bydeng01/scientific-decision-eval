@@ -12,9 +12,12 @@
 
 </div>
 
-Did ten samples come from [one culture or ten independent cultures](development/s2-biology-expansion/batch-001/CASES.md#b002)?
-We compare Jev with 11 other model configurations on 20 such decisions
-(*Choices*) across ten cases drawn from published studies.
+Scientific calculations often depend on how observations are related, such as whether
+ten samples came from [one culture or ten independent cultures](development/s2-biology-expansion/batch-001/CASES.md#b002).
+We write each such decision as a *Choice*, a question with a fixed list of candidate
+answers. [Jev](https://docs.typesafe.ai/introduction) is a model that answers Choices
+without generating text. We compare it with 11 other model configurations on 20 Choices
+in ten cases drawn from published studies.
 
 <p align="center">
   <a href="assets/jev4sci.png"><img src="assets/jev4sci.png" width="100%" alt="The model selects a relation for each Choice. Shared code computes the scientific outputs and claim label. We score the selections, outputs and label separately, and check whether both the selections and outputs are correct."></a>
@@ -28,8 +31,7 @@ We compare Jev with 11 other model configurations on 20 such decisions
   median latency (0.335 seconds) and known mean cost (about $0.000060 per response).
 - **A correct final label can hide a wrong scientific result.** Three comparison
   models made seven wrong selections on the culture question. Each changed the
-  independent-culture counts while preserving the correct claim label. Checking
-  the relations and quantities exposed errors that label accuracy missed.
+  independent-culture counts while preserving the correct claim label.
 
 All models received the same evidence and answer options. We ran each of the
 ten development cases five times per model to measure consistency. All ten
